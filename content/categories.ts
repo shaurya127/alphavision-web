@@ -65,3 +65,4 @@ export const categories: Category[] = [
 ];
 
 export const liveCategories = categories.filter((c) => c.live);
+export const upcomingCategories = categories.filter((c) => !c.live);

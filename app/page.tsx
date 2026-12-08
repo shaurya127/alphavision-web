@@ -12,16 +12,16 @@ import { ShowMock } from "@/components/ShowMock";
 import { Marquee } from "@/components/Marquee";
 import { PackingTimeline } from "@/components/PackingTimeline";
 import { StickyCta } from "@/components/StickyCta";
-import { liveCategories } from "@/content/categories";
+import { liveCategories, upcomingCategories } from "@/content/categories";
 import { company } from "@/content/company";
 import { site } from "@/content/site";
-import { ArrowRightIcon, CameraIcon, ClockIcon, GavelIcon, MicIcon, PackageIcon, PlayIcon, ShieldIcon, StoreIcon, TruckIcon } from "@/components/icons";
+import { ArrowRightIcon, CameraIcon, ClockIcon, GavelIcon, PackageIcon, PlayIcon, ShieldIcon, TruckIcon } from "@/components/icons";
 
 const steps = [
-  { icon: PlayIcon, title: "A host goes live", text: "From a studio, a shop or a desk with a ring light. Lots are on the table, chat is open." },
-  { icon: GavelIcon, title: "Lots come up one at a time", text: "Held up to the lens, corners and hallmarks shown, questions answered live." },
-  { icon: ClockIcon, title: "You bid or buy outright", text: "Auction with a soft close, or a fixed price. Pay from the order when you win." },
-  { icon: PackageIcon, title: "Packed on camera, shipped insured", text: "Filmed from table to tape. Tracked to your door, video on the order." },
+  { icon: PlayIcon, at: "0:00", title: "A host goes live", text: "From a studio, a shop or a desk with a ring light. Lots are on the table, chat is open." },
+  { icon: GavelIcon, at: "0:05", title: "Lots come up one at a time", text: "Held up to the lens, corners and hallmarks shown, questions answered live." },
+  { icon: ClockIcon, at: "0:12", title: "You bid or buy outright", text: "Auction with a soft close, or a fixed price. Pay from the order when you win." },
+  { icon: PackageIcon, at: "0:20", title: "Packed on camera, shipped insured", text: "Filmed from table to tape. Tracked to your door, video on the order." },
 ];
 
 const chapters = [
@@ -157,16 +157,19 @@ export default function Home() {
         </Section>
 
         <Section tone="surface" eyebrow="How a show works" title={<>Four steps. <em>Twenty seconds</em> to understand it.</>}>
-          <ol className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 lg:gap-5 [scrollbar-width:none]">
+          <ol className="card relative overflow-hidden p-0 lg:grid lg:grid-cols-4" data-reveal>
+            <div className="absolute inset-x-0 top-0 h-1 bg-surface" aria-hidden="true">
+              <span className="block h-full w-[70%] rounded-r-full bg-[linear-gradient(90deg,#f4371f,#ff8b7a)] lg:w-[78%]" />
+            </div>
             {steps.map((s, i) => (
-              <li key={s.title} className="card card-hover relative w-[78vw] shrink-0 snap-start p-6 sm:w-auto" data-reveal style={{ "--i": i } as React.CSSProperties}>
-                <div className="mb-6 flex items-center justify-between">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-input bg-night text-white"><s.icon size={20} /></div>
-                  <span className="text-[13px] font-bold text-subtle tnum">Step {i + 1}</span>
+              <li key={s.title} className="relative border-t border-hairline p-6 first:border-t-0 sm:p-7 lg:border-t-0 lg:border-l lg:first:border-l-0">
+                <div className="flex items-center justify-between text-[12px] font-bold uppercase tracking-wider text-subtle">
+                  <span>Step {i + 1}</span>
+                  <span className="tnum normal-case tracking-normal">{s.at}</span>
                 </div>
-                <h3 className="text-[19px] leading-snug">{s.title}</h3>
+                <div className="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-input bg-night text-white"><s.icon size={18} /></div>
+                <h3 className="mt-4 text-[19px] leading-snug">{s.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.text}</p>
-                {i < steps.length - 1 && <span className="absolute -right-3 top-1/2 hidden h-px w-5 bg-border lg:block" aria-hidden="true" />}
               </li>
             ))}
           </ol>
@@ -215,50 +218,64 @@ export default function Home() {
         </section>
 
         {liveCategories.length > 0 && (
-          <Section eyebrow="What we are opening with" title={<>Categories where seeing it <em>live</em> actually matters.</>}>
-            <div className="grid gap-5 sm:grid-cols-2">
+          <Section eyebrow="What sells here" title={<>{liveCategories.length === 1 ? "One category" : `${liveCategories.length === 2 ? "Two" : liveCategories.length} categories`} <em>live.</em>{upcomingCategories.length > 0 && <> {upcomingCategories.length === 1 ? "One" : upcomingCategories.length === 2 ? "Two" : upcomingCategories.length} next.</>}</>}>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[260px_260px]">
               {liveCategories.map((c, i) => (
-                <Link key={c.slug} href={`/categories/${c.slug}`} className="group card card-hover relative overflow-hidden p-0" data-reveal="scale" style={{ "--i": i } as React.CSSProperties}>
-                  <div className="relative aspect-[4/3]">
-                    <Image src={c.image} alt="" fill sizes="(min-width: 640px) 560px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(18,19,22,0.9))]" />
-                    <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-7">
-                      <h3 className="text-[30px] leading-none">{c.name}</h3>
-                      <p className="mt-2 text-[15px] text-white/80">{c.blurb}</p>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2 p-5">
-                    {c.examples.map((e) => (
-                      <span key={e} className="rounded-chip bg-surface px-2.5 py-1 text-[13px] font-medium text-muted">{e}</span>
-                    ))}
-                    <span className="ml-auto inline-flex items-center gap-1 text-[14px] font-semibold text-accent-text transition-transform group-hover:translate-x-0.5">
+                <Link
+                  key={c.slug}
+                  href={`/categories/${c.slug}`}
+                  className={`group relative block overflow-hidden rounded-sheet bg-night text-white shadow-card card-hover ${i === 0 ? "aspect-[4/3] sm:aspect-auto sm:row-span-2 sm:min-h-[420px]" : "aspect-[4/3] sm:aspect-auto sm:min-h-[220px]"}`}
+                  data-reveal="scale"
+                  style={{ "--i": i } as React.CSSProperties}
+                >
+                  <Image src={c.image} alt="" fill sizes={i === 0 ? "(min-width: 1024px) 620px, 100vw" : "(min-width: 1024px) 480px, 100vw"} className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-[1.04]" />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0)_35%,rgba(18,19,22,0.95))]" />
+                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+                    <span className="live-pill">Live</span>
+                    <h3 className={`mt-3 leading-none ${i === 0 ? "text-[30px] sm:text-[36px]" : "text-[26px]"}`}>{c.name}</h3>
+                    <p className="mt-2 max-w-md text-[14.5px] text-white/80">{c.examples.map((e, j) => (j === 0 ? e : e.toLowerCase())).join(", ")}.</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-white transition-transform group-hover:translate-x-0.5">
                       See how it runs <ArrowRightIcon size={16} />
                     </span>
                   </div>
                 </Link>
               ))}
+              {upcomingCategories.length > 0 && (
+                <div className="relative overflow-hidden rounded-sheet bg-night text-white aspect-[4/3] sm:aspect-auto sm:min-h-[220px]" data-reveal="scale" style={{ "--i": liveCategories.length } as React.CSSProperties}>
+                  <Image src={upcomingCategories[0].image} alt="" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover opacity-35 grayscale-[60%]" />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0)_30%,rgba(18,19,22,0.95))]" />
+                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+                    <span className="inline-flex rounded-full bg-white/14 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">Soon</span>
+                    <h3 className="mt-3 text-[26px] leading-none">{upcomingCategories.map((c) => c.name).join(" · ")}</h3>
+                    <p className="mt-2 text-[14.5px] text-white/75">Opening after {liveCategories.map((c) => c.name.toLowerCase()).join(" and ")} settle in.</p>
+                  </div>
+                </div>
+              )}
             </div>
           </Section>
         )}
 
         <Section tone="surface" className="!py-12 sm:!py-16">
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid overflow-hidden rounded-sheet shadow-card sm:grid-cols-2" data-reveal="scale">
             {[
-              { href: "/sell", img: "/images/seller.jpg", icon: StoreIcon, title: "Have stock to sell?", text: "Consign it. You keep title until it sells, and every lot is packed on camera.", cta: "For sellers" },
-              { href: "/host", img: "/images/host.jpg", icon: MicIcon, title: "Have an audience?", text: "Host a show. The stock, the packing and the shipping are not your problem.", cta: "For hosts" },
-            ].map((b, i) => (
-              <Link key={b.href} href={b.href} className="group relative overflow-hidden rounded-sheet text-white shadow-card card-hover" data-reveal style={{ "--i": i } as React.CSSProperties}>
-                <div className="relative aspect-square sm:aspect-[5/3]">
-                  <Image src={b.img} alt="" fill sizes="(min-width: 640px) 560px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0.15),rgba(18,19,22,0.92))]" />
-                </div>
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-7">
-                  <div>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-input bg-white/12 text-white ring-1 ring-white/15 backdrop-blur"><b.icon size={18} /></span>
-                    <h3 className="mt-3 text-[26px] leading-tight sm:text-[24px]">{b.title} <ArrowRightIcon size={20} className="inline sm:hidden" /></h3>
-                    <p className="mt-1.5 max-w-sm text-[15px] text-white/80">{b.text}</p>
-                  </div>
-                  <span className="btn-dark hidden h-10 shrink-0 px-4 text-[14px] sm:inline-flex">{b.cta} <ArrowRightIcon size={16} /></span>
+              { href: "/sell", img: "/images/seller.jpg", kicker: "For sellers", title: "Have stock to sell?", text: "Consign it. You keep title until it sells, and every lot is packed on camera.", chips: ["Weekly settlement", "Insured in our custody", "Vendor portal"], cta: "For sellers" },
+              { href: "/host", img: "/images/host.jpg", kicker: "For hosts", title: "Have an audience?", text: "Host a show. The stock, the packing and the shipping are not your problem.", chips: ["Run sheet ready", "Stock supplied", "Paid per show"], cta: "For hosts" },
+            ].map((b) => (
+              <Link key={b.href} href={b.href} className="group relative block min-h-[380px] overflow-hidden bg-night text-white sm:min-h-[440px]">
+                <Image src={b.img} alt="" fill sizes="(min-width: 640px) 560px, 100vw" className="object-cover opacity-70 transition-transform duration-700 group-hover:scale-[1.04]" />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0.1),rgba(18,19,22,0.9)_70%)] sm:bg-[linear-gradient(90deg,rgba(18,19,22,0.92),rgba(18,19,22,0.25))]" />
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-9">
+                  <p className="text-[12px] font-bold uppercase tracking-wider text-[#ff8b7a]">{b.kicker}</p>
+                  <h3 className="mt-2.5 text-[28px] leading-tight sm:text-[32px]">{b.title}</h3>
+                  <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-white/80">{b.text}</p>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {b.chips.map((c) => (
+                      <li key={c} className="rounded-full bg-white/12 px-2.5 py-1 text-[12.5px] font-medium ring-1 ring-white/10">{c}</li>
+                    ))}
+                  </ul>
+                  <span className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-[14px] font-semibold text-ink transition-transform group-hover:translate-x-0.5">
+                    {b.cta} <ArrowRightIcon size={16} />
+                  </span>
                 </div>
               </Link>
             ))}

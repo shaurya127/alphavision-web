@@ -49,7 +49,7 @@ export default function Home() {
             <div className="absolute inset-0 bg-[radial-gradient(1000px_600px_at_75%_40%,rgba(244,55,31,0.18),transparent_60%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0.75)_0%,rgba(18,19,22,0.55)_45%,rgba(18,19,22,1)_100%)]" />
           </div>
-          <div className="container-page relative pt-28 pb-14 sm:pt-36 sm:pb-20">
+          <div className="container-page relative pt-32 pb-20 sm:pt-44 sm:pb-28">
             <div className="mx-auto max-w-[900px] text-center">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/8 px-3.5 py-1.5 text-[13px] font-semibold text-white ring-1 ring-white/12 ring-inset backdrop-blur" data-rise>
                 <span className="h-2 w-2 rounded-full bg-accent animate-pulse-dot" />
@@ -84,13 +84,6 @@ export default function Home() {
               </ul>
             </div>
 
-            <div className="relative mx-auto mt-14 max-w-[1040px] sm:mt-20" data-rise style={{ "--i": 9 } as React.CSSProperties}>
-              <div className="absolute -inset-x-10 -inset-y-6 rounded-full bg-accent/15 blur-3xl" aria-hidden="true" />
-              <p className="relative mb-3 text-center text-[12px] font-bold uppercase tracking-[0.14em] text-white/55">Try a lot. A demo, not a real auction.</p>
-              <div className="relative animate-float [animation-duration:9s]">
-                <ShowMock />
-              </div>
-            </div>
           </div>
         </section>
 
@@ -157,6 +150,23 @@ export default function Home() {
             </div>
           </div>
         </Section>
+
+        <section className="grain relative overflow-hidden bg-night py-16 text-white sm:py-24">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_400px_at_50%_100%,rgba(244,55,31,0.22),transparent_65%)]" aria-hidden="true" />
+          <div className="container-page relative">
+            <div className="mx-auto max-w-2xl text-center" data-reveal>
+              <p className="eyebrow mb-3">Try a lot</p>
+              <h2 className="display text-[32px] sm:text-[44px]">Bid in the last 15 seconds. <em>Watch the clock move.</em></h2>
+              <p className="mt-4 text-[17px] leading-relaxed text-night-text">A demo, not a real auction. The soft close is the one rule that makes sniping pointless, and it is easier to feel than to read.</p>
+            </div>
+            <div className="relative mx-auto mt-10 max-w-[1040px] sm:mt-14" data-reveal="scale">
+              <div className="absolute -inset-x-10 -inset-y-6 rounded-full bg-accent/15 blur-3xl" aria-hidden="true" />
+              <div className="relative">
+                <ShowMock />
+              </div>
+            </div>
+          </div>
+        </section>
 
         <Section tone="surface" eyebrow="How a show works" title={<>Four steps. <em>Twenty seconds</em> to understand it.</>}>
           <ol className="card relative overflow-hidden p-0 lg:grid lg:grid-cols-4" data-reveal>

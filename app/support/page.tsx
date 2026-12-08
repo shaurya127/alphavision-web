@@ -34,7 +34,7 @@ export default function Support() {
               <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-input bg-accent-tint text-accent-text"><GlobeIcon size={20} /></div>
               <h2 className="text-[19px]">From the order</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">Open the order in the app or at app.{company.domain}, then choose Raise a dispute or Track parcel.</p>
-              <span className="chip-in mt-4 inline-flex items-center gap-1.5 rounded-full bg-success-tint px-2.5 py-1 text-[12px] font-bold text-success" style={{ "--i": 1 } as React.CSSProperties}>
+              <span className="chip-in mt-4 inline-flex items-center gap-1.5 rounded-full bg-success-tint px-2.5 py-1 text-[12px] font-bold text-success-text" style={{ "--i": 1 } as React.CSSProperties}>
                 <VideoIcon size={14} /> Packing video already attached
               </span>
               <span className="absolute right-5 top-5 text-subtle transition-transform group-hover:translate-x-1 group-hover:text-accent-text"><ArrowRightIcon size={20} /></span>

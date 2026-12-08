@@ -37,7 +37,7 @@ export function RunSheetMock() {
               <span className={`flex-1 text-[14px] transition-[font-weight] ${k === "live" ? "font-semibold" : k === "sold" ? "text-muted" : ""}`}>{n}</span>
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold transition-colors duration-500 ${
-                  k === "sold" ? "bg-success-tint text-success" : k === "live" ? "bg-accent-text text-white" : k === "next" ? "bg-violet-tint text-violet" : "bg-surface text-subtle"
+                  k === "sold" ? "bg-success-tint text-success-text" : k === "live" ? "bg-accent-text text-white" : k === "next" ? "bg-violet-tint text-violet" : "bg-surface text-subtle"
                 }`}
               >
                 {k === "sold" && <CheckIcon size={12} />}

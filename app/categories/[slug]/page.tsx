@@ -58,7 +58,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
           <ol className="grid gap-4 sm:grid-cols-2">
             {c.whatToExpect.map((w, i) => (
               <li key={w} className="tilt card flex items-start gap-4 p-5 sm:p-6" data-reveal style={{ "--i": i } as React.CSSProperties}>
-                <span className="check-draw inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-input bg-success-tint text-success" style={{ "--i": i } as React.CSSProperties}><CheckIcon size={18} strokeWidth={2.5} /></span>
+                <span className="check-draw inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-input bg-success-tint text-success-text" style={{ "--i": i } as React.CSSProperties}><CheckIcon size={18} strokeWidth={2.5} /></span>
                 <span>
                   <span className="block text-[12px] font-bold uppercase tracking-wider text-subtle tnum">On camera · {i + 1}</span>
                   <span className="mt-1 block text-[16px] leading-relaxed text-ink">{w}</span>

@@ -163,7 +163,7 @@ export function ShowMock({ compact = false }: { compact?: boolean }) {
                 <p key={s.flash} className="animate-bid-flash -mx-1 rounded-chip px-1 text-[26px] font-bold leading-none tracking-tight tnum">{rupees(s.bid)}</p>
                 <p className="mt-1 text-[12px] text-muted">
                   {s.sold ? (
-                    <span className="font-semibold text-success">Sold to {s.sold === "You" ? "you" : s.sold}</span>
+                    <span className="font-semibold text-success-text">Sold to {s.sold === "You" ? "you" : s.sold}</span>
                   ) : (
                     <>
                       <span className="font-semibold text-ink">{s.leader === "You" ? "You are" : `${s.leader} is`}</span> winning

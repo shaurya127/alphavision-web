@@ -133,7 +133,7 @@ export default function Home() {
             </div>
             <div className="card card-hover grid gap-6 p-6 sm:p-8 lg:col-span-3 lg:grid-cols-[1fr_1fr] lg:items-center" data-reveal>
               <div>
-                <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-input bg-success-tint text-success"><ShieldIcon size={22} /></div>
+                <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-input bg-success-tint text-success-text"><ShieldIcon size={22} /></div>
                 <h3 className="text-[26px] leading-tight">48 hours to say something is wrong</h3>
                 <p className="mt-3 text-[16px] leading-relaxed text-muted">Raise it from the order. It is judged against the packing video, not an argument. If it is upheld, return shipping is on us and the refund goes back to the way you paid.</p>
                 <Link href="/returns" className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-accent-text">Read the returns policy <ArrowRightIcon size={18} /></Link>
@@ -147,7 +147,7 @@ export default function Home() {
                 ].map((e, i) => (
                   <li key={e.t} className="relative pb-5 last:pb-0">
                     <span className={`absolute -left-[31px] top-1 h-2.5 w-2.5 rounded-full ring-4 ring-white ${e.c}`} />
-                    <p className={`font-semibold ${i === 3 ? "text-success" : "text-ink"}`}>{e.t}</p>
+                    <p className={`font-semibold ${i === 3 ? "text-success-text" : "text-ink"}`}>{e.t}</p>
                     <p className="text-[13px] text-muted">{e.s}</p>
                   </li>
                 ))}

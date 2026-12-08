@@ -58,10 +58,10 @@ export default function DeleteAccount() {
           </div>
           <div className="space-y-5">
             <div className="card p-6" data-reveal="right">
-              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-input bg-success-tint text-success"><CheckIcon size={20} /></div>
+              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-input bg-success-tint text-success-text"><CheckIcon size={20} /></div>
               <h2 className="text-[19px]">What is deleted</h2>
               <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-muted">
-                {deleted.map((d, i) => <li key={d} className="flex gap-2.5"><span className="check-draw mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success-tint text-success" style={{ "--i": i } as React.CSSProperties}><CheckIcon size={12} strokeWidth={2.5} /></span>{d}</li>)}
+                {deleted.map((d, i) => <li key={d} className="flex gap-2.5"><span className="check-draw mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success-tint text-success-text" style={{ "--i": i } as React.CSSProperties}><CheckIcon size={12} strokeWidth={2.5} /></span>{d}</li>)}
               </ul>
             </div>
             <div className="card p-6" data-reveal="right" style={{ "--i": 1 } as React.CSSProperties}>

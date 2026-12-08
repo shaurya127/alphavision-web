@@ -98,7 +98,7 @@ export default function HowItWorks() {
                   ["Missing", "it went into the box on camera and was not in it."],
                 ].map(([k, v], i) => (
                   <li key={k} className="flex items-start gap-3">
-                    <span className="check-draw mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success-tint text-success" style={{ "--i": i } as React.CSSProperties}>
+                    <span className="check-draw mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success-tint text-success-text" style={{ "--i": i } as React.CSSProperties}>
                       <CheckIcon size={14} strokeWidth={2.5} />
                     </span>
                     <span><strong className="font-semibold">{k}:</strong> <span className="text-muted">{v}</span></span>

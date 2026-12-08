@@ -15,7 +15,7 @@ export function DisputeTimeline({ dark = false }: { dark?: boolean }) {
           {events.map((e, i) => (
             <li key={e.t} className="relative" data-reveal style={{ "--i": i } as React.CSSProperties}>
               <span className={`absolute -left-7 top-1.5 h-[15px] w-[15px] rounded-full ring-4 ${dark ? "ring-night-2" : "ring-white"} ${e.k === "ok" ? "bg-success" : dark ? "bg-white/70" : "bg-ink"}`} aria-hidden="true" />
-              <p className={`text-[15.5px] font-semibold ${e.k === "ok" ? "text-success" : ""}`}>{e.t}</p>
+              <p className={`text-[15.5px] font-semibold ${e.k === "ok" ? "text-success-text" : ""}`}>{e.t}</p>
               <p className={`text-[13.5px] ${dark ? "text-night-text" : "text-muted"}`}>{e.s}</p>
             </li>
           ))}
@@ -23,7 +23,7 @@ export function DisputeTimeline({ dark = false }: { dark?: boolean }) {
       </div>
       <span
         data-stamp
-        className="pointer-events-none absolute right-5 top-5 inline-block rounded-[10px] border-[3px] border-success px-3 py-1 text-[15px] font-black uppercase tracking-[0.18em] text-success sm:right-7 sm:top-7"
+        className="pointer-events-none absolute right-5 top-5 inline-block rounded-[10px] border-[3px] border-success-text px-3 py-1 text-[15px] font-black uppercase tracking-[0.18em] text-success-text sm:right-7 sm:top-7"
         aria-hidden="true"
       >
         Upheld

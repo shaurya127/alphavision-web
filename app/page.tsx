@@ -11,6 +11,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { ShowMock } from "@/components/ShowMock";
 import { Marquee } from "@/components/Marquee";
 import { PackingTimeline } from "@/components/PackingTimeline";
+import { SoftCloseRing } from "@/components/SoftCloseRing";
+import { DisputeTimeline } from "@/components/DisputeTimeline";
 import { StickyCta } from "@/components/StickyCta";
 import { liveCategories, upcomingCategories } from "@/content/categories";
 import { company } from "@/content/company";
@@ -98,56 +100,52 @@ export default function Home() {
           title={<>Three promises on <em>every</em> lot.</>}
           lead="Live commerce only works if the buyer can trust what they cannot touch. So the proof is built into the show, not added afterwards."
         >
-          <div className="grid gap-5 lg:grid-cols-3">
-            <div className="card card-hover grid gap-6 p-6 sm:p-8 lg:col-span-2 lg:grid-cols-[1fr_1.15fr] lg:items-center" data-reveal>
-              <div>
-                <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-input bg-accent-tint text-accent-text"><CameraIcon size={22} /></div>
-                <h3 className="text-[26px] leading-tight">Packed on camera</h3>
-                <p className="mt-3 text-[16px] leading-relaxed text-muted">Every order is filmed before it ships, from the lot on the table to the label on the box. The video sits on the order, and both sides can watch it.</p>
-                <Link href="/how-it-works" className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-accent-text">How packing works <ArrowRightIcon size={18} /></Link>
-              </div>
-              <PackingTimeline />
-            </div>
-            <div className="card card-hover flex flex-col p-6 sm:p-8" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-              <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-input bg-violet-tint text-violet"><ClockIcon size={22} /></div>
-              <h3 className="text-[26px] leading-tight">Nobody wins by sniping</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-muted">A bid in the last 15 seconds adds 30 more. The lot closes only when bidding stops.</p>
-              <div className="mt-auto pt-8">
-                <div className="flex items-end gap-1.5">
-                  <span className="text-[56px] font-bold leading-none tracking-tighter text-violet tnum">+30</span>
-                  <span className="pb-2 text-[16px] font-semibold text-muted">seconds</span>
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              {
+                icon: CameraIcon,
+                tint: "bg-accent-tint text-accent-text",
+                k: "The parcel",
+                t: "Packed on camera",
+                s: "Every order is filmed before it ships, from the lot on the table to the label on the box. The video sits on the order, and both sides can watch it.",
+                href: "/how-it-works",
+                cta: "How packing works",
+                visual: <PackingTimeline />,
+              },
+              {
+                icon: ClockIcon,
+                tint: "bg-violet-tint text-violet",
+                k: "The clock",
+                t: "Nobody wins by sniping",
+                s: "A bid in the last 15 seconds adds 30 more. The lot closes only when bidding stops, so there is no last-second snipe to beat.",
+                href: "/how-it-works",
+                cta: "How the soft close works",
+                visual: <SoftCloseRing />,
+              },
+              {
+                icon: ShieldIcon,
+                tint: "bg-success-tint text-success-text",
+                k: "The window",
+                t: "48 hours to say something is wrong",
+                s: "Raise it from the order. It is judged against the packing video, not an argument. Upheld means return shipping on us and a refund to the way you paid.",
+                href: "/returns",
+                cta: "Read the returns policy",
+                visual: <DisputeTimeline dark compact />,
+              },
+            ].map((p, i) => (
+              <article key={p.t} className="tilt card flex flex-col overflow-hidden" data-reveal style={{ "--i": i } as React.CSSProperties}>
+                <div className="p-3 pb-0">{p.visual}</div>
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <div className="flex items-center justify-between">
+                    <span className={`inline-flex h-10 w-10 items-center justify-center rounded-input ${p.tint}`}><p.icon size={20} /></span>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-subtle">{p.k}</span>
+                  </div>
+                  <h3 className="mt-5 text-[23px] leading-tight">{p.t}</h3>
+                  <p className="mt-2.5 text-[15.5px] leading-relaxed text-muted">{p.s}</p>
+                  <Link href={p.href} className="mt-auto inline-flex items-center gap-2 pt-5 text-[15px] font-semibold text-accent-text">{p.cta} <ArrowRightIcon size={18} /></Link>
                 </div>
-                <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface">
-                  <div className="h-full w-[32%] rounded-full bg-violet" />
-                </div>
-                <div className="mt-1.5 flex justify-between text-[11px] font-semibold uppercase tracking-wider text-subtle">
-                  <span>0:14 left</span>
-                  <span className="text-violet">bid placed → 0:44</span>
-                </div>
-              </div>
-            </div>
-            <div className="card card-hover grid gap-6 p-6 sm:p-8 lg:col-span-3 lg:grid-cols-[1fr_1fr] lg:items-center" data-reveal>
-              <div>
-                <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-input bg-success-tint text-success-text"><ShieldIcon size={22} /></div>
-                <h3 className="text-[26px] leading-tight">48 hours to say something is wrong</h3>
-                <p className="mt-3 text-[16px] leading-relaxed text-muted">Raise it from the order. It is judged against the packing video, not an argument. If it is upheld, return shipping is on us and the refund goes back to the way you paid.</p>
-                <Link href="/returns" className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-accent-text">Read the returns policy <ArrowRightIcon size={18} /></Link>
-              </div>
-              <ol className="relative space-y-0 border-l border-border pl-6 text-[14.5px]">
-                {[
-                  { t: "Delivered", s: "Tue, 6:40 pm", c: "bg-ink" },
-                  { t: "Dispute raised from the order", s: "14 h later, with photos", c: "bg-ink" },
-                  { t: "Compared with packing video", s: "02:14, lot on the table", c: "bg-ink" },
-                  { t: "Upheld, return label issued", s: "Refund to original payment", c: "bg-success" },
-                ].map((e, i) => (
-                  <li key={e.t} className="relative pb-5 last:pb-0">
-                    <span className={`absolute -left-[31px] top-1 h-2.5 w-2.5 rounded-full ring-4 ring-white ${e.c}`} />
-                    <p className={`font-semibold ${i === 3 ? "text-success-text" : "text-ink"}`}>{e.t}</p>
-                    <p className="text-[13px] text-muted">{e.s}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
+              </article>
+            ))}
           </div>
         </Section>
 

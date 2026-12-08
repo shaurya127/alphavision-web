@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Section, PageHero } from "@/components/Section";
 import { LeadForm } from "@/components/LeadForm";
+import { RunSheetMock } from "@/components/mocks";
 import { liveCategories } from "@/content/categories";
 import { pageMeta } from "@/lib/seo";
 import { CalendarIcon, ClockIcon, MicIcon, PackageIcon, UsersIcon, WalletIcon } from "@/components/icons";
@@ -30,8 +31,9 @@ export default function Host() {
       <main className="flex-1">
         <PageHero
           eyebrow="For hosts"
-          title="You bring the audience. We bring everything else."
+          title={<>You bring the audience. <em>We bring everything else.</em></>}
           lead="If people already watch you talk about cards, jewellery or collectibles, a show is the same thing with a buy button. The stock, the packing and the shipping are not your problem."
+          aside={<RunSheetMock />}
         >
           <a href="#form" className="btn-primary mt-7 h-12 px-6">Apply to host</a>
         </PageHero>
@@ -40,7 +42,7 @@ export default function Host() {
           <div className="container-page grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1fr]">
             <div>
               <p className="eyebrow mb-3">What hosts want to know</p>
-              <h2 className="text-[30px] leading-[1.08] sm:text-[38px]">What you earn, how much work it is, and whether you will look stupid.</h2>
+              <h2 className="display text-[32px] sm:text-[42px]">What you earn, how much work it is, and <em>whether you will look stupid.</em></h2>
               <p className="mt-4 text-[17px] leading-relaxed text-muted">Those are the three real questions. Answered below, in that order.</p>
             </div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-sheet shadow-float">
@@ -51,8 +53,8 @@ export default function Host() {
 
         <Section tone="surface">
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-            {answers.map((x) => (
-              <div key={x.q} className="card p-6 sm:p-7">
+            {answers.map((x, i) => (
+              <div key={x.q} className="card card-hover p-6 sm:p-7" data-reveal style={{ "--i": i } as React.CSSProperties}>
                 <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-input bg-accent-tint text-accent-text"><x.icon size={20} /></div>
                 <h3 className="text-[19px] leading-snug">{x.q}</h3>
                 <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{x.a}</p>
@@ -61,7 +63,7 @@ export default function Host() {
           </div>
         </Section>
 
-        <Section id="form" eyebrow="Apply" title="Tell us where your audience is." lead="Five fields. We reply with how a first show would run for your category.">
+        <Section id="form" eyebrow="Apply" title={<>Tell us where <em>your audience</em> is.</>} lead="Five fields. We reply with how a first show would run for your category.">
           <div className="max-w-3xl">
             <LeadForm
               kind="host"

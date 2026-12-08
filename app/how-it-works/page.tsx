@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Section, PageHero } from "@/components/Section";
 import { Faq } from "@/components/Faq";
+import { SoftCloseDemo } from "@/components/SoftCloseDemo";
 import { JsonLd } from "@/components/JsonLd";
 import { buyerFaqs } from "@/content/faqs";
 import { pageMeta } from "@/lib/seo";
@@ -35,28 +36,20 @@ export default function HowItWorks() {
       <main className="flex-1">
         <PageHero
           eyebrow="How it works"
-          title="Live auctions where the proof is part of the show."
+          title={<>Live auctions where the proof is <em>part of the show.</em></>}
           lead="Three rules make buying something you cannot touch feel safe: a soft close so nobody wins by sniping, packing on camera so the box is a record, and a 48-hour window judged against that record."
+          aside={<SoftCloseDemo />}
         />
 
-        <Section eyebrow="The auction" title="Nobody wins by sniping.">
+        <Section eyebrow="The auction" title={<>Nobody wins by <em>sniping.</em></>}>
           <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
-            {auction.map((a) => (
-              <div key={a.title} className="card p-6 sm:p-7">
+            {auction.map((a, i) => (
+              <div key={a.title} className="card card-hover p-6 sm:p-7" data-reveal style={{ "--i": i } as React.CSSProperties}>
                 <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-input bg-accent-tint text-accent-text"><a.icon size={22} /></div>
                 <h3 className="text-[20px] leading-snug">{a.title}</h3>
                 <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{a.text}</p>
               </div>
             ))}
-          </div>
-          <div className="mt-8 rounded-card border border-hairline bg-surface p-6 sm:p-8">
-            <p className="eyebrow mb-3">Example</p>
-            <ol className="grid gap-4 text-[15.5px] text-muted sm:grid-cols-4">
-              <li><span className="block font-semibold text-ink">0:30 left</span>Lot is at ₹9,200. You bid ₹9,400.</li>
-              <li><span className="block font-semibold text-ink">0:10 left</span>Someone bids ₹9,600. Timer jumps to 0:40.</li>
-              <li><span className="block font-semibold text-ink">0:12 left</span>You bid ₹9,800. Timer jumps to 0:42.</li>
-              <li><span className="block font-semibold text-ink">0:00</span>No further bids. You won it at ₹9,800.</li>
-            </ol>
           </div>
         </Section>
 
@@ -67,7 +60,7 @@ export default function HowItWorks() {
             </div>
             <div>
               <p className="eyebrow mb-3">Packed on camera</p>
-              <h2 className="text-[30px] leading-[1.08] sm:text-[40px]">The box is the receipt.</h2>
+              <h2 className="display text-[32px] sm:text-[44px]">The box is the <em>receipt.</em></h2>
               <ul className="mt-8 space-y-6">
                 {packing.map((p) => (
                   <li key={p.title} className="flex gap-4">
@@ -83,7 +76,7 @@ export default function HowItWorks() {
           </div>
         </section>
 
-        <Section eyebrow="Returns" title="48 hours to say something is wrong.">
+        <Section eyebrow="Returns" title={<>48 hours to say <em>something is wrong.</em></>}>
           <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
             <div className="card p-6 sm:p-8">
               <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-input bg-success-tint text-success"><ShieldIcon size={22} /></div>

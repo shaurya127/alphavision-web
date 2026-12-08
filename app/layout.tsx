@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/dm-sans/wght-italic.css";
 import "./globals.css";
 import { site } from "@/content/site";
 import { company } from "@/content/company";
 import { JsonLd } from "@/components/JsonLd";
+import { RevealObserver } from "@/components/motion/RevealObserver";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -48,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en-IN" className="h-full">
       <body className="flex min-h-full flex-col">
         <JsonLd data={organization} />
+        <RevealObserver />
         {children}
       </body>
     </html>

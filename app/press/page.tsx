@@ -30,7 +30,7 @@ export default function Press() {
     <>
       <Header />
       <main className="flex-1">
-        <PageHero eyebrow="Press" title="Logos, stills and the one paragraph." lead="Use the assets as they are. Do not recolour the mark, stretch it, or set body text in the accent colour." />
+        <PageHero eyebrow="Press" title={<>Logos, stills and <em>the one paragraph.</em></>} lead="Use the assets as they are. Do not recolour the mark, stretch it, or set body text in the accent colour." />
 
         <Section eyebrow="Logo" title="The mark and the wordmark.">
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">

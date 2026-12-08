@@ -57,12 +57,20 @@ The sell, host and delete-account forms POST to `/api/forms`, which validates, a
 
 `content/categories.ts`. Only entries with `live: true` get a tile on the home page and a page under `/categories/`. Wellness and clothing are off.
 
+## Interactive pieces
+
+- `components/ShowMock.tsx`: the hero demo. A simulated show with a lot timer, bot bidders, a soft close that adds 30 s when a bid lands in the last 15 s, and a rolling chat. Pure React state, no library, labelled as a demo for screen readers.
+- `components/SoftCloseDemo.tsx`: the single-rule version on the how-it-works page.
+- `components/PackingTimeline.tsx`: the packing-video illustration with chapters and a timecode.
+- `components/mocks.tsx`: vendor portal and run-sheet illustrations on the sell and host pages, labelled as sample figures.
+- Scroll reveals use one `RevealObserver` and `data-reveal` attributes, no animation library. Reduced motion turns them off.
+
 ## Images
 
 `public/images/` are AI-generated show stills used as stand-ins until real show photography arrives from the prototype package. Replace them in place; the components reference them by filename. Store badges in `public/badges/` are the official Apple and Google assets.
 
 ## Quality gates checked
 
-- Lighthouse mobile: performance 99, best practices 100, SEO 100. Accessibility is held below 100 by one item only: white text on the exact brand button `#F4371F` is 3.9:1. The brief asks for the button copied exactly, so this was left as is for Mayur to decide (either accept, or use `#DC2F19` for the button face).
+- Lighthouse mobile: performance 100, best practices 100, SEO 100 on home, sell, delete-account. Accessibility is 100 on home and 97 on pages with the brand button on white: white text on the exact `#F4371F` button face is 3.9:1. The brief asks for the button copied exactly, so this was left as is for Mayur to decide (either accept, or use `#DC2F19` for the button face).
 - Unknown category and legal version URLs return a real 404.
 - Security headers set in `next.config.ts`.

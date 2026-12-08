@@ -25,7 +25,7 @@ export default function DeleteAccount() {
         <section className="border-b border-hairline bg-white pt-14 pb-12 sm:pt-20 sm:pb-16">
           <div className="container-page max-w-3xl">
             <p className="eyebrow mb-3">Account deletion</p>
-            <h1 className="text-[36px] leading-[1.04] sm:text-[50px]">Delete your AlphaVision account and data.</h1>
+            <h1 className="display text-[40px] sm:text-[56px]" data-reveal>Delete your AlphaVision <em>account and data.</em></h1>
             <p className="mt-5 text-[18px] leading-relaxed text-muted">
               This page works even if you have uninstalled the app. You do not need to sign in. Give us the phone number or email the account was registered with and we will confirm the request with you on that channel before anything is deleted.
             </p>

@@ -18,10 +18,10 @@ export default function About() {
     <>
       <Header />
       <main className="flex-1">
-        <PageHero eyebrow="About" title="Live shopping only works if the buyer can trust what they cannot touch." lead="AlphaVision is being built in India for the categories where seeing a thing live actually matters: cards, jewellery and collectibles. Every design decision on the platform comes back to one question. Can the buyer trust it?" />
+        <PageHero eyebrow="About" title={<>Live shopping only works if the buyer can trust <em>what they cannot touch.</em></>} lead="AlphaVision is being built in India for the categories where seeing a thing live actually matters: cards, jewellery and collectibles. Every design decision on the platform comes back to one question. Can the buyer trust it?" />
 
         <section className="container-page grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr]">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-sheet shadow-float">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-sheet shadow-float" data-reveal="scale">
             <Image src="/images/studio-wide.jpg" alt="A small live-shopping studio at night, host preparing lots at the desk" fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" />
           </div>
           <div className="prose-legal">

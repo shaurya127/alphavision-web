@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { legalBodies, legalMeta } from "@/content/legal";
+import { ReadingProgress } from "./ReadingProgress";
 
 function fmt(iso: string) {
   return new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date(iso));
@@ -19,6 +20,7 @@ export function LegalPage({ slug, version }: { slug: string; version?: string })
 
   return (
     <>
+      <ReadingProgress />
       <Header />
       <main className="flex-1">
         <div className="border-b border-hairline bg-surface">

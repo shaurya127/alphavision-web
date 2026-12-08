@@ -32,16 +32,16 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
   const others = liveCategories.filter((x) => x.slug !== c.slug);
   return (
     <>
-      <Header dark />
+      <Header dark overlay />
       <main className="flex-1">
-        <section className="relative overflow-hidden bg-night text-white">
+        <section className="grain relative overflow-hidden bg-night text-white">
           <div className="absolute inset-0">
             <Image src={c.image} alt="" fill priority sizes="100vw" className="object-cover opacity-50" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0.5),rgba(18,19,22,0.95))]" />
           </div>
-          <div className="container-page relative py-20 sm:py-28">
+          <div className="container-page relative pt-32 pb-20 sm:pt-40 sm:pb-28">
             <p className="eyebrow mb-3">Category</p>
-            <h1 className="max-w-2xl text-[40px] leading-[1.02] sm:text-[60px]">Live {c.name.toLowerCase()}, opened on camera.</h1>
+            <h1 className="display max-w-2xl text-[44px] sm:text-[68px]" data-reveal>Live {c.name.toLowerCase()}, <em>opened on camera.</em></h1>
             <p className="mt-5 max-w-xl text-[18px] leading-relaxed text-night-text">{c.description}</p>
             <div className="mt-7 flex flex-wrap gap-2">
               {c.examples.map((e) => <span key={e} className="rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-medium ring-1 ring-white/15 ring-inset">{e}</span>)}
@@ -51,8 +51,8 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
 
         <Section eyebrow="What to expect" title={`How a ${c.name.toLowerCase()} show runs.`}>
           <ul className="grid gap-4 sm:grid-cols-2">
-            {c.whatToExpect.map((w) => (
-              <li key={w} className="card flex items-start gap-3 p-5">
+            {c.whatToExpect.map((w, i) => (
+              <li key={w} className="card card-hover flex items-start gap-3 p-5" data-reveal style={{ "--i": i } as React.CSSProperties}>
                 <CheckIcon size={20} className="mt-0.5 shrink-0 text-accent-text" />
                 <span className="text-[16px] leading-relaxed text-ink">{w}</span>
               </li>

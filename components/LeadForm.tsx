@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckIcon } from "./icons";
 import type { FormKind } from "@/lib/forms";
 
 type FieldSpec = {
@@ -68,8 +67,10 @@ export function LeadForm({
   if (state === "done" && ref) {
     return (
       <div className="card p-6 sm:p-8" role="status" aria-live="polite">
-        <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-success-tint text-success">
-          <CheckIcon size={22} />
+        <div className="mb-4 inline-flex h-12 w-12 animate-pop items-center justify-center rounded-full bg-success-tint text-success">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m5 12.5 4.5 4.5L19 7.5" strokeDasharray="40" className="animate-draw" />
+          </svg>
         </div>
         <h3 className="text-[22px]">{successTitle}</h3>
         <p className="mt-2 text-[15.5px] leading-relaxed text-muted">

@@ -17,7 +17,7 @@ export async function LiveNow() {
   if (status.live) {
     const s = status.live;
     return (
-      <div className="container-page -mt-7 relative z-10">
+      <div className="container-page mt-8">
         <a
           href={s.url}
           className="card flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4 transition-shadow hover:shadow-float sm:px-6"
@@ -45,7 +45,7 @@ export async function LiveNow() {
 
   const n = status.next!;
   return (
-    <div className="container-page -mt-7 relative z-10">
+    <div className="container-page mt-8">
       <Link
         href={n.url ?? company.appUrl}
         className="card flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4 transition-shadow hover:shadow-float sm:px-6"

@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Section, PageHero } from "@/components/Section";
 import { LeadForm } from "@/components/LeadForm";
+import { PortalMock } from "@/components/mocks";
 import { liveCategories } from "@/content/categories";
 import { pageMeta } from "@/lib/seo";
 import { CameraIcon, CheckIcon, PackageIcon, ScaleIcon, WalletIcon } from "@/components/icons";
@@ -51,8 +52,9 @@ export default function Sell() {
       <main className="flex-1">
         <PageHero
           eyebrow="For sellers"
-          title="Your stock sells faster in a show than on a shelf."
+          title={<>Your stock sells faster in a <em>show</em> than on a shelf.</>}
           lead="A jeweller, a card shop or a boutique can consign stock to live shows without running one. You keep title until it sells, you are paid after the return window, and unsold stock comes back."
+          aside={<PortalMock />}
         >
           <a href="#form" className="btn-primary mt-7 h-12 px-6">Tell us about your stock</a>
         </PageHero>
@@ -64,7 +66,7 @@ export default function Sell() {
             </div>
             <div>
               <p className="eyebrow mb-3">Consignment, the way it works here</p>
-              <h2 className="text-[30px] leading-[1.08] sm:text-[38px]">Three questions sellers ask first. In the order they ask them.</h2>
+              <h2 className="display text-[32px] sm:text-[42px]">Three questions sellers ask first. <em>In the order they ask them.</em></h2>
               <p className="mt-4 text-[17px] leading-relaxed text-muted">Do I get paid, when, and what happens if it does not sell. The answers are below, and the rest of the page is the detail.</p>
             </div>
           </div>
@@ -72,14 +74,14 @@ export default function Sell() {
 
         <Section tone="surface">
           <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
-            {answers.map((x) => (
-              <div key={x.q} className="card p-6 sm:p-7">
+            {answers.map((x, i) => (
+              <div key={x.q} className="card card-hover p-6 sm:p-7" data-reveal style={{ "--i": i } as React.CSSProperties}>
                 <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-input bg-violet-tint text-violet"><x.icon size={20} /></div>
                 <h3 className="text-[19px] leading-snug">{x.q}</h3>
                 <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{x.a}</p>
               </div>
             ))}
-            <div className="card bg-night p-6 text-white sm:p-7">
+            <div className="card bg-night p-6 text-white sm:p-7" data-reveal>
               <h3 className="text-[19px] leading-snug">What you need to onboard</h3>
               <p className="mt-2 text-[15px] text-night-text">Upload stock before any of it is finished. Documents block the payout, not the listing.</p>
               <ul className="mt-4 space-y-2 text-[15px]">
@@ -91,7 +93,7 @@ export default function Sell() {
           </div>
         </Section>
 
-        <Section id="form" eyebrow="Get in touch" title="Tell us what you have." lead="Seven fields. We reply with how your category runs in a show and what the next step is.">
+        <Section id="form" eyebrow="Get in touch" title={<>Tell us <em>what you have.</em></>} lead="Seven fields. We reply with how your category runs in a show and what the next step is.">
           <div className="max-w-3xl">
             <LeadForm
               kind="sell"

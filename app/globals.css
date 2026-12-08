@@ -34,20 +34,68 @@
   --shadow-card: 0 1px 2px rgba(22, 24, 29, 0.04), 0 10px 26px -14px rgba(22, 24, 29, 0.16);
   --shadow-float: 0 1px 2px rgba(22, 24, 29, 0.06), 0 30px 70px -30px rgba(22, 24, 29, 0.45);
   --shadow-dark-card: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 120px -30px rgba(244, 55, 31, 0.35), 0 30px 80px -40px rgba(0, 0, 0, 0.8);
 
   --tracking-tight: -0.03em;
-  --tracking-tighter: -0.04em;
+  --tracking-tighter: -0.045em;
 
-  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-bid-flash: bid-flash 0.7s ease-out;
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  --animate-draw: draw 0.6s ease-out 0.15s both;
 
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
   @keyframes pulse-dot {
     0%, 100% { box-shadow: 0 0 0 0 rgba(244, 55, 31, 0.55); }
     70% { box-shadow: 0 0 0 7px rgba(244, 55, 31, 0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes bid-flash {
+    0% { background-color: rgba(244, 55, 31, 0.35); }
+    100% { background-color: transparent; }
+  }
+  @keyframes pop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 40; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold leading-none transition-[background-color,transform,box-shadow,border-color,color] duration-200 select-none;
+  &:active { transform: translateY(1px) scale(0.99); }
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
@@ -72,6 +120,24 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 90ms);
+    will-change: opacity, transform;
+  }
+  [data-reveal="scale"] {
+    transform: translateY(16px) scale(0.97);
+  }
+  [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+  html:not(.js) [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.001ms !important;
@@ -79,12 +145,11 @@
       transition-duration: 0.001ms !important;
       scroll-behavior: auto !important;
     }
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
   }
-}
-
-@utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold leading-none transition-[background-color,transform,box-shadow,border-color] duration-200 select-none;
-  &:active { transform: translateY(1px); }
 }
 
 @layer components {
@@ -92,7 +157,7 @@
     @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
   }
   .btn-primary {
-    @apply btn bg-accent text-white shadow-primary hover:bg-accent-hover;
+    @apply btn bg-accent text-white shadow-primary hover:bg-accent-hover hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_1px_2px_rgba(180,30,12,0.32),0_14px_28px_-10px_rgba(244,55,31,0.6)] hover:-translate-y-px;
   }
   .btn-secondary {
     @apply btn border border-border bg-white text-ink hover:border-ink/30 hover:bg-surface;
@@ -106,17 +171,35 @@
   .card {
     @apply rounded-card border border-hairline bg-white shadow-card;
   }
+  .card-hover {
+    @apply transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-float;
+  }
   .eyebrow {
     @apply text-[12px] font-bold uppercase tracking-[0.12em] text-accent-text;
   }
   .bg-night .eyebrow {
     @apply text-accent;
   }
+  .display {
+    @apply font-bold tracking-tighter leading-[0.96];
+  }
+  .display em {
+    @apply not-italic text-accent;
+    font-style: italic;
+    font-variation-settings: "wght" 700;
+  }
+  .live-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-accent-text px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white;
+  }
+  .live-pill::before {
+    content: "";
+    @apply h-1.5 w-1.5 rounded-full bg-white animate-pulse-dot;
+  }
   .prose-legal {
     @apply text-[17px] leading-[1.7] text-ink;
   }
   .prose-legal h2 {
-    @apply mt-12 mb-4 text-[26px] leading-tight;
+    @apply mt-12 mb-4 scroll-mt-24 text-[26px] leading-tight;
   }
   .prose-legal h3 {
     @apply mt-8 mb-3 text-[19px] leading-snug;
@@ -141,5 +224,16 @@
   }
   .placeholder-flag {
     @apply rounded-chip bg-warning-tint px-1.5 py-0.5 font-mono text-[0.9em] text-[#7a5200];
+  }
+  .marquee-track {
+    @apply flex w-max animate-marquee gap-8 whitespace-nowrap;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.05) 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer;
   }
 }

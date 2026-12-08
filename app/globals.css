@@ -225,6 +225,9 @@
   .placeholder-flag {
     @apply rounded-chip bg-warning-tint px-1.5 py-0.5 font-mono text-[0.9em] text-[#7a5200];
   }
+  .bg-night .placeholder-flag {
+    @apply bg-[#f2c14e]/12 text-[#f2c14e];
+  }
   .marquee-track {
     @apply flex w-max animate-marquee gap-8 whitespace-nowrap;
   }

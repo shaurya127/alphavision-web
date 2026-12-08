@@ -11,7 +11,8 @@ import { P } from "@/components/Placeholder";
 import { company, isPlaceholder } from "@/content/company";
 import { supportFaqs } from "@/content/faqs";
 import { pageMeta } from "@/lib/seo";
-import { GlobeIcon, MailIcon, ShieldIcon, TrashIcon } from "@/components/icons";
+import { ArrowRightIcon, GlobeIcon, MailIcon, ShieldIcon, TrashIcon, VideoIcon } from "@/components/icons";
+import { LogoMark } from "@/components/Logo";
 
 export const metadata: Metadata = pageMeta({
   title: "Support, contact and grievance officer",
@@ -27,25 +28,30 @@ export default function Support() {
       <main className="flex-1">
         <PageHero eyebrow="Support" title={<>Help with an order, a return or <em>your account.</em></>} lead="Order problems are fastest from the order itself, because the packing video is already attached. Everything else is below." />
 
-        <Section>
+        <Section eyebrow="Pick the fastest route" title={<>Three doors. <em>The first one is usually right.</em></>}>
           <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
-            <div className="card card-hover p-6" data-reveal>
+            <a href={company.appUrl} className="tilt group card relative overflow-hidden p-6 sm:p-7" data-reveal>
               <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-input bg-accent-tint text-accent-text"><GlobeIcon size={20} /></div>
               <h2 className="text-[19px]">From the order</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">Open the order in the app or at <a href={company.appUrl} className="font-medium text-ink underline decoration-accent/50 underline-offset-4">app.{company.domain}</a>, then choose Raise a dispute or Track parcel. The packing video is right there.</p>
-            </div>
-            <div className="card card-hover p-6" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">Open the order in the app or at app.{company.domain}, then choose Raise a dispute or Track parcel.</p>
+              <span className="chip-in mt-4 inline-flex items-center gap-1.5 rounded-full bg-success-tint px-2.5 py-1 text-[12px] font-bold text-success" style={{ "--i": 1 } as React.CSSProperties}>
+                <VideoIcon size={14} /> Packing video already attached
+              </span>
+              <span className="absolute right-5 top-5 text-subtle transition-transform group-hover:translate-x-1 group-hover:text-accent-text"><ArrowRightIcon size={20} /></span>
+            </a>
+            <div className="tilt card p-6 sm:p-7" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
               <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-input bg-accent-tint text-accent-text"><MailIcon size={20} /></div>
               <h2 className="text-[19px]">By email</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                For anything that is not tied to one order: {isPlaceholder(company.support.email) ? <P v={company.support.email} /> : <a href={`mailto:${company.support.email}`} className="font-medium text-ink underline decoration-accent/50 underline-offset-4">{company.support.email}</a>}. Include your registered phone number so we can find you.
+                For anything not tied to one order: {isPlaceholder(company.support.email) ? <P v={company.support.email} /> : <a href={`mailto:${company.support.email}`} className="font-medium text-ink underline decoration-accent/50 underline-offset-4">{company.support.email}</a>}. Include your registered phone number so we can find you.
               </p>
             </div>
-            <div className="card card-hover p-6" data-reveal style={{ "--i": 2 } as React.CSSProperties}>
-              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-input bg-accent-tint text-accent-text"><TrashIcon size={20} /></div>
+            <Link href="/delete-account" className="tilt group card relative p-6 sm:p-7" data-reveal style={{ "--i": 2 } as React.CSSProperties}>
+              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-input bg-surface text-ink"><TrashIcon size={20} /></div>
               <h2 className="text-[19px]">Delete your account</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">Works without the app and without signing in. <Link href="/delete-account" className="font-medium text-ink underline decoration-accent/50 underline-offset-4">Request deletion here</Link>.</p>
-            </div>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">Works without the app and without signing in. Takes one form.</p>
+              <span className="absolute right-5 top-5 text-subtle transition-transform group-hover:translate-x-1 group-hover:text-accent-text"><ArrowRightIcon size={20} /></span>
+            </Link>
           </div>
         </Section>
 
@@ -54,23 +60,36 @@ export default function Support() {
         </Section>
 
         <Section id="grievance" eyebrow="Grievance officer" title="If something was not resolved, this is who is accountable.">
-          <div className="card max-w-3xl p-6 sm:p-8" data-reveal>
-            <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-input bg-violet-tint text-violet"><ShieldIcon size={22} /></div>
-            <p className="text-[15.5px] leading-relaxed text-muted">
-              Named under the Consumer Protection (E-Commerce) Rules, 2020, the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023.
-            </p>
-            <dl className="mt-6 grid gap-x-8 gap-y-3 text-[15.5px] sm:grid-cols-[160px_1fr]">
-              <dt className="font-semibold">Name</dt>
-              <dd className="text-muted"><P v={g.name} /></dd>
-              <dt className="font-semibold">Designation</dt>
-              <dd className="text-muted">{g.designation}</dd>
-              <dt className="font-semibold">Email</dt>
-              <dd className="text-muted"><P v={g.email} /></dd>
-              <dt className="font-semibold">Postal address</dt>
-              <dd className="text-muted"><P v={g.address} /></dd>
-              <dt className="font-semibold">Our commitment</dt>
-              <dd className="text-muted">Every grievance is acknowledged within {g.acknowledgeWithin} of receipt and resolved within {g.resolveWithin}.</dd>
-            </dl>
+          <div className="relative max-w-3xl rounded-sheet border-2 border-ink/10 p-2" data-reveal="scale">
+            <div className="rounded-[20px] border border-hairline bg-white p-6 sm:p-8">
+              <div className="flex items-start justify-between gap-4">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-input bg-violet-tint text-violet"><ShieldIcon size={22} /></div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1.5 text-[12px] font-bold uppercase tracking-wider text-muted"><LogoMark size={16} /> Named officer</span>
+              </div>
+              <p className="mt-5 text-[15.5px] leading-relaxed text-muted">
+                Named under the Consumer Protection (E-Commerce) Rules, 2020, the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023.
+              </p>
+              <dl className="mt-6 grid gap-x-8 gap-y-3 text-[15.5px] sm:grid-cols-[160px_1fr]">
+                <dt className="font-semibold">Name</dt>
+                <dd className="text-muted"><P v={g.name} /></dd>
+                <dt className="font-semibold">Designation</dt>
+                <dd className="text-muted">{g.designation}</dd>
+                <dt className="font-semibold">Email</dt>
+                <dd className="text-muted"><P v={g.email} /></dd>
+                <dt className="font-semibold">Postal address</dt>
+                <dd className="text-muted"><P v={g.address} /></dd>
+              </dl>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-card bg-surface p-4">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-subtle">Acknowledged within</p>
+                  <p className="mt-1 text-[22px] font-bold tracking-tight">{g.acknowledgeWithin}</p>
+                </div>
+                <div className="rounded-card bg-surface p-4">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-subtle">Resolved within</p>
+                  <p className="mt-1 text-[22px] font-bold tracking-tight">{g.resolveWithin}</p>
+                </div>
+              </div>
+            </div>
           </div>
         </Section>
       </main>

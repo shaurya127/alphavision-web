@@ -5,6 +5,7 @@ import { LiveChip } from "@/components/LiveChip";
 import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { LeadForm } from "@/components/LeadForm";
+import { Stepper } from "@/components/Stepper";
 import { P } from "@/components/Placeholder";
 import { company } from "@/content/company";
 import { pageMeta } from "@/lib/seo";
@@ -35,8 +36,12 @@ export default function DeleteAccount() {
           </div>
         </section>
 
-        <section className="container-page grid gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1fr]">
-          <div>
+        <section className="container-page py-10 sm:py-12">
+          <Stepper current={0} steps={[{ t: "You request it here", s: "Phone number or email the account uses. No sign-in." }, { t: "You confirm on that channel", s: "Nothing is deleted until you say yes to the confirmation." }, { t: "Deleted within 30 days", s: "A final message when it is done. Open orders are closed first." }]} />
+        </section>
+
+        <section className="container-page grid gap-10 pb-12 sm:pb-16 lg:grid-cols-[1fr_1fr]">
+          <div data-reveal>
             <LeadForm
               kind="delete-account"
               submitLabel="Request deletion"
@@ -52,14 +57,14 @@ export default function DeleteAccount() {
             </p>
           </div>
           <div className="space-y-5">
-            <div className="card p-6">
+            <div className="card p-6" data-reveal="right">
               <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-input bg-success-tint text-success"><CheckIcon size={20} /></div>
               <h2 className="text-[19px]">What is deleted</h2>
               <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-muted">
-                {deleted.map((d) => <li key={d} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-success" />{d}</li>)}
+                {deleted.map((d, i) => <li key={d} className="flex gap-2.5"><span className="check-draw mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success-tint text-success" style={{ "--i": i } as React.CSSProperties}><CheckIcon size={12} strokeWidth={2.5} /></span>{d}</li>)}
               </ul>
             </div>
-            <div className="card p-6">
+            <div className="card p-6" data-reveal="right" style={{ "--i": 1 } as React.CSSProperties}>
               <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-input bg-warning-tint text-warning"><ClockIcon size={20} /></div>
               <h2 className="text-[19px]">What has to be kept, and why</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">We will not promise that everything disappears, because it would not be true. Indian company and tax law require some records to be retained, and an open dispute stays open.</p>

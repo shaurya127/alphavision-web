@@ -1,4 +1,3 @@
-import { CheckIcon, PlayIcon } from "./icons";
 
 const shows = [
   { name: "Sealed Sunday", h: 28 },
@@ -40,7 +39,7 @@ export function PortalMock() {
         <div className="mt-3 flex h-24 items-end gap-2">
           {shows.map((s, i) => (
             <div key={i} className="flex h-full flex-1 flex-col items-center justify-end">
-              <div className={`w-full rounded-[6px] ${i >= 3 ? "bg-accent" : "bg-border"}`} style={{ height: `${s.h}%`, opacity: i >= 3 ? 0.55 + i * 0.15 : 1 }} />
+              <div className={`grow-bar w-full rounded-[6px] ${i >= 3 ? "bg-accent" : "bg-border"}`} style={{ height: `${s.h}%`, opacity: i >= 3 ? 0.55 + i * 0.15 : 1, "--i": i } as React.CSSProperties} />
             </div>
           ))}
         </div>
@@ -53,55 +52,4 @@ export function PortalMock() {
   );
 }
 
-const runSheet = [
-  { n: "Graded slab · 9", s: "Sold", k: "sold" },
-  { n: "Promo pack, sealed", s: "Sold", k: "sold" },
-  { n: "Sealed booster box", s: "On camera now", k: "live" },
-  { n: "Holo rare, ungraded", s: "Up next", k: "next" },
-  { n: "Vintage singles ×4", s: "Staged", k: "staged" },
-];
-
-export function RunSheetMock() {
-  return (
-    <div className="card overflow-hidden" aria-label="A show run sheet, illustrated">
-      <div className="flex items-center justify-between border-b border-hairline px-5 py-3">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-accent text-white"><PlayIcon size={12} /></span>
-          <div className="leading-tight">
-            <p className="text-[13px] font-semibold">Friday Night Rips</p>
-            <p className="text-[11px] text-subtle">Run sheet · 14 lots · rehearsed Thursday</p>
-          </div>
-        </div>
-        <span className="live-pill">On air</span>
-      </div>
-      <ol className="divide-y divide-hairline">
-        {runSheet.map((r, i) => (
-          <li key={r.n} className={`flex items-center gap-3 px-5 py-3 ${r.k === "live" ? "bg-accent-tint-2" : ""}`}>
-            <span className="w-5 text-[12px] font-bold text-subtle tnum">{i + 1}</span>
-            <span className={`flex-1 text-[14px] ${r.k === "live" ? "font-semibold" : ""}`}>{r.n}</span>
-            <span
-              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold ${
-                r.k === "sold" ? "bg-success-tint text-success" : r.k === "live" ? "bg-accent-text text-white" : r.k === "next" ? "bg-violet-tint text-violet" : "bg-surface text-subtle"
-              }`}
-            >
-              {r.k === "sold" && <CheckIcon size={12} />}
-              {r.s}
-            </span>
-          </li>
-        ))}
-      </ol>
-      <div className="grid grid-cols-3 divide-x divide-hairline border-t border-hairline text-center">
-        {[
-          ["Stock", "Consigned, not yours"],
-          ["Packing", "Done by the platform"],
-          ["Fee", "Flat + share of what clears"],
-        ].map(([a, b]) => (
-          <div key={a} className="px-2 py-3">
-            <p className="text-[10.5px] font-bold uppercase tracking-wider text-subtle">{a}</p>
-            <p className="mt-0.5 text-[12px] font-medium">{b}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+export { RunSheetMock } from "./RunSheetMock";

@@ -10,6 +10,7 @@ import { LogoMark } from "@/components/Logo";
 import { company } from "@/content/company";
 import { pageMeta } from "@/lib/seo";
 import { ArrowUpRightIcon } from "@/components/icons";
+import { CopyButton } from "@/components/CopyButton";
 
 export const metadata: Metadata = pageMeta({
   title: "Press kit",
@@ -36,16 +37,16 @@ export default function Press() {
 
         <Section eyebrow="Logo" title="The mark and the wordmark.">
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-            <div className="card flex flex-col items-center justify-center gap-6 p-10">
+            <div className="tilt card flex flex-col items-center justify-center gap-6 p-10" data-reveal="scale">
               <div className="flex items-center gap-3"><LogoMark size={48} /><span className="text-[32px] font-bold tracking-tight">AlphaVision</span></div>
               <a href="/press/alphavision-logo.svg" download className="btn-secondary h-10 text-[14px]">SVG, on light <ArrowUpRightIcon size={16} /></a>
             </div>
-            <div className="card flex flex-col items-center justify-center gap-6 bg-night p-10 text-white">
+            <div className="tilt card flex flex-col items-center justify-center gap-6 bg-night p-10 text-white" data-reveal="scale" style={{ "--i": 1 } as React.CSSProperties}>
               <div className="flex items-center gap-3"><LogoMark size={48} /><span className="text-[32px] font-bold tracking-tight">AlphaVision</span></div>
               <a href="/press/alphavision-logo-dark.svg" download className="btn-dark h-10 text-[14px]">SVG, on dark <ArrowUpRightIcon size={16} /></a>
             </div>
-            <div className="card flex flex-col items-center justify-center gap-6 p-10 sm:col-span-2">
-              <LogoMark size={72} />
+            <div className="tilt card flex flex-col items-center justify-center gap-6 bg-[radial-gradient(circle_at_center,#fff_0,#f5f6f7_70%)] p-10 sm:col-span-2" data-reveal="scale" style={{ "--i": 2 } as React.CSSProperties}>
+              <span className="animate-float inline-block"><LogoMark size={72} /></span>
               <a href="/icon.svg" download className="btn-secondary h-10 text-[14px]">App mark, SVG <ArrowUpRightIcon size={16} /></a>
             </div>
           </div>
@@ -54,15 +55,18 @@ export default function Press() {
         <Section tone="surface" eyebrow="Boilerplate" title="About AlphaVision, in one paragraph.">
           <div className="card max-w-3xl p-6 sm:p-8">
             <p className="text-[17px] leading-relaxed text-ink">{boilerplate}</p>
-            <p className="mt-5 text-[14px] text-subtle">Operated by <P v={company.legalName} />. Press contact: <P v={company.support.press} />.</p>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-[14px] text-subtle">Operated by <P v={company.legalName} />. Press contact: <P v={company.support.press} />.</p>
+              <CopyButton text={boilerplate} label="Copy paragraph" />
+            </div>
           </div>
         </Section>
 
         <Section eyebrow="Stills" title="Show stills, for editorial use.">
           <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-            {stills.map((s) => (
-              <li key={s.src} className="card overflow-hidden">
-                <div className="relative aspect-[16/10]"><Image src={s.src} alt={s.name} fill sizes="(min-width: 640px) 560px, 100vw" className="object-cover" /></div>
+            {stills.map((s, i) => (
+              <li key={s.src} className="group card overflow-hidden" data-reveal="scale" style={{ "--i": i } as React.CSSProperties}>
+                <div className="relative aspect-[16/10] overflow-hidden"><Image src={s.src} alt={s.name} fill sizes="(min-width: 640px) 560px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" /></div>
                 <div className="flex items-center justify-between p-4">
                   <span className="text-[15px] font-medium">{s.name}</span>
                   <a href={s.src} download className="inline-flex items-center gap-1 text-[14px] font-semibold text-accent-text">Download <ArrowUpRightIcon size={16} /></a>

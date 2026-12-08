@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { LiveChip } from "@/components/LiveChip";
@@ -8,10 +7,12 @@ import { Footer } from "@/components/Footer";
 import { Section, PageHero } from "@/components/Section";
 import { Faq } from "@/components/Faq";
 import { SoftCloseDemo } from "@/components/SoftCloseDemo";
+import { PackingTimeline } from "@/components/PackingTimeline";
+import { DisputeTimeline } from "@/components/DisputeTimeline";
 import { JsonLd } from "@/components/JsonLd";
 import { buyerFaqs } from "@/content/faqs";
 import { pageMeta } from "@/lib/seo";
-import { ArrowRightIcon, CameraIcon, ClockIcon, GavelIcon, PackageIcon, ShieldIcon, TruckIcon, WalletIcon } from "@/components/icons";
+import { ArrowRightIcon, CameraIcon, CheckIcon, ClockIcon, GavelIcon, PackageIcon, TruckIcon, WalletIcon } from "@/components/icons";
 
 export const metadata: Metadata = pageMeta({
   title: "How AlphaVision works: soft-close auctions, packed on camera, 48-hour returns",
@@ -43,30 +44,37 @@ export default function HowItWorks() {
           aside={<SoftCloseDemo />}
         />
 
-        <Section eyebrow="The auction" title={<>Nobody wins by <em>sniping.</em></>}>
-          <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
+        <Section eyebrow="The auction" title={<>Nobody wins by <em>sniping.</em></>} lead="Three rules, in the order they matter in a show.">
+          <ol className="relative">
+            <div className="absolute left-[27px] top-6 bottom-6 w-px bg-border sm:left-[35px]" aria-hidden="true" />
+            <div className="absolute left-[27px] top-6 bottom-6 w-px bg-accent sm:left-[35px]" data-line aria-hidden="true" />
             {auction.map((a, i) => (
-              <div key={a.title} className="card card-hover p-6 sm:p-7" data-reveal style={{ "--i": i } as React.CSSProperties}>
-                <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-input bg-accent-tint text-accent-text"><a.icon size={22} /></div>
-                <h3 className="text-[20px] leading-snug">{a.title}</h3>
-                <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{a.text}</p>
-              </div>
+              <li key={a.title} className="relative grid grid-cols-[56px_1fr] gap-5 py-7 sm:grid-cols-[72px_1fr] sm:gap-8 sm:py-9" data-reveal style={{ "--i": i } as React.CSSProperties}>
+                <span className="relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-[18px] bg-white text-accent-text shadow-card ring-1 ring-hairline sm:h-[72px] sm:w-[72px] sm:rounded-[22px]">
+                  <a.icon size={26} />
+                </span>
+                <div className="max-w-2xl">
+                  <p className="text-[12px] font-bold uppercase tracking-wider text-subtle tnum">Rule {i + 1}</p>
+                  <h3 className="mt-1 text-[24px] leading-tight sm:text-[30px]">{a.title}</h3>
+                  <p className="mt-2.5 text-[16px] leading-relaxed text-muted sm:text-[17px]">{a.text}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </Section>
 
-        <section className="bg-night py-16 text-white sm:py-24">
-          <div className="container-page grid items-center gap-10 lg:grid-cols-2">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-sheet ring-1 ring-white/10 shadow-dark-card">
-              <Image src="/images/packing.jpg" alt="A parcel being sealed on a packing table while a phone records it" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+        <section className="grain relative bg-night py-16 text-white sm:py-24">
+          <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div data-reveal="scale" className="animate-float">
+              <PackingTimeline />
             </div>
             <div>
               <p className="eyebrow mb-3">Packed on camera</p>
               <h2 className="display text-[32px] sm:text-[44px]">The box is the <em>receipt.</em></h2>
               <ul className="mt-8 space-y-6">
-                {packing.map((p) => (
-                  <li key={p.title} className="flex gap-4">
-                    <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-input bg-white/10 text-white"><p.icon size={20} /></div>
+                {packing.map((p, i) => (
+                  <li key={p.title} className="flex gap-4" data-reveal="left" style={{ "--i": i } as React.CSSProperties}>
+                    <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-input bg-white/10 text-white ring-1 ring-white/10"><p.icon size={20} /></div>
                     <div>
                       <h3 className="text-[18px]">{p.title}</h3>
                       <p className="mt-1 text-[15.5px] leading-relaxed text-night-text">{p.text}</p>
@@ -79,25 +87,30 @@ export default function HowItWorks() {
         </section>
 
         <Section eyebrow="Returns" title={<>48 hours to say <em>something is wrong.</em></>}>
-          <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
-            <div className="card p-6 sm:p-8">
-              <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-input bg-success-tint text-success"><ShieldIcon size={22} /></div>
+          <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:gap-8">
+            <div className="card p-6 sm:p-8" data-reveal>
               <h3 className="text-[20px]">What counts</h3>
-              <ul className="mt-3 space-y-2 text-[15.5px] text-muted">
-                <li>Wrong item: the video shows one lot, you got another.</li>
-                <li>Damaged: intact on camera, broken on arrival.</li>
-                <li>Not as shown: grade, weight or hallmark differs from what the host showed.</li>
-                <li>Missing: it went into the box on camera and was not in it.</li>
+              <ul className="mt-4 space-y-3 text-[15.5px] text-ink">
+                {[
+                  ["Wrong item", "the video shows one lot, you got another."],
+                  ["Damaged", "intact on camera, broken on arrival."],
+                  ["Not as shown", "grade, weight or hallmark differs from what the host showed."],
+                  ["Missing", "it went into the box on camera and was not in it."],
+                ].map(([k, v], i) => (
+                  <li key={k} className="flex items-start gap-3">
+                    <span className="check-draw mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success-tint text-success" style={{ "--i": i } as React.CSSProperties}>
+                      <CheckIcon size={14} strokeWidth={2.5} />
+                    </span>
+                    <span><strong className="font-semibold">{k}:</strong> <span className="text-muted">{v}</span></span>
+                  </li>
+                ))}
               </ul>
-            </div>
-            <div className="card p-6 sm:p-8">
-              <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-input bg-surface text-ink"><ClockIcon size={22} /></div>
-              <h3 className="text-[20px]">How it is decided</h3>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
-                You raise it from the order with photos. We open the packing video. The seller sees the same footage. If it is upheld, return shipping is on us and the refund goes back to the way you paid. No argument about who said what, because the record exists.
+              <p className="mt-6 text-[15.5px] leading-relaxed text-muted">
+                You raise it from the order with photos. We open the packing video. The seller sees the same footage. If it is upheld, return shipping is on us and the refund goes back to the way you paid.
               </p>
               <Link href="/returns" className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-accent-text">Full returns policy <ArrowRightIcon size={18} /></Link>
             </div>
+            <DisputeTimeline />
           </div>
         </Section>
 

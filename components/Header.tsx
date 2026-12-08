@@ -18,10 +18,6 @@ export function Header({ dark = false }: { dark?: boolean }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -68,11 +64,11 @@ export function Header({ dark = false }: { dark?: boolean }) {
       >
         <nav className="container-page flex flex-col py-3" aria-label="Mobile">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="py-3 text-[17px] font-medium">
+            <Link key={n.href} href={n.href} className="py-3 text-[17px] font-medium" onClick={() => setOpen(false)}>
               {n.label}
             </Link>
           ))}
-          <Link href="/#download" className="btn-primary mt-2 mb-3 h-12">
+          <Link href="/#download" className="btn-primary mt-2 mb-3 h-12" onClick={() => setOpen(false)}>
             Download the app
           </Link>
         </nav>

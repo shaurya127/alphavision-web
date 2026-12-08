@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { LiveChip } from "@/components/LiveChip";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LiveNow } from "@/components/LiveNow";
@@ -40,7 +41,7 @@ function Word({ children, i }: { children: React.ReactNode; i: number }) {
 export default function Home() {
   return (
     <>
-      <Header dark overlay />
+      <Header dark overlay chip={<Suspense><LiveChip dark /></Suspense>} />
       <main>
         <section className="grain relative overflow-hidden bg-night text-white">
           <div className="absolute inset-0" aria-hidden="true">

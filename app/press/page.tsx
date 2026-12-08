@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Header } from "@/components/Header";
+import { LiveChip } from "@/components/LiveChip";
+import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { Section, PageHero } from "@/components/Section";
 import { P } from "@/components/Placeholder";
@@ -28,7 +30,7 @@ const stills = [
 export default function Press() {
   return (
     <>
-      <Header />
+      <Header chip={<Suspense><LiveChip /></Suspense>} />
       <main className="flex-1">
         <PageHero eyebrow="Press" title={<>Logos, stills and <em>the one paragraph.</em></>} lead="Use the assets as they are. Do not recolour the mark, stretch it, or set body text in the accent colour." />
 

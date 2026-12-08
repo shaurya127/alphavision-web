@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
+import { LiveChip } from "@/components/LiveChip";
+import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { Section, PageHero } from "@/components/Section";
 import { Faq } from "@/components/Faq";
@@ -21,7 +23,7 @@ export default function Support() {
   const g = company.grievanceOfficer;
   return (
     <>
-      <Header />
+      <Header chip={<Suspense><LiveChip /></Suspense>} />
       <main className="flex-1">
         <PageHero eyebrow="Support" title={<>Help with an order, a return or <em>your account.</em></>} lead="Order problems are fastest from the order itself, because the packing video is already attached. Everything else is below." />
 

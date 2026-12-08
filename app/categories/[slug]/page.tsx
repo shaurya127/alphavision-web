@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LiveChip } from "@/components/LiveChip";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Section } from "@/components/Section";
@@ -32,7 +34,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
   const others = liveCategories.filter((x) => x.slug !== c.slug);
   return (
     <>
-      <Header dark overlay />
+      <Header dark overlay chip={<Suspense><LiveChip dark /></Suspense>} />
       <main className="flex-1">
         <section className="grain relative overflow-hidden bg-night text-white">
           <div className="absolute inset-0">

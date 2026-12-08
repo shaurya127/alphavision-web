@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "./Header";
+import { LiveChip } from "./LiveChip";
+import { Suspense } from "react";
 import { Footer } from "./Footer";
 import { legalBodies, legalMeta } from "@/content/legal";
 import { ReadingProgress } from "./ReadingProgress";
@@ -21,7 +23,7 @@ export function LegalPage({ slug, version }: { slug: string; version?: string })
   return (
     <>
       <ReadingProgress />
-      <Header />
+      <Header chip={<Suspense><LiveChip /></Suspense>} />
       <main className="flex-1">
         <div className="border-b border-hairline bg-surface">
           <div className="container-page py-12 sm:py-16">

@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Header } from "@/components/Header";
+import { LiveChip } from "@/components/LiveChip";
+import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 
 export default function NotFound() {
   return (
     <>
-      <Header />
+      <Header chip={<Suspense><LiveChip /></Suspense>} />
       <main className="flex flex-1 items-center">
         <div className="container-page py-24 text-center">
           <p className="eyebrow mb-3">404</p>

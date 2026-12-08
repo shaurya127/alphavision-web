@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Header } from "@/components/Header";
+import { LiveChip } from "@/components/LiveChip";
+import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { Section, PageHero } from "@/components/Section";
 import { P } from "@/components/Placeholder";
@@ -16,7 +18,7 @@ export const metadata: Metadata = pageMeta({
 export default function About() {
   return (
     <>
-      <Header />
+      <Header chip={<Suspense><LiveChip /></Suspense>} />
       <main className="flex-1">
         <PageHero eyebrow="About" title={<>Live shopping only works if the buyer can trust <em>what they cannot touch.</em></>} lead="AlphaVision is being built in India for the categories where seeing a thing live actually matters: cards, jewellery and collectibles. Every design decision on the platform comes back to one question. Can the buyer trust it?" />
 

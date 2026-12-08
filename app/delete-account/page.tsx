@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
+import { LiveChip } from "@/components/LiveChip";
+import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { LeadForm } from "@/components/LeadForm";
 import { P } from "@/components/Placeholder";
@@ -20,7 +22,7 @@ const kept = ["Tax invoices, payment and payout records, for as long as Indian c
 export default function DeleteAccount() {
   return (
     <>
-      <Header />
+      <Header chip={<Suspense><LiveChip /></Suspense>} />
       <main className="flex-1">
         <section className="border-b border-hairline bg-white pt-14 pb-12 sm:pt-20 sm:pb-16">
           <div className="container-page max-w-3xl">

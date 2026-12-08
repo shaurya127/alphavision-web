@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Header } from "@/components/Header";
+import { LiveChip } from "@/components/LiveChip";
+import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { Section, PageHero } from "@/components/Section";
 import { LeadForm } from "@/components/LeadForm";
@@ -48,7 +50,7 @@ const onboarding = ["GST certificate", "PAN card", "Bank account for payouts", "
 export default function Sell() {
   return (
     <>
-      <Header />
+      <Header chip={<Suspense><LiveChip /></Suspense>} />
       <main className="flex-1">
         <PageHero
           eyebrow="For sellers"

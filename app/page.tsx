@@ -24,6 +24,13 @@ const steps = [
   { icon: PackageIcon, at: "0:20", title: "Packed on camera, shipped insured", text: "Filmed from table to tape. Tracked to your door, video on the order." },
 ];
 
+const hotspots = [
+  { x: "61%", y: "36%", t: "The lot, to the lens", s: "Corners, centering and the grade label, front and back, before bidding opens.", side: "left" },
+  { x: "79%", y: "44%", t: "One phone, one take", s: "The same camera that runs the show films the packing afterwards.", side: "left" },
+  { x: "22%", y: "30%", t: "Stock on the shelf", s: "Every lot in the run sheet is in the room, staged and numbered.", side: "right" },
+  { x: "40%", y: "78%", t: "Chat answered live", s: "Ships to Kochi? Show the back? Asked and answered on air.", side: "right" },
+];
+
 const chapters = [
   { img: "/images/packing.jpg", tag: "Filmed", title: "From the table to the tape", text: "The packing video starts with the lot on the table and ends with the sealed box and its label. It is attached to your order before the courier picks it up." },
   { img: "/images/studio-wide.jpg", tag: "Insured", title: "Tracked and insured for the sale price", text: "Every parcel is insured in transit. The tracking link lands on WhatsApp and on the order." },
@@ -45,9 +52,9 @@ export default function Home() {
       <main>
         <section className="grain relative overflow-hidden bg-night text-white">
           <div className="absolute inset-0" aria-hidden="true">
-            <Image src="/images/hero-show.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[70%_30%] opacity-[0.28]" />
-            <div className="absolute inset-0 bg-[radial-gradient(1000px_600px_at_75%_40%,rgba(244,55,31,0.18),transparent_60%)]" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0.75)_0%,rgba(18,19,22,0.55)_45%,rgba(18,19,22,1)_100%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(900px_520px_at_50%_-10%,rgba(244,55,31,0.28),transparent_65%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(700px_400px_at_85%_70%,rgba(91,70,184,0.18),transparent_60%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0)_0%,rgba(18,19,22,0)_70%,rgba(18,19,22,1)_100%)]" />
           </div>
           <div className="container-page relative pt-28 pb-14 sm:pt-36 sm:pb-20">
             <div className="mx-auto max-w-[900px] text-center">
@@ -157,6 +164,59 @@ export default function Home() {
             </div>
           </div>
         </Section>
+
+        <section className="grain relative overflow-hidden bg-night py-16 text-white sm:py-24">
+          <div className="container-page">
+            <div className="max-w-2xl" data-reveal>
+              <p className="eyebrow mb-3">Inside a show</p>
+              <h2 className="display text-[32px] sm:text-[44px]">What the camera is <em>pointed at.</em></h2>
+              <p className="mt-4 text-[17px] leading-relaxed text-night-text">Hover or tap a marker. Everything a buyer needs to see is shown to the lens before bidding opens.</p>
+            </div>
+            <div className="relative mt-10 overflow-hidden rounded-sheet ring-1 ring-white/10 shadow-dark-card" data-reveal="scale">
+              <div className="relative aspect-[4/3] sm:aspect-[16/9]">
+                <Image src="/images/hero-show.jpg" alt="A host holds a graded card up to the phone camera in a small studio lined with collectibles" fill sizes="(min-width: 1280px) 1120px, 100vw" className="object-cover" data-ken />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0)_50%,rgba(18,19,22,0.85))]" aria-hidden="true" />
+              </div>
+              {hotspots.map((h, i) => (
+                <div key={h.t} className="group absolute" style={{ left: h.x, top: h.y }}>
+                  <button
+                    type="button"
+                    className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-float ring-2 ring-accent transition-transform hover:scale-110 focus-visible:scale-110"
+                    aria-label={`${h.t}: ${h.s}`}
+                    aria-describedby={`hotspot-${i}`}
+                  >
+                    <span className="absolute inset-0 rounded-full bg-accent/40 animate-pulse-dot" aria-hidden="true" />
+                    <span className="relative text-[13px] font-bold tnum">{i + 1}</span>
+                  </button>
+                  <div
+                    id={`hotspot-${i}`}
+                    role="tooltip"
+                    className={`pointer-events-none absolute z-10 w-[220px] rounded-card bg-night-2 p-3.5 text-left opacity-0 shadow-dark-card ring-1 ring-white/10 transition-[opacity,transform] duration-300 group-hover:opacity-100 group-focus-within:opacity-100 ${h.side === "left" ? "right-12 top-0" : "left-12 top-0"} ${h.side === "left" ? "translate-x-2 group-hover:translate-x-0 group-focus-within:translate-x-0" : "-translate-x-2 group-hover:translate-x-0 group-focus-within:translate-x-0"}`}
+                  >
+                    <p className="text-[14px] font-bold">{h.t}</p>
+                    <p className="mt-1 text-[13px] leading-snug text-night-text">{h.s}</p>
+                  </div>
+                </div>
+              ))}
+              <ol className="absolute inset-x-0 bottom-0 hidden gap-6 p-6 sm:flex sm:p-7" aria-hidden="true">
+                {hotspots.map((h, i) => (
+                  <li key={h.t} className="flex items-center gap-2 text-[13.5px] font-medium text-white/85">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/15 text-[11px] font-bold ring-1 ring-white/20 tnum">{i + 1}</span>
+                    {h.t}
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <ol className="mt-5 grid gap-3 sm:hidden">
+              {hotspots.map((h, i) => (
+                <li key={h.t} className="flex items-start gap-3 rounded-card bg-white/6 p-4 ring-1 ring-white/10">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/15 text-[12px] font-bold tnum">{i + 1}</span>
+                  <span><span className="block text-[15px] font-semibold">{h.t}</span><span className="text-[13.5px] text-night-text">{h.s}</span></span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
         <Section tone="surface" eyebrow="How a show works" title={<>Four steps. <em>Twenty seconds</em> to understand it.</>}>
           <ol className="card relative overflow-hidden p-0 lg:grid lg:grid-cols-4" data-reveal>

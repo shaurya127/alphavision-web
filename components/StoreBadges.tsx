@@ -24,7 +24,7 @@ export function StoreBadges({ className = "" }: { className?: string }) {
         <Image src="/badges/app-store.svg" alt="" width={120} height={40} className="h-10 w-auto" />
       </Badge>
       <Badge href={company.stores.playStore} label="Get it on Google Play">
-        <Image src="/badges/google-play.png" alt="" width={646} height={250} className="h-[59px] w-auto -m-[9px]" />
+        <Image src="/badges/google-play.png" alt="" width={152} height={59} className="-m-[9px] h-[59px] w-[152px]" />
       </Badge>
     </div>
   );

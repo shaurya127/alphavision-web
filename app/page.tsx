@@ -50,7 +50,7 @@ export default function Home() {
           </div>
           <div className="container-page relative grid items-center gap-12 pt-28 pb-16 sm:pt-36 sm:pb-24 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
             <div className="max-w-[600px]">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/8 px-3.5 py-1.5 text-[13px] font-semibold text-white ring-1 ring-white/12 ring-inset backdrop-blur" data-reveal>
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/8 px-3.5 py-1.5 text-[13px] font-semibold text-white ring-1 ring-white/12 ring-inset backdrop-blur" data-rise>
                 <span className="h-2 w-2 rounded-full bg-accent animate-pulse-dot" />
                 Live auctions, built for India
               </span>
@@ -59,10 +59,10 @@ export default function Home() {
                 <br />
                 <Word i={4}>Then</Word> <Word i={5}>buy</Word> <Word i={6}>it.</Word>
               </h1>
-              <p className="mt-6 max-w-[480px] text-[19px] leading-relaxed text-night-text sm:text-[21px]" data-reveal style={{ "--i": 6 } as React.CSSProperties}>
+              <p className="mt-6 max-w-[480px] text-[19px] leading-relaxed text-night-text sm:text-[21px]" data-rise style={{ "--i": 6 } as React.CSSProperties}>
                 Live shopping, with the proof on camera.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3" data-reveal style={{ "--i": 7 } as React.CSSProperties}>
+              <div className="mt-8 flex flex-wrap items-center gap-3" data-rise style={{ "--i": 7 } as React.CSSProperties}>
                 <Link href="#download" className="btn-primary h-13 px-7 text-[16px]">
                   Download the app
                 </Link>
@@ -70,7 +70,7 @@ export default function Home() {
                   <PlayIcon size={18} /> See a show
                 </a>
               </div>
-              <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-[14px] font-medium text-night-text" data-reveal style={{ "--i": 8 } as React.CSSProperties}>
+              <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-[14px] font-medium text-night-text" data-rise style={{ "--i": 8 } as React.CSSProperties}>
                 {[
                   { icon: CameraIcon, t: "Packed on camera" },
                   { icon: ClockIcon, t: "Nobody wins by sniping" },
@@ -82,7 +82,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div className="relative lg:pl-4" data-reveal="scale" style={{ "--i": 3 } as React.CSSProperties}>
+            <div className="relative lg:pl-4" data-rise style={{ "--i": 3 } as React.CSSProperties}>
               <div className="absolute -inset-10 rounded-full bg-accent/15 blur-3xl" aria-hidden="true" />
               <div className="relative animate-float [animation-duration:9s]">
                 <ShowMock />
@@ -195,12 +195,12 @@ export default function Home() {
             </div>
             <div className="space-y-5">
               {chapters.map((c, i) => (
-                <figure key={c.tag} className="group relative overflow-hidden rounded-sheet ring-1 ring-white/10 shadow-dark-card" data-reveal="scale" style={{ "--i": i } as React.CSSProperties}>
-                  <div className="relative aspect-[16/10]">
+                <figure key={c.tag} className="group relative overflow-hidden rounded-sheet bg-night-2 ring-1 ring-white/10 shadow-dark-card" data-reveal="scale" style={{ "--i": i } as React.CSSProperties}>
+                  <div className="relative aspect-[4/3] sm:aspect-[16/10]">
                     <Image src={c.img} alt={c.title} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0)_30%,rgba(18,19,22,0.92))]" />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0)_20%,rgba(18,19,22,0.35)_60%,rgba(18,19,22,0.98))] max-sm:bg-[linear-gradient(180deg,rgba(18,19,22,0),rgba(18,19,22,0.6))]" />
                   </div>
-                  <figcaption className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+                  <figcaption className="relative -mt-10 p-5 sm:absolute sm:inset-x-0 sm:bottom-0 sm:mt-0 sm:p-7">
                     <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white ring-1 ring-white/15 backdrop-blur">
                       <span className="h-1.5 w-1.5 rounded-full bg-accent" /> {c.tag}
                     </span>

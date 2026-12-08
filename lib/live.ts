@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { connection } from "next/server";
 import { schedule, type ScheduledShow } from "@/content/schedule";
 
 export type LiveShow = { title: string; host: string; category: string; watching: number; url: string };
@@ -39,8 +39,7 @@ function fromSchedule(now: number): LiveStatus {
 }
 
 export async function getLiveStatus(): Promise<LiveStatus> {
-  "use cache";
-  cacheLife("minutes");
+  await connection();
   const url = process.env.LIVE_API_URL;
   if (url) {
     const api = await fromApi(url);

@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "images": "node scripts/images.mjs",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "scripts/cf.sh sh -c \"opennextjs-cloudflare build && opennextjs-cloudflare deploy\"",
+    "wrangler": "scripts/cf.sh wrangler"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
@@ -19,13 +23,22 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.172.0"
+  },
+  "allowScripts": {
+    "sharp@0.35.5": true,
+    "sharp@0.35.6": true,
+    "workerd@1.20261207.1": true,
+    "esbuild@0.28.2": true
   }
 }

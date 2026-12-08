@@ -10,11 +10,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: false,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: { loader: "custom", loaderFile: "./lib/image-loader.ts", deviceSizes: [640, 960, 1280, 1920] },
   turbopack: {
     rules: {
       "*.css": {
@@ -31,3 +29,6 @@ const nextConfig: NextConfig = {
 const withMDX = createMDX({});
 
 export default withMDX(nextConfig);
+
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();

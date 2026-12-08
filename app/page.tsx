@@ -49,21 +49,21 @@ export default function Home() {
             <div className="absolute inset-0 bg-[radial-gradient(1000px_600px_at_75%_40%,rgba(244,55,31,0.18),transparent_60%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0.75)_0%,rgba(18,19,22,0.55)_45%,rgba(18,19,22,1)_100%)]" />
           </div>
-          <div className="container-page relative grid items-center gap-12 pt-28 pb-16 sm:pt-36 sm:pb-24 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
-            <div className="max-w-[600px]">
+          <div className="container-page relative pt-28 pb-14 sm:pt-36 sm:pb-20">
+            <div className="mx-auto max-w-[900px] text-center">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/8 px-3.5 py-1.5 text-[13px] font-semibold text-white ring-1 ring-white/12 ring-inset backdrop-blur" data-rise>
                 <span className="h-2 w-2 rounded-full bg-accent animate-pulse-dot" />
                 Live auctions, built for India
               </span>
-              <h1 className="display mt-6 text-[52px] sm:text-[80px]">
+              <h1 className="display mt-6 text-[52px] sm:text-[88px] lg:text-[104px]">
                 <Word i={1}>Watch</Word> <Word i={2}>it</Word> <Word i={3}><em>opened.</em></Word>
                 <br />
                 <Word i={4}>Then</Word> <Word i={5}>buy</Word> <Word i={6}>it.</Word>
               </h1>
-              <p className="mt-6 max-w-[480px] text-[19px] leading-relaxed text-night-text sm:text-[21px]" data-rise style={{ "--i": 6 } as React.CSSProperties}>
+              <p className="mx-auto mt-6 max-w-[560px] text-[19px] leading-relaxed text-night-text sm:text-[22px]" data-rise style={{ "--i": 6 } as React.CSSProperties}>
                 Live shopping, with the proof on camera.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3" data-rise style={{ "--i": 7 } as React.CSSProperties}>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3" data-rise style={{ "--i": 7 } as React.CSSProperties}>
                 <Link href="#download" className="btn-primary h-13 px-7 text-[16px]">
                   Download the app
                 </Link>
@@ -71,7 +71,7 @@ export default function Home() {
                   <PlayIcon size={18} /> See a show
                 </a>
               </div>
-              <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-[14px] font-medium text-night-text" data-rise style={{ "--i": 8 } as React.CSSProperties}>
+              <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[14px] font-medium text-night-text" data-rise style={{ "--i": 8 } as React.CSSProperties}>
                 {[
                   { icon: CameraIcon, t: "Packed on camera" },
                   { icon: ClockIcon, t: "Nobody wins by sniping" },
@@ -83,8 +83,10 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div className="relative lg:pl-4" data-rise style={{ "--i": 3 } as React.CSSProperties}>
-              <div className="absolute -inset-10 rounded-full bg-accent/15 blur-3xl" aria-hidden="true" />
+
+            <div className="relative mx-auto mt-14 max-w-[1040px] sm:mt-20" data-rise style={{ "--i": 9 } as React.CSSProperties}>
+              <div className="absolute -inset-x-10 -inset-y-6 rounded-full bg-accent/15 blur-3xl" aria-hidden="true" />
+              <p className="relative mb-3 text-center text-[12px] font-bold uppercase tracking-[0.14em] text-white/55">Try a lot. A demo, not a real auction.</p>
               <div className="relative animate-float [animation-duration:9s]">
                 <ShowMock />
               </div>

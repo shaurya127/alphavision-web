@@ -14,7 +14,7 @@ import { StickyCta } from "@/components/StickyCta";
 import { liveCategories } from "@/content/categories";
 import { company } from "@/content/company";
 import { site } from "@/content/site";
-import { ArrowRightIcon, CameraIcon, CheckIcon, ClockIcon, GavelIcon, MicIcon, PackageIcon, PlayIcon, ShieldIcon, StoreIcon, TruckIcon } from "@/components/icons";
+import { ArrowRightIcon, CameraIcon, ClockIcon, GavelIcon, MicIcon, PackageIcon, PlayIcon, ShieldIcon, StoreIcon, TruckIcon } from "@/components/icons";
 
 const steps = [
   { icon: PlayIcon, title: "A host goes live", text: "From a studio, a shop or a desk with a ring light. Lots are on the table, chat is open." },

@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { Section, PageHero } from "@/components/Section";
+import { P } from "@/components/Placeholder";
+import { LogoMark } from "@/components/Logo";
+import { company } from "@/content/company";
+import { pageMeta } from "@/lib/seo";
+import { ArrowUpRightIcon } from "@/components/icons";
+
+export const metadata: Metadata = pageMeta({
+  title: "Press kit",
+  description: "AlphaVision logos, show stills and a boilerplate paragraph for press use.",
+  path: "/press",
+});
+
+const boilerplate =
+  "AlphaVision is a live video shopping platform for India. Hosts run live shows, buyers bid or buy while they watch, and every order is packed on camera before it ships. Auctions close with a soft close so nobody wins by sniping, and buyers have 48 hours after delivery to raise a problem, judged against the packing video. The platform opens with trading cards and jewellery.";
+
+const stills = [
+  { src: "/images/hero-show.jpg", name: "Host with graded card", w: 1920, h: 1080 },
+  { src: "/images/packing.jpg", name: "Packed on camera", w: 1920, h: 1440 },
+  { src: "/images/jewellery.jpg", name: "Jewellery show", w: 1920, h: 1440 },
+  { src: "/images/studio-wide.jpg", name: "Studio", w: 1920, h: 1080 },
+];
+
+export default function Press() {
+  return (
+    <>
+      <Header />
+      <main className="flex-1">
+        <PageHero eyebrow="Press" title="Logos, stills and the one paragraph." lead="Use the assets as they are. Do not recolour the mark, stretch it, or set body text in the accent colour." />
+
+        <Section eyebrow="Logo" title="The mark and the wordmark.">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+            <div className="card flex flex-col items-center justify-center gap-6 p-10">
+              <div className="flex items-center gap-3"><LogoMark size={48} /><span className="text-[32px] font-bold tracking-tight">AlphaVision</span></div>
+              <a href="/press/alphavision-logo.svg" download className="btn-secondary h-10 text-[14px]">SVG, on light <ArrowUpRightIcon size={16} /></a>
+            </div>
+            <div className="card flex flex-col items-center justify-center gap-6 bg-night p-10 text-white">
+              <div className="flex items-center gap-3"><LogoMark size={48} /><span className="text-[32px] font-bold tracking-tight">AlphaVision</span></div>
+              <a href="/press/alphavision-logo-dark.svg" download className="btn-dark h-10 text-[14px]">SVG, on dark <ArrowUpRightIcon size={16} /></a>
+            </div>
+            <div className="card flex flex-col items-center justify-center gap-6 p-10 sm:col-span-2">
+              <LogoMark size={72} />
+              <a href="/icon.svg" download className="btn-secondary h-10 text-[14px]">App mark, SVG <ArrowUpRightIcon size={16} /></a>
+            </div>
+          </div>
+        </Section>
+
+        <Section tone="surface" eyebrow="Boilerplate" title="About AlphaVision, in one paragraph.">
+          <div className="card max-w-3xl p-6 sm:p-8">
+            <p className="text-[17px] leading-relaxed text-ink">{boilerplate}</p>
+            <p className="mt-5 text-[14px] text-subtle">Operated by <P v={company.legalName} />. Press contact: <P v={company.support.press} />.</p>
+          </div>
+        </Section>
+
+        <Section eyebrow="Stills" title="Show stills, for editorial use.">
+          <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+            {stills.map((s) => (
+              <li key={s.src} className="card overflow-hidden">
+                <div className="relative aspect-[16/10]"><Image src={s.src} alt={s.name} fill sizes="(min-width: 640px) 560px, 100vw" className="object-cover" /></div>
+                <div className="flex items-center justify-between p-4">
+                  <span className="text-[15px] font-medium">{s.name}</span>
+                  <a href={s.src} download className="inline-flex items-center gap-1 text-[14px] font-semibold text-accent-text">Download <ArrowUpRightIcon size={16} /></a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </main>
+      <Footer />
+    </>
+  );
+}

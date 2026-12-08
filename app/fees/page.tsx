@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import { LegalPage } from "@/components/LegalPage";
+import { legalMeta } from "@/content/legal/meta";
+import { pageMeta } from "@/lib/seo";
+
+const meta = legalMeta("fees")!;
+
+export const metadata: Metadata = pageMeta({ title: meta.title, description: meta.description, path: "/fees" });
+
+export default function Page() {
+  return <LegalPage slug="fees" />;
+}

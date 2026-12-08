@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# alphavision-web
 
-## Getting Started
+Public website for AlphaVision, the live video shopping platform for India. This is the marketing and legal site only; shows, bids, payments and accounts live in the product at `app.alphavision.in`.
 
-First, run the development server:
+Built from the build brief dated 6 Dec 2026 (Mayur Lunawat, HTS Tech Solutions).
+
+## Stack
+
+- Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4
+- DM Sans self-hosted from `@fontsource-variable/dm-sans`; no font CDN, no third-party scripts, no analytics in v1
+- Legal pages are MDX in `content/legal/<doc>/<version>.mdx`, versioned and dated
+- Everything else is typed objects in `content/`
+- Hosted on Vercel
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+npm start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Routes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Wave | Route | Status |
+| --- | --- | --- |
+| 1 | `/privacy`, `/delete-account`, `/support`, `/terms` | built, placeholders flagged |
+| 2 | `/`, `/how-it-works`, `/sell`, `/host`, `/returns`, `/shipping`, `/fees` | built |
+| 3 | `/categories/[slug]`, `/about`, `/press` | built |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Older legal versions stay reachable at `/terms/v1`, `/privacy/v1` and so on. They are `noindex`.
 
-## Learn More
+## Placeholders that must be filled before launch
 
-To learn more about Next.js, take a look at the following resources:
+All in one file: `content/company.ts`. Anything still wrapped in square brackets, for example `[ENTITY NAME]`, renders with a yellow flag so it cannot be mistaken for real.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Entity name, registered address, GSTIN, CIN
+- Grievance officer name, email, postal address
+- Support and press email
+- App Store and Play Store URLs (`company.stores`). Until set, the badges render disabled.
+- City of jurisdiction in `content/legal/terms/v1.mdx`
+- Refund timeline in `content/legal/returns/v1.mdx`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Final legal wording needs a lawyer before launch. The returns page must match the product's own Policies screen word for word.
 
-## Deploy on Vercel
+## Forms
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The sell, host and delete-account forms POST to `/api/forms`, which validates, assigns a reference like `AV-DEL-XXXXXXXX`, and forwards the JSON to `FORM_WEBHOOK_URL` (a Google Apps Script web app writing to a Sheet is enough). With no webhook configured, submissions are logged server-side and still return a reference. There is a honeypot field and a per-IP limit.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Live-now strip
+
+`lib/live.ts` fetches `LIVE_API_URL` with a 3 second timeout and caches for a minute. If the API is unset or fails it falls back to `content/schedule.ts`. If that has no future show the strip renders nothing. The sample show in the schedule only appears when `NEXT_PUBLIC_SHOW_SAMPLE_SCHEDULE=1`.
+
+## Categories
+
+`content/categories.ts`. Only entries with `live: true` get a tile on the home page and a page under `/categories/`. Wellness and clothing are off.
+
+## Images
+
+`public/images/` are AI-generated show stills used as stand-ins until real show photography arrives from the prototype package. Replace them in place; the components reference them by filename. Store badges in `public/badges/` are the official Apple and Google assets.
+
+## Quality gates checked
+
+- Lighthouse mobile: performance 99, best practices 100, SEO 100. Accessibility is held below 100 by one item only: white text on the exact brand button `#F4371F` is 3.9:1. The brief asks for the button copied exactly, so this was left as is for Mayur to decide (either accept, or use `#DC2F19` for the button face).
+- Unknown category and legal version URLs return a real 404.
+- Security headers set in `next.config.ts`.

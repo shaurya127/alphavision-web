@@ -1,0 +1,20 @@
+import type { Metadata } from "next";
+import { LegalPage } from "@/components/LegalPage";
+import { legalMeta } from "@/content/legal/meta";
+import { pageMeta } from "@/lib/seo";
+
+const meta = legalMeta("terms")!;
+
+export function generateStaticParams() {
+  return meta.versions.map((v) => ({ version: v.version }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/terms/[version]">): Promise<Metadata> {
+  const { version } = await params;
+  return pageMeta({ title: `${meta.title} (${version})`, description: meta.description, path: `/terms/${version}`, noIndex: version !== meta.latest.version });
+}
+
+export default async function Page({ params }: PageProps<"/terms/[version]">) {
+  const { version } = await params;
+  return <LegalPage slug="terms" version={version} />;
+}

@@ -169,17 +169,21 @@ export default function Home() {
         <Section tone="surface" eyebrow="How a show works" title={<>Four steps. <em>Twenty seconds</em> to understand it.</>}>
           <ol className="card relative overflow-hidden p-0 lg:grid lg:grid-cols-4" data-reveal>
             <div className="absolute inset-x-0 top-0 h-1 bg-surface" aria-hidden="true">
-              <span className="block h-full w-[70%] rounded-r-full bg-[linear-gradient(90deg,#f4371f,#ff8b7a)] lg:w-[78%]" />
+              <span className="show-bar block h-full w-full bg-[linear-gradient(90deg,#f4371f,#ff8b7a)]" />
+              <span className="show-head absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full border-[3px] border-white bg-accent shadow-[0_0_0_3px_rgba(244,55,31,0.25)]" />
             </div>
             {steps.map((s, i) => (
-              <li key={s.title} className="relative border-t border-hairline p-6 first:border-t-0 sm:p-7 lg:border-t-0 lg:border-l lg:first:border-l-0">
-                <div className="flex items-center justify-between text-[12px] font-bold uppercase tracking-wider text-subtle">
-                  <span>Step {i + 1}</span>
-                  <span className="tnum normal-case tracking-normal">{s.at}</span>
+              <li key={s.title} className="show-step relative border-t border-hairline p-6 first:border-t-0 sm:p-7 lg:border-t-0 lg:border-l lg:first:border-l-0">
+                <div className="relative flex items-center justify-between text-[12px] font-bold uppercase tracking-wider text-subtle">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="show-dot inline-block h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                    Step {i + 1}
+                  </span>
+                  <span className="show-time tnum normal-case tracking-normal">{s.at}</span>
                 </div>
-                <div className="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-input bg-night text-white"><s.icon size={18} /></div>
-                <h3 className="mt-4 text-[19px] leading-snug">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.text}</p>
+                <div className="show-icon relative mt-6 inline-flex h-10 w-10 items-center justify-center rounded-input text-white"><s.icon size={18} /></div>
+                <h3 className="show-title relative mt-4 text-[19px] leading-snug">{s.title}</h3>
+                <p className="relative mt-2 text-[15px] leading-relaxed text-muted">{s.text}</p>
               </li>
             ))}
           </ol>

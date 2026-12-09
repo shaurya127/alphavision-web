@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Header } from "@/components/Header";
-import { LiveChip } from "@/components/LiveChip";
+import { Header } from "@/components/layout/Header";
+import { LiveChip } from "@/components/layout/LiveChip";
 import { Suspense } from "react";
-import { Footer } from "@/components/Footer";
-import { LeadForm } from "@/components/LeadForm";
-import { Stepper } from "@/components/Stepper";
-import { P } from "@/components/Placeholder";
+import { Footer } from "@/components/layout/Footer";
+import { LeadForm } from "@/components/forms/LeadForm";
+import { Stepper } from "@/components/ui/Stepper";
+import { P } from "@/components/ui/Placeholder";
 import { company } from "@/content/company";
 import { pageMeta } from "@/lib/seo";
-import { CheckIcon, ClockIcon } from "@/components/icons";
+import { CheckIcon, ClockIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMeta({
   title: "Delete your AlphaVision account and data",

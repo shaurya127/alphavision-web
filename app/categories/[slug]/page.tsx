@@ -3,15 +3,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LiveChip } from "@/components/LiveChip";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { Section } from "@/components/Section";
-import { StoreBadges } from "@/components/StoreBadges";
-import { Marquee } from "@/components/Marquee";
+import { LiveChip } from "@/components/layout/LiveChip";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { Section } from "@/components/layout/Section";
+import { StoreBadges } from "@/components/ui/StoreBadges";
+import { Marquee } from "@/components/ui/Marquee";
 import { categories, liveCategories } from "@/content/categories";
 import { pageMeta } from "@/lib/seo";
-import { ArrowRightIcon, CheckIcon } from "@/components/icons";
+import { ArrowRightIcon, CheckIcon } from "@/components/ui/icons";
 
 export function generateStaticParams() {
   return liveCategories.map((c) => ({ slug: c.slug }));

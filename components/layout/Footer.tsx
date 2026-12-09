@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { company, isPlaceholder } from "@/content/company";
 import { liveCategories } from "@/content/categories";
-import { LogoMark } from "./Logo";
-import { StoreBadges } from "./StoreBadges";
-import { CameraIcon, ClockIcon, ShieldIcon } from "./icons";
+import { LogoMark } from "@/components/layout/Logo";
+import { StoreBadges } from "@/components/ui/StoreBadges";
+import { CameraIcon, ClockIcon, ShieldIcon } from "@/components/ui/icons";
 
 const watch = [
   { href: "/how-it-works", label: "How it works" },

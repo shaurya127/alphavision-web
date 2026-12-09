@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Header } from "@/components/Header";
-import { LiveChip } from "@/components/LiveChip";
+import { Header } from "@/components/layout/Header";
+import { LiveChip } from "@/components/layout/LiveChip";
 import { Suspense } from "react";
-import { Footer } from "@/components/Footer";
-import { Section, PageHero } from "@/components/Section";
-import { Faq } from "@/components/Faq";
-import { SoftCloseDemo } from "@/components/SoftCloseDemo";
-import { PackingTimeline } from "@/components/PackingTimeline";
-import { DisputeTimeline } from "@/components/DisputeTimeline";
-import { JsonLd } from "@/components/JsonLd";
+import { Footer } from "@/components/layout/Footer";
+import { Section, PageHero } from "@/components/layout/Section";
+import { Faq } from "@/components/ui/Faq";
+import { SoftCloseDemo } from "@/components/demos/SoftCloseDemo";
+import { PackingTimeline } from "@/components/demos/PackingTimeline";
+import { DisputeTimeline } from "@/components/demos/DisputeTimeline";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { buyerFaqs } from "@/content/faqs";
 import { pageMeta } from "@/lib/seo";
-import { ArrowRightIcon, CameraIcon, CheckIcon, ClockIcon, GavelIcon, PackageIcon, TruckIcon, WalletIcon } from "@/components/icons";
+import { ArrowRightIcon, CameraIcon, CheckIcon, ClockIcon, GavelIcon, PackageIcon, TruckIcon, WalletIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMeta({
   title: "How AlphaVision works: soft-close auctions, packed on camera, 48-hour returns",

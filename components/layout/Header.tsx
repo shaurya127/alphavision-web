@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { Logo } from "./Logo";
-import { MenuIcon, XIcon } from "./icons";
+import { Logo } from "@/components/layout/Logo";
+import { MenuIcon, XIcon } from "@/components/ui/icons";
 
 const nav = [
   { href: "/how-it-works", label: "How it works" },

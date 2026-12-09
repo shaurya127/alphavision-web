@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useReducer } from "react";
-import { EyeIcon, PlayIcon } from "./icons";
+import { EyeIcon, PlayIcon } from "@/components/ui/icons";
 
 type Lot = { name: string; sub: string; start: number; step: number; img: string; tag: string };
 

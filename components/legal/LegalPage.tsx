@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Header } from "./Header";
-import { LiveChip } from "./LiveChip";
+import { Header } from "@/components/layout/Header";
+import { LiveChip } from "@/components/layout/LiveChip";
 import { Suspense } from "react";
-import { Footer } from "./Footer";
+import { Footer } from "@/components/layout/Footer";
 import { legalBodies, legalMeta } from "@/content/legal";
-import { ReadingProgress } from "./ReadingProgress";
+import { ReadingProgress } from "@/components/legal/ReadingProgress";
 
 function fmt(iso: string) {
   return new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date(iso));
@@ -91,7 +91,7 @@ export function LegalPage({ slug, version }: { slug: string; version?: string })
 }
 
 import { company } from "@/content/company";
-import { P } from "./Placeholder";
+import { P } from "@/components/ui/Placeholder";
 function OperatorName() {
   return <P v={company.legalName} />;
 }

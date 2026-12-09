@@ -1,4 +1,4 @@
-import { LogoMark } from "./Logo";
+import { LogoMark } from "@/components/layout/Logo";
 
 export function ChatAnswers({ items }: { items: { q: string; a: string }[] }) {
   return (

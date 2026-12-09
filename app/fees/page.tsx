@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LegalPage } from "@/components/LegalPage";
+import { LegalPage } from "@/components/legal/LegalPage";
 import { legalMeta } from "@/content/legal/meta";
 import { pageMeta } from "@/lib/seo";
 

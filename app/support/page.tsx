@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Header } from "@/components/Header";
-import { LiveChip } from "@/components/LiveChip";
+import { Header } from "@/components/layout/Header";
+import { LiveChip } from "@/components/layout/LiveChip";
 import { Suspense } from "react";
-import { Footer } from "@/components/Footer";
-import { Section, PageHero } from "@/components/Section";
-import { Faq } from "@/components/Faq";
-import { JsonLd } from "@/components/JsonLd";
-import { P } from "@/components/Placeholder";
+import { Footer } from "@/components/layout/Footer";
+import { Section, PageHero } from "@/components/layout/Section";
+import { Faq } from "@/components/ui/Faq";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { P } from "@/components/ui/Placeholder";
 import { company, isPlaceholder } from "@/content/company";
 import { supportFaqs } from "@/content/faqs";
 import { pageMeta } from "@/lib/seo";
-import { ArrowRightIcon, GlobeIcon, MailIcon, ShieldIcon, TrashIcon, VideoIcon } from "@/components/icons";
-import { LogoMark } from "@/components/Logo";
+import { ArrowRightIcon, GlobeIcon, MailIcon, ShieldIcon, TrashIcon, VideoIcon } from "@/components/ui/icons";
+import { LogoMark } from "@/components/layout/Logo";
 
 export const metadata: Metadata = pageMeta({
   title: "Support, contact and grievance officer",

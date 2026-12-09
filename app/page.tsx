@@ -1,23 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { LiveChip } from "@/components/LiveChip";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { LiveNow } from "@/components/LiveNow";
-import { StoreBadges } from "@/components/StoreBadges";
-import { Section } from "@/components/Section";
-import { JsonLd } from "@/components/JsonLd";
-import { ShowMock } from "@/components/ShowMock";
-import { Marquee } from "@/components/Marquee";
-import { PackingTimeline } from "@/components/PackingTimeline";
-import { SoftCloseRing } from "@/components/SoftCloseRing";
-import { DisputeTimeline } from "@/components/DisputeTimeline";
-import { StickyCta } from "@/components/StickyCta";
+import { LiveChip } from "@/components/layout/LiveChip";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { LiveNow } from "@/components/demos/LiveNow";
+import { StoreBadges } from "@/components/ui/StoreBadges";
+import { Section } from "@/components/layout/Section";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { ShowMock } from "@/components/demos/ShowMock";
+import { Marquee } from "@/components/ui/Marquee";
+import { PackingTimeline } from "@/components/demos/PackingTimeline";
+import { SoftCloseRing } from "@/components/demos/SoftCloseRing";
+import { DisputeTimeline } from "@/components/demos/DisputeTimeline";
+import { StickyCta } from "@/components/layout/StickyCta";
 import { liveCategories, upcomingCategories } from "@/content/categories";
 import { company } from "@/content/company";
 import { site } from "@/content/site";
-import { ArrowRightIcon, CameraIcon, ClockIcon, GavelIcon, PackageIcon, PlayIcon, ShieldIcon, TruckIcon } from "@/components/icons";
+import { ArrowRightIcon, CameraIcon, ClockIcon, GavelIcon, PackageIcon, PlayIcon, ShieldIcon, TruckIcon } from "@/components/ui/icons";
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata: Metadata = { ...pageMeta({ title: site.title, description: site.description, path: "/" }), title: { absolute: site.title } };
 
 const steps = [
   { icon: PlayIcon, at: "0:00", title: "A host goes live", text: "From a studio, a shop or a desk with a ring light. Lots are on the table, chat is open." },

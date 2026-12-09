@@ -4,7 +4,7 @@ import "@fontsource-variable/dm-sans/wght-italic.css";
 import "./globals.css";
 import { site } from "@/content/site";
 import { company } from "@/content/company";
-import { JsonLd } from "@/components/JsonLd";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -12,8 +12,9 @@ export const metadata: Metadata = {
   description: site.description,
   keywords: site.keywords,
   applicationName: site.name,
-  openGraph: { siteName: site.name, locale: site.locale, type: "website" },
+  openGraph: { siteName: site.name, locale: site.locale, type: "website", images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false },
   robots: { index: true, follow: true },
 };
 

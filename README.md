@@ -1,76 +1,75 @@
 # alphavision-web
 
-Public website for AlphaVision, the live video shopping platform for India. This is the marketing and legal site only; shows, bids, payments and accounts live in the product at `app.alphavision.in`.
+Public website for AlphaVision, the live video shopping platform for India: marketing pages, category pages and the versioned legal documents. Shows, bids, payments and accounts live in the product at `app.alphavision.in`, not here.
 
 Built from the build brief dated 6 Dec 2026 (Mayur Lunawat, HTS Tech Solutions).
 
 ## Stack
 
-- Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4
-- DM Sans self-hosted from `@fontsource-variable/dm-sans`; no font CDN, no third-party scripts, no analytics in v1
-- Legal pages are MDX in `content/legal/<doc>/<version>.mdx`, versioned and dated
-- Everything else is typed objects in `content/`
-- Hosted on Vercel
+- Next.js 16 App Router, TypeScript, Tailwind CSS v4, MDX for legal documents
+- DM Sans self-hosted from `@fontsource-variable/dm-sans`. No font CDN, no third-party script, no analytics.
+- Images are pre-rendered WebP at four widths (`npm run images`) and served by a custom loader, so no image service is needed.
+- Every animation is CSS: load sequences, scroll-driven reveals (`animation-timeline: view()`), and looping demos. All of it respects `prefers-reduced-motion`.
+- Deployed as a Cloudflare Worker through OpenNext.
 
 ## Commands
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build
-npm start
+npm run dev       # http://localhost:3000
 npm run lint
+npm run images    # regenerate public/images/*-{640,960,1280,1920}.webp from the JPEGs
+npm run preview   # OpenNext build + local Workers runtime
+npm run deploy    # OpenNext build + deploy to Cloudflare (token in ~/.config/codebrix-cf/token)
+```
+
+## Layout
+
+```
+app/                 routes; one folder per page, route handlers under app/api
+app/styles/          tokens.css (design tokens), utilities.css, base.css (resets + motion), components.css
+components/
+  layout/            Header, Footer, Section, StickyCta, LiveChip, Logo
+  demos/             the animated product illustrations (show, soft close, packing, dispute, lot journey, run sheet, portal)
+  ui/                small shared pieces: icons, Faq, Stepper, StoreBadges, CopyButton, Placeholder, JsonLd, Marquee
+  forms/             LeadForm (sell, host, delete-account)
+  legal/             LegalPage shell for the MDX documents
+content/             every word and number on the site, as typed objects; legal/ holds the MDX by document and version
+lib/                 seo (page metadata), live (live-now status), forms (validation), image-loader
+public/              images, store badges, press logos
+scripts/             images.mjs (WebP variants), cf.sh (Cloudflare token wrapper)
 ```
 
 ## Routes
 
-| Wave | Route | Status |
-| --- | --- | --- |
-| 1 | `/privacy`, `/delete-account`, `/support`, `/terms` | built, placeholders flagged |
-| 2 | `/`, `/how-it-works`, `/sell`, `/host`, `/returns`, `/shipping`, `/fees` | built |
-| 3 | `/categories/[slug]`, `/about`, `/press` | built |
+| Route | Purpose |
+| --- | --- |
+| `/` | home |
+| `/how-it-works`, `/sell`, `/host`, `/support`, `/about`, `/press` | marketing |
+| `/categories/[slug]` | one page per live category (`content/categories.ts`) |
+| `/delete-account` | account deletion request, works without login |
+| `/terms`, `/privacy`, `/returns`, `/shipping`, `/fees` | latest version of each legal document |
+| `/terms/v1` and so on | older versions, kept reachable, `noindex` |
 
-Older legal versions stay reachable at `/terms/v1`, `/privacy/v1` and so on. They are `noindex`.
+## SEO
+
+- Per-page title, description, canonical, Open Graph and Twitter tags come from `pageMeta` in `lib/seo.ts`.
+- `app/opengraph-image.jpg` (1200×630) is the share image for every page. Replace it when the headline changes.
+- `app/sitemap.ts`, `app/robots.ts` and `app/manifest.ts` are generated from `content/`.
+- JSON-LD: Organization (layout), WebSite (home), FAQPage (how-it-works, support).
+- `NEXT_PUBLIC_SITE_URL` in `.env.production` is the public origin used for canonicals, the sitemap and share images. It is the workers.dev URL until `alphavision.in` is attached; change it then. Any `*.workers.dev` host also sends `X-Robots-Tag: noindex`, so the temporary URL is never indexed.
+
+## Environment
+
+See `.env.example`. Form submissions POST to `FORM_WEBHOOK_URL` when set; the live strip reads `LIVE_API_URL` when set and otherwise falls back to `content/schedule.ts`.
 
 ## Placeholders that must be filled before launch
 
-All in one file: `content/company.ts`. Anything still wrapped in square brackets, for example `[ENTITY NAME]`, renders with a yellow flag so it cannot be mistaken for real.
+All in `content/company.ts`, each rendered as an obvious `[PLACEHOLDER]` on the page:
 
-- Entity name, registered address, GSTIN, CIN
-- Grievance officer name, email, postal address
-- Support and press email
-- App Store and Play Store URLs (`company.stores`). Until set, the badges render disabled.
-- City of jurisdiction in `content/legal/terms/v1.mdx`
-- Refund timeline in `content/legal/returns/v1.mdx`
+- legal entity name, GSTIN, CIN, registered address
+- grievance officer name and email
+- support and press emails
+- App Store and Play Store URLs (`stores`), which also switch the store badges on
 
-Final legal wording needs a lawyer before launch. The returns page must match the product's own Policies screen word for word.
-
-## Forms
-
-The sell, host and delete-account forms POST to `/api/forms`, which validates, assigns a reference like `AV-DEL-XXXXXXXX`, and forwards the JSON to `FORM_WEBHOOK_URL` (a Google Apps Script web app writing to a Sheet is enough). With no webhook configured, submissions are logged server-side and still return a reference. There is a honeypot field and a per-IP limit.
-
-## Live-now strip
-
-`lib/live.ts` fetches `LIVE_API_URL` with a 3 second timeout and caches for a minute. If the API is unset or fails it falls back to `content/schedule.ts`. If that has no future show the strip renders nothing. The sample show in the schedule only appears when `NEXT_PUBLIC_SHOW_SAMPLE_SCHEDULE=1`.
-
-## Categories
-
-`content/categories.ts`. Only entries with `live: true` get a tile on the home page and a page under `/categories/`. Wellness and clothing are off.
-
-## Interactive pieces
-
-- `components/ShowMock.tsx`: the hero demo. A simulated show with a lot timer, bot bidders, a soft close that adds 30 s when a bid lands in the last 15 s, and a rolling chat. Pure React state, no library, labelled as a demo for screen readers.
-- `components/SoftCloseDemo.tsx`: the single-rule version on the how-it-works page.
-- `components/PackingTimeline.tsx`: the packing-video illustration with chapters and a timecode.
-- `components/mocks.tsx`: vendor portal and run-sheet illustrations on the sell and host pages, labelled as sample figures.
-- Scroll reveals use one `RevealObserver` and `data-reveal` attributes, no animation library. Reduced motion turns them off.
-
-## Images
-
-`public/images/` are AI-generated show stills used as stand-ins until real show photography arrives from the prototype package. Replace them in place; the components reference them by filename. Store badges in `public/badges/` are the official Apple and Google assets.
-
-## Quality gates checked
-
-- Lighthouse mobile: performance 100, best practices 100, SEO 100 on home, sell, delete-account. Accessibility is 100 on home and 97 on pages with the brand button on white: white text on the exact `#F4371F` button face is 3.9:1. The brief asks for the button copied exactly, so this was left as is for Mayur to decide (either accept, or use `#DC2F19` for the button face).
-- Unknown category and legal version URLs return a real 404.
-- Security headers set in `next.config.ts`.
+Also still open: the brand button (white on `#F4371F`) is below the 4.5:1 contrast ratio; keep or change is a brand decision.

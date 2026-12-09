@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Header } from "@/components/Header";
-import { LiveChip } from "@/components/LiveChip";
+import { Header } from "@/components/layout/Header";
+import { LiveChip } from "@/components/layout/LiveChip";
 import { Suspense } from "react";
-import { Footer } from "@/components/Footer";
-import { Section, PageHero } from "@/components/Section";
-import { P } from "@/components/Placeholder";
-import { LogoMark } from "@/components/Logo";
+import { Footer } from "@/components/layout/Footer";
+import { Section, PageHero } from "@/components/layout/Section";
+import { P } from "@/components/ui/Placeholder";
+import { LogoMark } from "@/components/layout/Logo";
 import { company } from "@/content/company";
 import { pageMeta } from "@/lib/seo";
-import { ArrowUpRightIcon } from "@/components/icons";
-import { CopyButton } from "@/components/CopyButton";
+import { ArrowUpRightIcon } from "@/components/ui/icons";
+import { CopyButton } from "@/components/ui/CopyButton";
 
 export const metadata: Metadata = pageMeta({
   title: "Press kit",

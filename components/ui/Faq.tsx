@@ -1,5 +1,5 @@
 import type { Faq as FaqItem } from "@/content/faqs";
-import { ChevronDownIcon } from "./icons";
+import { ChevronDownIcon } from "@/components/ui/icons";
 
 export function Faq({ items, className = "" }: { items: FaqItem[]; className?: string }) {
   return (

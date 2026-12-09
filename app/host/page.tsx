@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Header } from "@/components/Header";
-import { LiveChip } from "@/components/LiveChip";
+import { Header } from "@/components/layout/Header";
+import { LiveChip } from "@/components/layout/LiveChip";
 import { Suspense } from "react";
-import { Footer } from "@/components/Footer";
-import { Section, PageHero } from "@/components/Section";
-import { LeadForm } from "@/components/LeadForm";
-import { RunSheetMock } from "@/components/mocks";
-import { ChatAnswers } from "@/components/ChatAnswers";
-import { Stepper } from "@/components/Stepper";
+import { Footer } from "@/components/layout/Footer";
+import { Section, PageHero } from "@/components/layout/Section";
+import { LeadForm } from "@/components/forms/LeadForm";
+import { RunSheetMock } from "@/components/demos/RunSheetMock";
+import { ChatAnswers } from "@/components/demos/ChatAnswers";
+import { Stepper } from "@/components/ui/Stepper";
 import { liveCategories } from "@/content/categories";
 import { pageMeta } from "@/lib/seo";
-import { CalendarIcon, PackageIcon, PlayIcon, WalletIcon } from "@/components/icons";
+import { CalendarIcon, PackageIcon, PlayIcon, WalletIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMeta({
   title: "Host a live show on AlphaVision",

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { company } from "@/content/company";
-import { PlayIcon } from "./icons";
+import { PlayIcon } from "@/components/ui/icons";
 
 export function StickyCta() {
   const [show, setShow] = useState(false);

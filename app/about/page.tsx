@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Header } from "@/components/Header";
-import { LiveChip } from "@/components/LiveChip";
+import { Header } from "@/components/layout/Header";
+import { LiveChip } from "@/components/layout/LiveChip";
 import { Suspense } from "react";
-import { Footer } from "@/components/Footer";
-import { Section, PageHero } from "@/components/Section";
-import { P } from "@/components/Placeholder";
+import { Footer } from "@/components/layout/Footer";
+import { Section, PageHero } from "@/components/layout/Section";
+import { P } from "@/components/ui/Placeholder";
 import { company } from "@/content/company";
 import { pageMeta } from "@/lib/seo";
-import { Stepper } from "@/components/Stepper";
-import { CameraIcon, ClockIcon, ShieldIcon } from "@/components/icons";
+import { Stepper } from "@/components/ui/Stepper";
+import { CameraIcon, ClockIcon, ShieldIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMeta({
   title: "About AlphaVision",

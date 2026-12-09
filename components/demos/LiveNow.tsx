@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getLiveStatus } from "@/lib/live";
 import { company } from "@/content/company";
-import { ArrowRightIcon, CalendarIcon, EyeIcon } from "./icons";
+import { ArrowRightIcon, CalendarIcon, EyeIcon } from "@/components/ui/icons";
 
 function formatWhen(iso: string) {
   const d = new Date(iso);

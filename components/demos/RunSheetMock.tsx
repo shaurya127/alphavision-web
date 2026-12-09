@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useReducer } from "react";
-import { CheckIcon, PlayIcon } from "./icons";
+import { CheckIcon, PlayIcon } from "@/components/ui/icons";
 
 const lots = ["Graded slab · 9", "Promo pack, sealed", "Sealed booster box", "Holo rare, ungraded", "Vintage singles ×4", "22k gold bangle"];
 

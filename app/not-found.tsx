@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Header } from "@/components/Header";
-import { LiveChip } from "@/components/LiveChip";
+import { Header } from "@/components/layout/Header";
+import { LiveChip } from "@/components/layout/LiveChip";
 import { Suspense } from "react";
-import { Footer } from "@/components/Footer";
+import { Footer } from "@/components/layout/Footer";
 
 export default function NotFound() {
   return (

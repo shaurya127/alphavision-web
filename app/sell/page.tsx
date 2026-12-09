@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Header } from "@/components/Header";
-import { LiveChip } from "@/components/LiveChip";
+import { Header } from "@/components/layout/Header";
+import { LiveChip } from "@/components/layout/LiveChip";
 import { Suspense } from "react";
-import { Footer } from "@/components/Footer";
-import { Section, PageHero } from "@/components/Section";
-import { LeadForm } from "@/components/LeadForm";
-import { PortalMock } from "@/components/mocks";
-import { LotJourney } from "@/components/LotJourney";
-import { Stepper } from "@/components/Stepper";
+import { Footer } from "@/components/layout/Footer";
+import { Section, PageHero } from "@/components/layout/Section";
+import { LeadForm } from "@/components/forms/LeadForm";
+import { PortalMock } from "@/components/demos/PortalMock";
+import { LotJourney } from "@/components/demos/LotJourney";
+import { Stepper } from "@/components/ui/Stepper";
 import { liveCategories } from "@/content/categories";
 import { pageMeta } from "@/lib/seo";
-import { CameraIcon, CheckIcon, PackageIcon, ScaleIcon, WalletIcon } from "@/components/icons";
+import { CameraIcon, CheckIcon, PackageIcon, ScaleIcon, WalletIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMeta({
   title: "Sell on AlphaVision: consign stock to live shows",

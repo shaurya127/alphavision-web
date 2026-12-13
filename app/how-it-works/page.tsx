@@ -15,8 +15,8 @@ import { pageMeta } from "@/lib/seo";
 import { ArrowRightIcon, CameraIcon, CheckIcon, ClockIcon, GavelIcon, PackageIcon, TruckIcon, WalletIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMeta({
-  title: "How ZipGrab works: soft-close auctions, recorded packing, 48-hour returns",
-  description: "How a live auction runs on ZipGrab, why nobody wins by sniping, what the packing video is, and how returns are judged against the video.",
+  title: "How ZipGrab works: soft-close auctions, insured shipping, 48-hour returns",
+  description: "How a live auction runs on ZipGrab, why nobody wins by sniping, how orders are packed and shipped, and how returns are checked against the show.",
   path: "/how-it-works",
 });
 
@@ -27,7 +27,7 @@ const auction = [
 ];
 
 const packing = [
-  { icon: CameraIcon, title: "Recorded from table to tape", text: "Packing happens after the show. The video starts with the lot on the table, ends with the sealed box and its label, and is sent to your order updates." },
+  { icon: CameraIcon, title: "Packed after the show", text: "Packing happens after the show, by the platform, not the host. Lots from the same show go in one parcel where it is safe." },
   { icon: TruckIcon, title: "Insured and tracked", text: "Every parcel is insured for its sale price and tracked. The link is on the order and sent to you on WhatsApp." },
   { icon: PackageIcon, title: "Combined where it is safe", text: "Win three lots in one show and they ship together, with shipping charged once." },
 ];
@@ -40,7 +40,7 @@ export default function HowItWorks() {
         <PageHero
           eyebrow="How it works"
           title={<>Live auctions where the proof is <em>part of the show.</em></>}
-          lead="Three rules make buying something you cannot touch feel safe: a soft close so nobody wins by sniping, a recording of the packing so the box is a record, and a 48-hour window judged against that record."
+          lead="Three rules make buying something you cannot touch feel safe: a soft close so nobody wins by sniping, every lot shown on camera so the show is a record, and a 48-hour window checked against that record."
           aside={<SoftCloseDemo />}
         />
 
@@ -69,8 +69,8 @@ export default function HowItWorks() {
               <PackingTimeline />
             </div>
             <div>
-              <p className="eyebrow mb-3">Packing, recorded</p>
-              <h2 className="display text-[32px] sm:text-[44px]">The box is the <em>receipt.</em></h2>
+              <p className="eyebrow mb-3">After the show</p>
+              <h2 className="display text-[32px] sm:text-[44px]">From the hammer <em>to your door.</em></h2>
               <ul className="mt-8 space-y-6">
                 {packing.map((p, i) => (
                   <li key={p.title} className="flex gap-4" data-reveal="left" style={{ "--i": i } as React.CSSProperties}>
@@ -92,10 +92,10 @@ export default function HowItWorks() {
               <h3 className="text-[20px]">What counts</h3>
               <ul className="mt-4 space-y-3 text-[15.5px] text-ink">
                 {[
-                  ["Wrong item", "the video shows one lot, you got another."],
-                  ["Damaged", "intact in the packing video, broken on arrival."],
+                  ["Wrong item", "the show had one lot, you got another."],
+                  ["Damaged", "it arrived broken, bent or cracked."],
                   ["Not as shown", "grade, weight or hallmark differs from what the host showed."],
-                  ["Missing", "the packing video shows it going in, and it was not in the box."],
+                  ["Missing", "it is on your order and was not in the box."],
                 ].map(([k, v], i) => (
                   <li key={k} className="flex items-start gap-3">
                     <span className="check-draw mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success-tint text-success-text" style={{ "--i": i } as React.CSSProperties}>
@@ -106,7 +106,7 @@ export default function HowItWorks() {
                 ))}
               </ul>
               <p className="mt-6 text-[15.5px] leading-relaxed text-muted">
-                You raise it from the order with photos. We open the packing video. The seller sees the same footage. If it is upheld, return shipping is on us and the refund goes back to the way you paid.
+                You raise it from the order with photos. We check it against the show recording. The seller sees the same thing. If it is upheld, return shipping is on us and the refund goes back to the way you paid.
               </p>
               <Link href="/returns" className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-accent-text">Full returns policy <ArrowRightIcon size={18} /></Link>
             </div>

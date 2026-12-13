@@ -27,13 +27,13 @@ const steps = [
   { icon: PlayIcon, at: "0:00", title: "A host goes live", text: "From a studio, a shop or a desk with a ring light. Lots are on the table, chat is open." },
   { icon: GavelIcon, at: "0:05", title: "Lots come up one at a time", text: "Held up to the lens, corners and hallmarks shown, questions answered live." },
   { icon: ClockIcon, at: "0:12", title: "You bid or buy outright", text: "Auction with a soft close, or a fixed price. Pay from the order when you win." },
-  { icon: PackageIcon, at: "0:20", title: "Packed, recorded, shipped insured", text: "Packed after the show and recorded. The video lands in your order updates, then it ships tracked." },
+  { icon: PackageIcon, at: "0:20", title: "Packed and shipped insured", text: "Packed after the show by the platform. Insured, and tracked to your door." },
 ];
 
 const chapters = [
-  { img: "/images/packing.jpg", tag: "Recorded", title: "Your packing video, in your updates", text: "After the show, your lot is packed and recorded, from the item on the table to the sealed box and its label. The video is sent to your order updates before the courier picks it up." },
+  { img: "/images/packing.jpg", tag: "Packed", title: "Packed by the platform, after the show", text: "Lots you win in the same show go into one parcel where it is safe, packed by us rather than the host, and handed to the courier with tracking on the order." },
   { img: "/images/studio-wide.jpg", tag: "Insured", title: "Tracked and insured for the sale price", text: "Every parcel is insured in transit. The tracking link lands on WhatsApp and on the order." },
-  { img: "/images/unboxing.jpg", tag: "Opened", title: "If it arrives wrong, you both watch the same video", text: "Raise it from the order within 48 hours. The seller sees the same footage you do. No argument about who said what." },
+  { img: "/images/unboxing.jpg", tag: "Opened", title: "If it arrives wrong, the show is the record", text: "Raise it from the order within 48 hours, with photos. It is checked against what the host showed in the show, and the seller sees the same thing you do." },
 ];
 
 function Word({ children, i }: { children: React.ReactNode; i: number }) {
@@ -79,7 +79,7 @@ export default function Home() {
               </div>
               <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[14px] font-medium text-night-text" data-rise style={{ "--i": 8 } as React.CSSProperties}>
                 {[
-                  { icon: CameraIcon, t: "Packing video sent to you" },
+                  { icon: CameraIcon, t: "Shown on camera before you bid" },
                   { icon: ClockIcon, t: "Nobody wins by sniping" },
                   { icon: ShieldIcon, t: "48 h to say it's wrong" },
                 ].map((f) => (
@@ -110,10 +110,10 @@ export default function Home() {
                 icon: CameraIcon,
                 tint: "bg-accent-tint text-accent-text",
                 k: "The parcel",
-                t: "Packing, on video",
-                s: "After the show, every order is recorded being packed, from the lot on the table to the label on the box. The video is sent to your order updates, and both sides can watch it.",
+                t: "Packed and shipped insured",
+                s: "After the show, your order is packed by the platform, insured for the sale price and tracked to your door. You follow it from the order, step by step.",
                 href: "/how-it-works",
-                cta: "How packing works",
+                cta: "How shipping works",
                 visual: <PackingTimeline />,
               },
               {
@@ -131,7 +131,7 @@ export default function Home() {
                 tint: "bg-success-tint text-success-text",
                 k: "The window",
                 t: "48 hours to say something is wrong",
-                s: "Raise it from the order. It is judged against the packing video, not an argument. Upheld means return shipping on us and a refund to the way you paid.",
+                s: "Raise it from the order. It is checked against the show recording and your photos, not an argument. Upheld means return shipping on us and a refund to the way you paid.",
                 href: "/returns",
                 cta: "Read the returns policy",
                 visual: <DisputeTimeline dark compact />,
@@ -199,14 +199,14 @@ export default function Home() {
         <section className="grain relative bg-night py-16 text-white sm:py-24">
           <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start" data-reveal>
-              <p className="eyebrow mb-3">Packing, recorded</p>
-              <h2 className="display text-[32px] sm:text-[48px]">The box is the <em>receipt.</em></h2>
-              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-night-text">Three moments between the hammer and your door. The packing one is on video.</p>
+              <p className="eyebrow mb-3">After the show</p>
+              <h2 className="display text-[32px] sm:text-[48px]">From the hammer <em>to your door.</em></h2>
+              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-night-text">Three things that happen between winning a lot and opening the box.</p>
               <ul className="mt-8 space-y-4">
                 {[
-                  { icon: CameraIcon, t: "Packing recorded, sent to your updates" },
+                  { icon: CameraIcon, t: "Packed by the platform, not the host" },
                   { icon: TruckIcon, t: "Insured and tracked, link on WhatsApp" },
-                  { icon: ShieldIcon, t: "48-hour window, judged on the footage" },
+                  { icon: ShieldIcon, t: "48-hour window, checked against the show" },
                 ].map((x) => (
                   <li key={x.t} className="flex items-center gap-3 text-[15.5px] font-medium">
                     <span className="inline-flex h-9 w-9 items-center justify-center rounded-input bg-white/8 text-purple-bright ring-1 ring-white/10"><x.icon size={18} /></span>
@@ -276,7 +276,7 @@ export default function Home() {
         <Section tone="surface" className="!py-12 sm:!py-16">
           <div className="grid overflow-hidden rounded-sheet shadow-card sm:grid-cols-2" data-reveal="scale">
             {[
-              { href: "/sell", img: "/images/seller.jpg", kicker: "For sellers", title: "Have stock to sell?", text: "Consign it. You keep title until it sells, and every order's packing is recorded for the buyer.", chips: ["Weekly settlement", "Insured in our custody", "Vendor portal"], cta: "For sellers" },
+              { href: "/sell", img: "/images/seller.jpg", kicker: "For sellers", title: "Have stock to sell?", text: "Consign it. You keep title until it sells, and we pack and ship every order.", chips: ["Weekly settlement", "Insured in our custody", "Vendor portal"], cta: "For sellers" },
               { href: "/host", img: "/images/host.jpg", kicker: "For hosts", title: "Have an audience?", text: "Host a show. The stock, the packing and the shipping are not your problem.", chips: ["Run sheet ready", "Stock supplied", "Paid per show"], cta: "For hosts" },
             ].map((b) => (
               <Link key={b.href} href={b.href} className="group relative block min-h-[380px] overflow-hidden bg-night text-white sm:min-h-[440px]">

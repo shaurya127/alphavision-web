@@ -3,7 +3,7 @@ export type Faq = { q: string; a: string };
 export const buyerFaqs: Faq[] = [
   {
     q: "What is ZipGrab?",
-    a: "ZipGrab is a live video shopping platform for India. A host runs a show, lots come up one at a time, and you bid or buy while you watch. After the show, every order's packing is recorded and sent to you before it ships.",
+    a: "ZipGrab is a live video shopping platform for India. A host runs a show, lots come up one at a time, and you bid or buy while you watch. After the show, the platform packs your order and ships it insured.",
   },
   {
     q: "Do I need the app to watch a show?",
@@ -14,12 +14,12 @@ export const buyerFaqs: Faq[] = [
     a: "Each lot has a timer. A bid placed in the last 15 seconds adds 30 seconds, so a lot only closes when nobody wants to bid any more. Nobody wins by sniping.",
   },
   {
-    q: "What is the packing video?",
-    a: "Orders are not packed during the show. After it, every order is recorded being packed, from the lot on the table to the sealed box with the label on it. The video is sent to your order updates, so you and the seller both have the same record.",
+    q: "Who packs my order?",
+    a: "The platform does, after the show, not the host. Lots you win in the same show go in one parcel where it is safe, and the parcel is insured for the sale price.",
   },
   {
     q: "What if something is wrong with what I receive?",
-    a: "You have 48 hours after delivery to raise it from the order. It is judged against the packing video, not an argument. The full policy is on the returns page.",
+    a: "You have 48 hours after delivery to raise it from the order. It is checked against the show recording and your photos, not an argument. The full policy is on the returns page.",
   },
   {
     q: "How do I delete my account?",
@@ -34,11 +34,11 @@ export const supportFaqs: Faq[] = [
   },
   {
     q: "Where is my order?",
-    a: "Every order has a tracking link once it ships. Shipping is insured, and the packing video on the order shows exactly what went into the box.",
+    a: "Every order has a tracking link once it ships. Shipping is insured for the sale price.",
   },
   {
     q: "I want to return something.",
-    a: "Raise it from the order within 48 hours of delivery. Open the order, choose Raise a dispute, and describe what is wrong. It is checked against the packing video.",
+    a: "Raise it from the order within 48 hours of delivery. Open the order, choose Raise a dispute, and describe what is wrong. It is checked against the show recording and your photos.",
   },
   {
     q: "I want to delete my account and data.",

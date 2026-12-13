@@ -67,11 +67,11 @@ export function Footer() {
               <span className="text-[22px] font-bold tracking-tight">ZipGrab</span>
             </div>
             <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-night-text">
-              Live shopping for India. Watch it opened, bid or buy it, and get a video of it being packed before it ships.
+              Live shopping for India. Watch it opened, bid or buy it, and get it shipped insured to your door.
             </p>
             <ul className="mt-6 flex flex-wrap gap-2 text-[13px] font-medium">
               {[
-                { icon: CameraIcon, t: "Packing video sent to you" },
+                { icon: CameraIcon, t: "Shown on camera" },
                 { icon: ClockIcon, t: "Soft close" },
                 { icon: ShieldIcon, t: "48-hour returns" },
               ].map((c) => (

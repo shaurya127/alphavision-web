@@ -33,7 +33,7 @@ export default function About() {
           <div className="prose-legal">
             <h2 className="!mt-0">Why it exists</h2>
             <p>Live selling already happens in India, in WhatsApp groups and Instagram lives, with payments on trust and no record when something arrives wrong. The seller is exposed to a false claim. The buyer is exposed to a bad parcel. Nobody has the footage.</p>
-            <p>ZipGrab puts the footage in the product. Lots are shown on camera before bidding opens. Orders are packed after the show, and the packing is recorded and sent to the buyer before they ship. A return is judged against that video, so both sides are looking at the same thing.</p>
+            <p>ZipGrab puts the camera in the product. Lots are shown on camera before bidding opens. Orders are packed and shipped by the platform after the show. A return is checked against the show recording, so both sides are looking at the same thing.</p>
           </div>
         </section>
 
@@ -42,7 +42,7 @@ export default function About() {
             {[
               { icon: CameraIcon, t: "Shown before it sells", s: "Corners, hallmarks, weight on a scale. On camera, before bidding opens." },
               { icon: ClockIcon, t: "Nobody wins by sniping", s: "A bid in the last 15 seconds adds 30. The lot closes when bidding stops." },
-              { icon: ShieldIcon, t: "The box is the receipt", s: "Packing recorded and sent to you. A return is judged against that video, not an argument." },
+              { icon: ShieldIcon, t: "The show is the record", s: "What the host showed is what you bought. A return is checked against it, not an argument." },
             ].map((x, i) => (
               <div key={x.t} className="tilt rounded-card bg-white/6 p-6 ring-1 ring-white/10" data-reveal style={{ "--i": i } as React.CSSProperties}>
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-input bg-white/10 text-accent ring-1 ring-white/10"><x.icon size={22} /></span>

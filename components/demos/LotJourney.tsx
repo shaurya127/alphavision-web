@@ -3,7 +3,7 @@ const stations = [
   { t: "Staged", s: "Photographed, noted" },
   { t: "On camera", s: "Shown to the lens" },
   { t: "Sold", s: "Buyer pays in window" },
-  { t: "Return window", s: "48 hours, on the video" },
+  { t: "Return window", s: "48 hours after delivery" },
   { t: "Paid out", s: "Your share lands" },
 ];
 

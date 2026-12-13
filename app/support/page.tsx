@@ -26,7 +26,7 @@ export default function Support() {
     <>
       <Header chip={<Suspense><LiveChip /></Suspense>} />
       <main className="flex-1">
-        <PageHero eyebrow="Support" title={<>Help with an order, a return or <em>your account.</em></>} lead="Order problems are fastest from the order itself, because the packing video is already attached. Everything else is below." />
+        <PageHero eyebrow="Support" title={<>Help with an order, a return or <em>your account.</em></>} lead="Order problems are fastest from the order itself, because the order details are already attached. Everything else is below." />
 
         <Section eyebrow="Pick the fastest route" title={<>Three doors. <em>The first one is usually right.</em></>}>
           <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
@@ -35,7 +35,7 @@ export default function Support() {
               <h2 className="text-[19px]">From the order</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">Open the order in the app or at app.{company.domain}, then choose Raise a dispute or Track parcel.</p>
               <span className="chip-in mt-4 inline-flex items-center gap-1.5 rounded-full bg-success-tint px-2.5 py-1 text-[12px] font-bold text-success-text" style={{ "--i": 1 } as React.CSSProperties}>
-                <VideoIcon size={14} /> Packing video already attached
+                <VideoIcon size={14} /> Order details already attached
               </span>
               <span className="absolute right-5 top-5 text-subtle transition-transform group-hover:translate-x-1 group-hover:text-accent-text"><ArrowRightIcon size={20} /></span>
             </a>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const chapters = ["Lot on the table", "Sleeved", "Boxed", "Sealed", "Labelled"];
+const chapters = ["Won", "Paid", "Packed", "Shipped", "Delivered"];
 const LEN = 14;
 
 export function PackingTimeline() {
@@ -13,20 +13,14 @@ export function PackingTimeline() {
     return () => clearInterval(id);
   }, []);
   const step = Math.min(chapters.length - 1, Math.floor((t / LEN) * chapters.length));
-  const mm = String(Math.floor(t / 60)).padStart(2, "0");
-  const ss = String(Math.floor(t % 60)).padStart(2, "0");
-  const ff = String(Math.floor((t % 1) * 25)).padStart(2, "0");
 
   return (
-    <div className="relative overflow-hidden rounded-card bg-night text-white ring-1 ring-white/10" aria-label="Packing video, illustrated">
+    <div className="relative overflow-hidden rounded-card bg-night text-white ring-1 ring-white/10" aria-label="An order from win to delivery, illustrated">
       <div className="relative aspect-[16/9]">
         <Image src="/images/packing.jpg" alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.1),rgba(0,0,0,0.7))]" />
         <div className="absolute left-3 top-3 flex items-center gap-2">
-          <span className="live-pill">Rec</span>
-          <span className="rounded-full bg-black/50 px-2.5 py-1 font-mono text-[11px] text-white/90 backdrop-blur tnum">
-            00:{mm}:{ss}:{ff}
-          </span>
+          <span className="rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">Order status</span>
         </div>
         <div className="absolute right-3 top-3 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">Order ZG-2041 · Lot 7</div>
         <div className="absolute inset-x-3 bottom-3">

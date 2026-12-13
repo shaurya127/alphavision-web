@@ -12,7 +12,7 @@ export const legalDocs: LegalDocMeta[] = [
   doc("terms", "Terms of use", "The terms for watching shows, bidding, buying and selling on ZipGrab.", [
     { version: "v1", updated: "2026-12-09", summary: "First published version." },
   ]),
-  doc("returns", "Returns and refunds policy", "The 48-hour window, what is judged against the packing video, and how refunds are paid.", [
+  doc("returns", "Returns and refunds policy", "The 48-hour window, what is checked against the show recording, and how refunds are paid.", [
     { version: "v1", updated: "2026-12-09", summary: "First published version." },
   ]),
   doc("shipping", "Shipping and delivery policy", "How orders are packed, insured, shipped and tracked across India.", [

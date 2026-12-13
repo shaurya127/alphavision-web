@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 const deleted = ["Your profile: name, phone number, email and delivery addresses", "Saved payment methods and the device identifiers used for notifications", "Your watch history, saved lots, follows and reminders", "Your chat messages, which are detached from your name in show recordings", "Your sign-in, so the account can no longer be used"];
-const kept = ["Tax invoices, payment and payout records, for as long as Indian company and tax law require", "Orders with an open return, dispute or unpaid balance, until they are closed", "Packing videos and show recordings, which are records of a sale rather than of your account", "Records needed to prevent fraud or to answer a lawful request from an authority"];
+const kept = ["Tax invoices, payment and payout records, for as long as Indian company and tax law require", "Orders with an open return, dispute or unpaid balance, until they are closed", "Show recordings, which are records of a sale rather than of your account", "Records needed to prevent fraud or to answer a lawful request from an authority"];
 
 export default function DeleteAccount() {
   return (

@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 const boilerplate =
-  "ZipGrab is a live video shopping platform for India. Hosts run live shows, buyers bid or buy while they watch, and every order's packing is recorded and sent to the buyer before it ships. Auctions close with a soft close so nobody wins by sniping, and buyers have 48 hours after delivery to raise a problem, judged against the packing video. The platform opens with trading cards and jewellery.";
+  "ZipGrab is a live video shopping platform for India. Hosts run live shows, buyers bid or buy while they watch, and every order is packed and shipped insured by the platform. Auctions close with a soft close so nobody wins by sniping, and buyers have 48 hours after delivery to raise a problem, checked against the show recording. The platform opens with trading cards and jewellery.";
 
 const stills = [
   { src: "/images/hero-show.jpg", name: "Host with graded card", w: 1920, h: 1080 },

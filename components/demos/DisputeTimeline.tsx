@@ -1,7 +1,7 @@
 const events = [
   { t: "Delivered", s: "Tue, 6:40 pm", k: "muted" },
   { t: "Dispute raised from the order", s: "14 h later, with photos", k: "muted" },
-  { t: "Compared with the packing video", s: "02:14, lot on the table", k: "muted" },
+  { t: "Checked against the show recording", s: "Lot 7, as the host showed it", k: "muted" },
   { t: "Upheld, return label issued", s: "Refund to the way you paid", k: "ok" },
 ];
 

@@ -19,7 +19,7 @@ const chatScript = [
   { who: "host", text: "Showing the back now. Centred, no whitening." },
   { who: "Kabir", text: "taking it 🔥" },
   { who: "Devansh", text: "ships to Kochi?" },
-  { who: "host", text: "Anywhere in India, insured. You get the packing video too." },
+  { who: "host", text: "Anywhere in India, insured and tracked." },
   { who: "Sana", text: "what's the next lot?" },
   { who: "host", text: "Sealed box after this one. Stay on." },
   { who: "Aman R.", text: "that slab is clean" },

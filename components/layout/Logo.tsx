@@ -1,24 +1,41 @@
+import Image from "next/image";
 import Link from "next/link";
 
-export function LogoMark({ size = 28 }: { size?: number }) {
+/** The "z" app mark on its navy tile. Decorative: callers carry the label. */
+export function LogoMark({ size = 28, className = "" }: { size?: number; className?: string }) {
   return (
-    <span
-      className="inline-flex shrink-0 items-center justify-center rounded-[26%] bg-accent text-white shadow-primary"
-      style={{ width: size, height: size }}
+    <Image
+      src="/brand/zipgrab-mark.png"
+      alt=""
+      width={size}
+      height={size}
+      className={`shrink-0 ${className}`}
       aria-hidden="true"
-    >
-      <svg width={size * 0.5} height={size * 0.5} viewBox="0 0 24 24" fill="currentColor">
-        <path d="M8 5.5v13l10-6.5-10-6.5Z" />
-      </svg>
-    </span>
+    />
   );
 }
 
-export function Logo({ dark = false, className = "" }: { dark?: boolean; className?: string }) {
+/**
+ * The zipgrab wordmark. Drawn for dark backgrounds (white "zip", yellow "grab"),
+ * so only place it on night surfaces.
+ */
+export function Wordmark({ height = 32, className = "", priority = false }: { height?: number; className?: string; priority?: boolean }) {
   return (
-    <Link href="/" className={`inline-flex items-center gap-2.5 ${className}`} aria-label="ZipGrab home">
-      <LogoMark />
-      <span className={`text-[19px] font-bold tracking-tight ${dark ? "text-white" : "text-ink"}`}>ZipGrab</span>
+    <Image
+      src="/brand/zipgrab-wordmark.webp"
+      alt="ZipGrab"
+      width={Math.round(height * (431 / 120))}
+      height={height}
+      priority={priority}
+      className={`block h-auto ${className}`}
+    />
+  );
+}
+
+export function Logo({ className = "" }: { className?: string }) {
+  return (
+    <Link href="/" className={`inline-flex items-center ${className}`} aria-label="ZipGrab home">
+      <Wordmark height={32} priority className="w-[104px] sm:w-[115px]" />
     </Link>
   );
 }

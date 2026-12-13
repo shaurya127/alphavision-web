@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Section, PageHero } from "@/components/layout/Section";
 import { Email } from "@/components/ui/Email";
-import { LogoMark } from "@/components/layout/Logo";
+import { LogoMark, Wordmark } from "@/components/layout/Logo";
 import { company } from "@/content/company";
 import { pageMeta } from "@/lib/seo";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
@@ -31,23 +31,23 @@ const stills = [
 export default function Press() {
   return (
     <>
-      <Header chip={<Suspense><LiveChip /></Suspense>} />
+      <Header dark chip={<Suspense><LiveChip dark /></Suspense>} />
       <main className="flex-1">
-        <PageHero eyebrow="Press" title={<>Logos, stills and <em>the one paragraph.</em></>} lead="Use the assets as they are. Do not recolour the mark, stretch it, or set body text in the accent colour." />
+        <PageHero eyebrow="Press" title={<>Logos, stills and <em>the one paragraph.</em></>} lead="Use the assets as they are. Do not recolour the logo, stretch it, or place it on a light background." />
 
-        <Section eyebrow="Logo" title="The mark and the wordmark.">
+        <Section eyebrow="Logo" title="The logo, the wordmark and the app mark.">
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-            <div className="tilt card flex flex-col items-center justify-center gap-6 p-10" data-reveal="scale">
-              <div className="flex items-center gap-3"><LogoMark size={48} /><span className="text-[32px] font-bold tracking-tight">ZipGrab</span></div>
-              <a href="/press/zipgrab-logo.svg" download className="btn-secondary h-10 text-[14px]">SVG, on light <ArrowUpRightIcon size={16} /></a>
+            <div className="tilt card flex flex-col items-center justify-center gap-6 bg-night p-10 text-white sm:col-span-2" data-reveal="scale">
+              <Image src="/press/zipgrab-logo.png" alt="ZipGrab logo with the Live badge and the line Watch, Collect, Grab" width={510} height={224} className="h-auto w-full max-w-[420px]" />
+              <a href="/press/zipgrab-logo.png" download className="btn-dark h-10 text-[14px]">Full logo, PNG <ArrowUpRightIcon size={16} /></a>
             </div>
             <div className="tilt card flex flex-col items-center justify-center gap-6 bg-night p-10 text-white" data-reveal="scale" style={{ "--i": 1 } as React.CSSProperties}>
-              <div className="flex items-center gap-3"><LogoMark size={48} /><span className="text-[32px] font-bold tracking-tight">ZipGrab</span></div>
-              <a href="/press/zipgrab-logo-dark.svg" download className="btn-dark h-10 text-[14px]">SVG, on dark <ArrowUpRightIcon size={16} /></a>
+              <Wordmark height={56} className="w-[200px]" />
+              <a href="/press/zipgrab-wordmark.png" download className="btn-dark h-10 text-[14px]">Wordmark, PNG <ArrowUpRightIcon size={16} /></a>
             </div>
-            <div className="tilt card flex flex-col items-center justify-center gap-6 bg-[radial-gradient(circle_at_center,#fff_0,#f5f6f7_70%)] p-10 sm:col-span-2" data-reveal="scale" style={{ "--i": 2 } as React.CSSProperties}>
-              <span className="animate-float inline-block"><LogoMark size={72} /></span>
-              <a href="/icon.svg" download className="btn-secondary h-10 text-[14px]">App mark, SVG <ArrowUpRightIcon size={16} /></a>
+            <div className="tilt card flex flex-col items-center justify-center gap-6 bg-night p-10 text-white" data-reveal="scale" style={{ "--i": 2 } as React.CSSProperties}>
+              <span className="animate-float inline-block"><LogoMark size={72} className="rounded-[18px]" /></span>
+              <a href="/press/zipgrab-app-icon.png" download className="btn-dark h-10 text-[14px]">App mark, PNG <ArrowUpRightIcon size={16} /></a>
             </div>
           </div>
         </Section>

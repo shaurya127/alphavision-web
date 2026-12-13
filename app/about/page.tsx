@@ -22,7 +22,7 @@ const operator = operatorRows({ entity: "Legal entity", address: "Registered add
 export default function About() {
   return (
     <>
-      <Header chip={<Suspense><LiveChip /></Suspense>} />
+      <Header dark chip={<Suspense><LiveChip dark /></Suspense>} />
       <main className="flex-1">
         <PageHero eyebrow="About" title={<>Live shopping only works if the buyer can trust <em>what they cannot touch.</em></>} lead="ZipGrab is being built in India for the categories where seeing a thing live actually matters: cards, jewellery and collectibles. Every design decision on the platform comes back to one question. Can the buyer trust it?" />
 

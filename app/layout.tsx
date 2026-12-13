@@ -29,7 +29,7 @@ const organization = {
   "@type": "Organization",
   name: site.name,
   url: site.url,
-  logo: `${site.url}/icon.svg`,
+  logo: `${site.url}/icon-512.png`,
   description: site.description,
   areaServed: "IN",
   contactPoint: [

@@ -45,7 +45,7 @@ export function Header({ dark = false, overlay = false, chip }: { dark?: boolean
         className={`container-page relative rounded-[32px] border backdrop-blur-xl transition-[border-radius,box-shadow,height] duration-300 ${glass} ${open ? "rounded-[26px]" : ""}`}
       >
         <div className={`flex items-center justify-between gap-4 pl-5 pr-2.5 transition-[height] duration-300 ${scrolled && !open ? "h-14" : "h-16"}`}>
-          <Logo dark={dark} />
+          <Logo />
           <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary">
             {nav.map((n) => (
               <Link

@@ -24,7 +24,7 @@ export function LegalPage({ slug, version }: { slug: string; version?: string })
   return (
     <>
       <ReadingProgress />
-      <Header chip={<Suspense><LiveChip /></Suspense>} />
+      <Header dark chip={<Suspense><LiveChip dark /></Suspense>} />
       <main className="flex-1">
         <div className="border-b border-hairline bg-surface">
           <div className="container-page py-12 sm:py-16">

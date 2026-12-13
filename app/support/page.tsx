@@ -24,7 +24,7 @@ export default function Support() {
   const g = company.grievanceOfficer;
   return (
     <>
-      <Header chip={<Suspense><LiveChip /></Suspense>} />
+      <Header dark chip={<Suspense><LiveChip dark /></Suspense>} />
       <main className="flex-1">
         <PageHero eyebrow="Support" title={<>Help with an order, a return or <em>your account.</em></>} lead="Order problems are fastest from the order itself, because the order details are already attached. Everything else is below." />
 

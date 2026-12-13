@@ -3,7 +3,7 @@ import { company } from "@/content/company";
 import { operatorRows } from "@/components/legal/Company";
 import { Email } from "@/components/ui/Email";
 import { liveCategories } from "@/content/categories";
-import { LogoMark } from "@/components/layout/Logo";
+import { Wordmark } from "@/components/layout/Logo";
 import { StoreBadges } from "@/components/ui/StoreBadges";
 import { CameraIcon, ClockIcon, ShieldIcon } from "@/components/ui/icons";
 
@@ -62,10 +62,7 @@ export function Footer() {
       <div className="container-page relative pt-16 sm:pt-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-10">
           <div className="col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-3">
-              <LogoMark size={34} />
-              <span className="text-[22px] font-bold tracking-tight">ZipGrab</span>
-            </div>
+            <Wordmark height={40} className="w-[144px]" />
             <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-night-text">
               Live shopping for India. Watch it opened, bid or buy it, and get it shipped insured to your door.
             </p>

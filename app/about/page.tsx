@@ -45,7 +45,7 @@ export default function About() {
               { icon: ShieldIcon, t: "The show is the record", s: "What the host showed is what you bought. A return is checked against it, not an argument." },
             ].map((x, i) => (
               <div key={x.t} className="tilt rounded-card bg-white/6 p-6 ring-1 ring-white/10" data-reveal style={{ "--i": i } as React.CSSProperties}>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-input bg-white/10 text-accent ring-1 ring-white/10"><x.icon size={22} /></span>
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-input bg-white/10 text-purple-bright ring-1 ring-white/10"><x.icon size={22} /></span>
                 <h3 className="mt-5 text-[20px]">{x.t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-night-text">{x.s}</p>
               </div>

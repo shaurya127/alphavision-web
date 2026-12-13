@@ -23,7 +23,7 @@ const boilerplate =
 
 const stills = [
   { src: "/images/hero-show.jpg", name: "Host with graded card", w: 1920, h: 1080 },
-  { src: "/images/packing.jpg", name: "Packing, recorded", w: 1920, h: 1440 },
+  { src: "/images/packing.jpg", name: "Packing", w: 1920, h: 1440 },
   { src: "/images/jewellery.jpg", name: "Jewellery show", w: 1920, h: 1440 },
   { src: "/images/studio-wide.jpg", name: "Studio", w: 1920, h: 1080 },
 ];

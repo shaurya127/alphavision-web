@@ -37,15 +37,15 @@ function Col({ title, links }: { title: string; links: { href: string; label: st
   return (
     <div>
       <h2 className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/50">{title}</h2>
-      <ul className="mt-5 space-y-3 text-[15px]">
+      <ul className="mt-4 space-y-0.5 text-[15px] sm:mt-5 sm:space-y-1">
         {links.map((l) =>
           l.external ? (
             <li key={l.href}>
-              <a href={l.href} className="text-night-text transition-colors hover:text-white">{l.label}</a>
+              <a href={l.href} className="inline-block py-2 text-night-text transition-colors hover:text-white sm:py-1">{l.label}</a>
             </li>
           ) : (
             <li key={l.href}>
-              <Link href={l.href} className="text-night-text transition-colors hover:text-white">{l.label}</Link>
+              <Link href={l.href} className="inline-block py-2 text-night-text transition-colors hover:text-white sm:py-1">{l.label}</Link>
             </li>
           ),
         )}

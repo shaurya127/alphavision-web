@@ -66,10 +66,10 @@ export default function Home() {
                 <br />
                 <Word i={4}>Then</Word> <Word i={5}>buy</Word> <Word i={6}>it.</Word>
               </h1>
-              <p className="mx-auto mt-6 max-w-[560px] text-[19px] leading-relaxed text-night-text sm:text-[22px]" data-rise style={{ "--i": 6 } as React.CSSProperties}>
+              <p className="mx-auto mt-6 max-w-[560px] text-[19px] leading-relaxed text-balance text-night-text sm:text-[22px]" data-rise style={{ "--i": 6 } as React.CSSProperties}>
                 Live shopping, with the proof on camera.
               </p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3" data-rise style={{ "--i": 7 } as React.CSSProperties}>
+              <div className="mx-auto mt-8 grid max-w-[320px] grid-cols-1 gap-3 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center" data-rise style={{ "--i": 7 } as React.CSSProperties}>
                 <Link href="#download" className="btn-primary h-13 px-7 text-[16px]">
                   Download the app
                 </Link>
@@ -319,7 +319,7 @@ export default function Home() {
                   <div className="absolute -inset-8 rounded-full bg-accent/20 blur-3xl" />
                   <div className="relative aspect-[9/19] overflow-hidden rounded-[44px] bg-night-3 p-2 ring-1 ring-white/15 shadow-dark-card">
                     <div className="relative h-full w-full overflow-hidden rounded-[36px] bg-night">
-                      <Image src="/images/jewellery.jpg" alt="" fill sizes="290px" className="object-cover" />
+                      <Image src="/images/jewellery.jpg" alt="" fill sizes="290px" className="object-cover object-[61%_center]" />
                       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.25),rgba(0,0,0,0)_30%,rgba(0,0,0,0.85))]" />
                       <div className="absolute left-3 top-4 flex items-center gap-2"><span className="live-pill">Live</span><span className="rounded-full bg-black/50 px-2 py-1 text-[10px] font-semibold text-white/90 backdrop-blur">2,318 watching</span></div>
                       <div className="absolute inset-x-3 bottom-3 rounded-card bg-white p-3 text-ink">

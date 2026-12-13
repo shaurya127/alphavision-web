@@ -146,7 +146,7 @@ export function LeadForm({
         </p>
       )}
       <div className="mt-6 flex flex-wrap items-center gap-4">
-        <button type="submit" className="btn-primary h-12 px-6 disabled:opacity-60" disabled={state === "sending"}>
+        <button type="submit" className="btn-primary h-12 w-full px-6 disabled:opacity-60 sm:w-auto" disabled={state === "sending"}>
           {state === "sending" ? "Sending…" : submitLabel}
         </button>
         <p className="text-[13px] text-subtle">We use these details only to reply to this request.</p>

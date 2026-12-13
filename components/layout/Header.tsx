@@ -33,13 +33,14 @@ export function Header({ dark = false, overlay = false, chip }: { dark?: boolean
   }, []);
 
   const glass = dark
-    ? "border-white/10 bg-night/65 text-white shadow-[0_18px_50px_rgba(0,0,0,0.35)]"
-    : "border-hairline bg-white/80 text-ink shadow-[0_18px_50px_rgba(18,19,22,0.10)]";
+    ? "border-white/10 bg-night/90 text-white shadow-[0_18px_50px_rgba(0,0,0,0.35)]"
+    : "border-hairline bg-white/95 text-ink shadow-[0_18px_50px_rgba(18,19,22,0.10)]";
   const text = dark ? "text-white/75 hover:text-white hover:bg-white/8" : "text-muted hover:text-ink hover:bg-surface";
   const active = dark ? "bg-white/10 text-white" : "bg-surface text-ink";
 
   return (
     <header className={`${overlay ? "fixed" : "sticky"} inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4`}>
+      {open && <div className="fixed inset-0 -z-10 bg-night/50 backdrop-blur-[2px] md:hidden" aria-hidden="true" onClick={() => setOpen(false)} />}
       <div
         className={`container-page relative rounded-[32px] border backdrop-blur-xl transition-[border-radius,box-shadow,height] duration-300 ${glass} ${open ? "rounded-[26px]" : ""}`}
       >
@@ -77,7 +78,7 @@ export function Header({ dark = false, overlay = false, chip }: { dark?: boolean
         <div id="mobile-nav" hidden={!open} className={`md:hidden border-t ${dark ? "border-white/10" : "border-hairline"}`}>
           <nav className="flex flex-col px-5 py-3" aria-label="Mobile">
             {nav.map((n, i) => (
-              <Link key={n.href} href={n.href} className="animate-pop py-3.5 text-[20px] font-semibold" style={{ animationDelay: `${i * 40}ms` }} onClick={() => setOpen(false)}>
+              <Link key={n.href} href={n.href} aria-current={pathname === n.href ? "page" : undefined} className={`animate-pop py-3.5 text-[20px] font-semibold ${pathname === n.href ? (dark ? "text-purple-bright" : "text-accent-text") : ""}`} style={{ animationDelay: `${i * 40}ms` }} onClick={() => setOpen(false)}>
                 {n.label}
               </Link>
             ))}

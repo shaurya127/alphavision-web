@@ -8,10 +8,19 @@ import { PlayIcon } from "@/components/ui/icons";
 export function StickyCta() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 640);
+    // Hide once the download section or the footer is on screen, so the bar never covers them.
+    const ends = [document.getElementById("download"), document.querySelector("footer")].filter((el): el is HTMLElement => el !== null);
+    const onScroll = () => {
+      const covered = ends.some((el) => el.getBoundingClientRect().top < window.innerHeight);
+      setShow(window.scrollY > 640 && !covered);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
   return (
     <div

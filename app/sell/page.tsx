@@ -52,7 +52,7 @@ const onboarding = ["GST certificate", "PAN card", "Bank account for payouts", "
 export default function Sell() {
   return (
     <>
-      <Header dark chip={<Suspense><LiveChip dark /></Suspense>} />
+      <Header chip={<Suspense><LiveChip /></Suspense>} />
       <main className="flex-1">
         <PageHero
           eyebrow="For sellers"

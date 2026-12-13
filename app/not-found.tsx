@@ -7,7 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 export default function NotFound() {
   return (
     <>
-      <Header dark chip={<Suspense><LiveChip dark /></Suspense>} />
+      <Header chip={<Suspense><LiveChip /></Suspense>} />
       <main className="flex flex-1 items-center">
         <div className="container-page py-24 text-center">
           <p className="eyebrow mb-3">404</p>

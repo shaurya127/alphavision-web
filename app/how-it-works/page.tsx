@@ -35,7 +35,7 @@ const packing = [
 export default function HowItWorks() {
   return (
     <>
-      <Header dark chip={<Suspense><LiveChip dark /></Suspense>} />
+      <Header chip={<Suspense><LiveChip /></Suspense>} />
       <main className="flex-1">
         <PageHero
           eyebrow="How it works"

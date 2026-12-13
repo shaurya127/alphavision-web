@@ -31,23 +31,31 @@ const stills = [
 export default function Press() {
   return (
     <>
-      <Header dark chip={<Suspense><LiveChip dark /></Suspense>} />
+      <Header chip={<Suspense><LiveChip /></Suspense>} />
       <main className="flex-1">
-        <PageHero eyebrow="Press" title={<>Logos, stills and <em>the one paragraph.</em></>} lead="Use the assets as they are. Do not recolour the logo, stretch it, or place it on a light background." />
+        <PageHero eyebrow="Press" title={<>Logos, stills and <em>the one paragraph.</em></>} lead="Use the assets as they are. Do not recolour the logo or stretch it. Pick the light version for white and light backgrounds, the dark version for dark ones." />
 
         <Section eyebrow="Logo" title="The logo, the wordmark and the app mark.">
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-            <div className="tilt card flex flex-col items-center justify-center gap-6 bg-night p-10 text-white sm:col-span-2" data-reveal="scale">
-              <Image src="/press/zipgrab-logo.png" alt="ZipGrab logo with the Live badge and the line Watch, Collect, Grab" width={510} height={224} className="h-auto w-full max-w-[420px]" />
-              <a href="/press/zipgrab-logo.png" download className="btn-dark h-10 text-[14px]">Full logo, PNG <ArrowUpRightIcon size={16} /></a>
+            <div className="tilt card flex flex-col items-center justify-center gap-6 p-10" data-reveal="scale">
+              <Image src="/press/zipgrab-logo-light.png" alt="ZipGrab logo, light version, with the Live badge and the line Watch, Collect, Grab" width={504} height={220} className="h-auto w-full max-w-[340px]" />
+              <a href="/press/zipgrab-logo-light.png" download className="btn-secondary h-10 text-[14px]">Full logo, on light <ArrowUpRightIcon size={16} /></a>
             </div>
             <div className="tilt card flex flex-col items-center justify-center gap-6 bg-night p-10 text-white" data-reveal="scale" style={{ "--i": 1 } as React.CSSProperties}>
-              <Wordmark height={56} className="w-[200px]" />
-              <a href="/press/zipgrab-wordmark.png" download className="btn-dark h-10 text-[14px]">Wordmark, PNG <ArrowUpRightIcon size={16} /></a>
+              <Image src="/press/zipgrab-logo.png" alt="ZipGrab logo, dark version, with the Live badge and the line Watch, Collect, Grab" width={510} height={224} className="h-auto w-full max-w-[340px]" />
+              <a href="/press/zipgrab-logo.png" download className="btn-dark h-10 text-[14px]">Full logo, on dark <ArrowUpRightIcon size={16} /></a>
             </div>
-            <div className="tilt card flex flex-col items-center justify-center gap-6 bg-night p-10 text-white" data-reveal="scale" style={{ "--i": 2 } as React.CSSProperties}>
+            <div className="tilt card flex flex-col items-center justify-center gap-6 p-10" data-reveal="scale" style={{ "--i": 2 } as React.CSSProperties}>
+              <Wordmark height={56} onDark={false} className="w-[200px]" />
+              <a href="/press/zipgrab-wordmark-light.png" download className="btn-secondary h-10 text-[14px]">Wordmark, on light <ArrowUpRightIcon size={16} /></a>
+            </div>
+            <div className="tilt card flex flex-col items-center justify-center gap-6 bg-night p-10 text-white" data-reveal="scale" style={{ "--i": 3 } as React.CSSProperties}>
+              <Wordmark height={56} className="w-[200px]" />
+              <a href="/press/zipgrab-wordmark.png" download className="btn-dark h-10 text-[14px]">Wordmark, on dark <ArrowUpRightIcon size={16} /></a>
+            </div>
+            <div className="tilt card flex flex-col items-center justify-center gap-6 bg-[radial-gradient(circle_at_center,#fff_0,#f5f6f7_70%)] p-10 sm:col-span-2" data-reveal="scale" style={{ "--i": 4 } as React.CSSProperties}>
               <span className="animate-float inline-block"><LogoMark size={72} className="rounded-[18px]" /></span>
-              <a href="/press/zipgrab-app-icon.png" download className="btn-dark h-10 text-[14px]">App mark, PNG <ArrowUpRightIcon size={16} /></a>
+              <a href="/press/zipgrab-app-icon.png" download className="btn-secondary h-10 text-[14px]">App mark, PNG <ArrowUpRightIcon size={16} /></a>
             </div>
           </div>
         </Section>

@@ -17,11 +17,11 @@
     @apply font-bold tracking-tight text-balance;
   }
   ::selection {
-    background: #ffede8;
+    background: #f1ebfe;
     color: #16181d;
   }
   :focus-visible {
-    outline: 2px solid #f4371f;
+    outline: 2px solid #6d28d9;
     outline-offset: 3px;
     border-radius: 6px;
   }

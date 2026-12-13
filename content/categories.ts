@@ -14,15 +14,15 @@ export const categories: Category[] = [
     slug: "cards",
     name: "Trading cards",
     live: true,
-    blurb: "Graded slabs, sealed boxes and singles, opened on camera.",
+    blurb: "Graded slabs, sealed boxes and singles, shown on camera.",
     examples: ["Graded slabs", "Sealed booster boxes", "Promo packs", "Holo rares"],
     image: "/images/cards-stack.jpg",
     description:
-      "Live card shows on AlphaVision are where a host opens packs, holds graded slabs up to the lens and sells each lot one at a time. You see the corners, the centering and the grade before you bid.",
+      "Live card shows on ZipGrab are where a host holds graded slabs, sealed boxes and singles up to the lens and sells each lot one at a time. You see the corners, the centering and the grade before you bid.",
     whatToExpect: [
       "Every slab is shown front and back before bidding opens.",
       "Sealed product is checked on camera; the seal is part of the video record.",
-      "Box breaks and pack rips are sold as the lot you see opened, nothing swapped.",
+      "Every lot is sold one at a time, exactly as shown, nothing swapped.",
       "Graded cards ship in their case, inside a rigid sleeve, inside a box.",
     ],
   },
@@ -38,7 +38,7 @@ export const categories: Category[] = [
     whatToExpect: [
       "Weight is shown on a scale in frame before bidding opens.",
       "Hallmarks and certificates are shown to the camera.",
-      "Every piece is packed on camera and shipped insured.",
+      "Every piece's packing is recorded and sent to the buyer, and it ships insured.",
       "Returns are judged against the packing video, not an argument.",
     ],
   },

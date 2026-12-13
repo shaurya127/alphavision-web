@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/categories/[slug]
   if (!c) return {};
   return pageMeta({
     title: `Live ${c.name.toLowerCase()} auctions in India`,
-    description: `${c.blurb} How ${c.name.toLowerCase()} shows run on AlphaVision, what is shown on camera before you bid, and how it ships.`,
+    description: `${c.blurb} How ${c.name.toLowerCase()} shows run on ZipGrab, what is shown on camera before you bid, and how it ships.`,
     path: `/categories/${c.slug}`,
   });
 }
@@ -44,7 +44,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
           </div>
           <div className="container-page relative pt-32 pb-20 sm:pt-40 sm:pb-28">
             <p className="eyebrow mb-3" data-rise>Category</p>
-            <h1 className="display max-w-2xl text-[44px] sm:text-[68px]" data-rise style={{ "--i": 1 } as React.CSSProperties}>Live {c.name.toLowerCase()}, <em>opened on camera.</em></h1>
+            <h1 className="display max-w-2xl text-[44px] sm:text-[68px]" data-rise style={{ "--i": 1 } as React.CSSProperties}>Live {c.name.toLowerCase()}, <em>shown on camera.</em></h1>
             <p className="mt-5 max-w-xl text-[18px] leading-relaxed text-night-text" data-rise style={{ "--i": 2 } as React.CSSProperties}>{c.description}</p>
             <div className="mt-7 flex flex-wrap gap-2">
               {c.examples.map((e, i) => <span key={e} className="chip-in rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-medium ring-1 ring-white/15 ring-inset" style={{ "--i": i } as React.CSSProperties}>{e}</span>)}
@@ -71,7 +71,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
 
         <section className="container-page pb-16 sm:pb-24">
           <div className="grain relative overflow-hidden rounded-sheet bg-night p-8 text-white sm:p-12" data-reveal="scale">
-            <div className="pointer-events-none absolute -right-24 -top-24 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(244,55,31,0.35),rgba(244,55,31,0)_65%)]" aria-hidden="true" />
+            <div className="pointer-events-none absolute -right-24 -top-24 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(109,40,217,0.35),rgba(109,40,217,0)_65%)]" aria-hidden="true" />
             <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
               <div>
                 <p className="eyebrow mb-3">Watch a {c.name.toLowerCase()} show</p>
@@ -81,7 +81,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
               </div>
               {others.length > 0 && (
                 <div className="rounded-card bg-white/6 p-5 ring-1 ring-white/10">
-                  <h3 className="text-[12px] font-bold uppercase tracking-[0.12em] text-white/60">Also on AlphaVision</h3>
+                  <h3 className="text-[12px] font-bold uppercase tracking-[0.12em] text-white/60">Also on ZipGrab</h3>
                   <ul className="mt-3 space-y-2">
                     {others.map((o) => (
                       <li key={o.slug}>

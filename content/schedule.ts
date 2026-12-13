@@ -9,7 +9,7 @@ export type ScheduledShow = {
 
 export const schedule: ScheduledShow[] = [
   {
-    title: "Friday Night Rips",
+    title: "Slab Night",
     host: "Riya",
     category: "Trading cards",
     startsAt: "2026-12-12T20:30:00+05:30",

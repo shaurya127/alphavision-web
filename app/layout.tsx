@@ -42,7 +42,7 @@ const organization = {
     },
   ],
   sameAs: [] as string[],
-  legalName: company.legalName,
+  ...(company.legalName ? { legalName: company.legalName } : {}),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

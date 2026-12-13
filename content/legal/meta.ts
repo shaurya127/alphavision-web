@@ -6,10 +6,10 @@ function doc(slug: string, title: string, description: string, versions: LegalVe
 }
 
 export const legalDocs: LegalDocMeta[] = [
-  doc("privacy", "Privacy policy", "What AlphaVision collects, why, who it is shared with, how long it is kept, and how to delete it.", [
+  doc("privacy", "Privacy policy", "What ZipGrab collects, why, who it is shared with, how long it is kept, and how to delete it.", [
     { version: "v1", updated: "2026-12-09", summary: "First published version." },
   ]),
-  doc("terms", "Terms of use", "The terms for watching shows, bidding, buying and selling on AlphaVision.", [
+  doc("terms", "Terms of use", "The terms for watching shows, bidding, buying and selling on ZipGrab.", [
     { version: "v1", updated: "2026-12-09", summary: "First published version." },
   ]),
   doc("returns", "Returns and refunds policy", "The 48-hour window, what is judged against the packing video, and how refunds are paid.", [

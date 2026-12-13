@@ -1,11 +1,11 @@
 import { company } from "@/content/company";
-import { P } from "@/components/ui/Placeholder";
+import { Email } from "@/components/ui/Email";
 
 This is the policy buyers actually read, so it is short. It says the same thing the Policies screen in the app says.
 
 ## The promise
 
-You have **48 hours after delivery** to tell us something is wrong with an order. Every order was packed on camera, so a problem is judged against the packing video, not against an argument about who said what.
+You have **48 hours after delivery** to tell us something is wrong with an order. Every order's packing was recorded, so a problem is judged against the packing video, not against an argument about who said what.
 
 ## What counts
 
@@ -23,14 +23,14 @@ You have **48 hours after delivery** to tell us something is wrong with an order
 
 ## How to raise it
 
-1. Open the order in the app or at app.alphavision.in within 48 hours of the delivery time shown by the courier.
+1. Open the order in the app or at app.zipgrab.in within 48 hours of the delivery time shown by the courier.
 2. Choose **Raise a dispute**, describe what is wrong and add photos. A short video of the parcel being opened helps a lot.
 3. We compare it with the packing video and reply on the order. The seller sees the same footage.
 4. If it is upheld, we tell you whether to send it back and how. Return shipping for an upheld dispute is on us.
 
 ## Refunds
 
-An upheld refund goes back to the payment method you used. It is issued within <P v="[REFUND DAYS]" /> working days of the item reaching us, or of the dispute being upheld where nothing has to come back. Your bank or wallet may take further time to show it.
+An upheld refund goes back to the payment method you used. It is issued once the item reaches us, or once the dispute is upheld where nothing has to come back. Your bank or wallet may take further time to show it.
 
 ## Cancellations
 
@@ -38,4 +38,4 @@ A fixed-price order can be cancelled from the order until it is packed. Once the
 
 ## Grievances
 
-If you disagree with a decision, write to the grievance officer: <P v={company.grievanceOfficer.name} />, <P v={company.grievanceOfficer.email} />. Grievances are acknowledged within {company.grievanceOfficer.acknowledgeWithin} and resolved within {company.grievanceOfficer.resolveWithin}.
+If you disagree with a decision, write to the grievance officer{company.grievanceOfficer.name ? `, ${company.grievanceOfficer.name}` : ""}, at <Email address={company.grievanceOfficer.email} />. Grievances are acknowledged within {company.grievanceOfficer.acknowledgeWithin} and resolved within {company.grievanceOfficer.resolveWithin}.

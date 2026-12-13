@@ -27,11 +27,11 @@ const steps = [
   { icon: PlayIcon, at: "0:00", title: "A host goes live", text: "From a studio, a shop or a desk with a ring light. Lots are on the table, chat is open." },
   { icon: GavelIcon, at: "0:05", title: "Lots come up one at a time", text: "Held up to the lens, corners and hallmarks shown, questions answered live." },
   { icon: ClockIcon, at: "0:12", title: "You bid or buy outright", text: "Auction with a soft close, or a fixed price. Pay from the order when you win." },
-  { icon: PackageIcon, at: "0:20", title: "Packed on camera, shipped insured", text: "Filmed from table to tape. Tracked to your door, video on the order." },
+  { icon: PackageIcon, at: "0:20", title: "Packed, recorded, shipped insured", text: "Packed after the show and recorded. The video lands in your order updates, then it ships tracked." },
 ];
 
 const chapters = [
-  { img: "/images/packing.jpg", tag: "Filmed", title: "From the table to the tape", text: "The packing video starts with the lot on the table and ends with the sealed box and its label. It is attached to your order before the courier picks it up." },
+  { img: "/images/packing.jpg", tag: "Recorded", title: "Your packing video, in your updates", text: "After the show, your lot is packed and recorded, from the item on the table to the sealed box and its label. The video is sent to your order updates before the courier picks it up." },
   { img: "/images/studio-wide.jpg", tag: "Insured", title: "Tracked and insured for the sale price", text: "Every parcel is insured in transit. The tracking link lands on WhatsApp and on the order." },
   { img: "/images/unboxing.jpg", tag: "Opened", title: "If it arrives wrong, you both watch the same video", text: "Raise it from the order within 48 hours. The seller sees the same footage you do. No argument about who said what." },
 ];
@@ -52,13 +52,13 @@ export default function Home() {
         <section className="grain relative overflow-hidden bg-night text-white">
           <div className="absolute inset-0" aria-hidden="true">
             <Image src="/images/hero-show.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[70%_30%] opacity-[0.28]" />
-            <div className="absolute inset-0 bg-[radial-gradient(1000px_600px_at_75%_40%,rgba(244,55,31,0.18),transparent_60%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(1000px_600px_at_75%_40%,rgba(109,40,217,0.18),transparent_60%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0.75)_0%,rgba(18,19,22,0.55)_45%,rgba(18,19,22,1)_100%)]" />
           </div>
           <div className="container-page relative pt-32 pb-20 sm:pt-44 sm:pb-28">
             <div className="mx-auto max-w-[900px] text-center">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/8 px-3.5 py-1.5 text-[13px] font-semibold text-white ring-1 ring-white/12 ring-inset backdrop-blur" data-rise>
-                <span className="h-2 w-2 rounded-full bg-accent animate-pulse-dot" />
+                <span className="h-2 w-2 rounded-full bg-green animate-pulse-dot" />
                 Live auctions, built for India
               </span>
               <h1 className="display mt-6 text-[52px] sm:text-[88px] lg:text-[104px]">
@@ -79,12 +79,12 @@ export default function Home() {
               </div>
               <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[14px] font-medium text-night-text" data-rise style={{ "--i": 8 } as React.CSSProperties}>
                 {[
-                  { icon: CameraIcon, t: "Packed on camera" },
+                  { icon: CameraIcon, t: "Packing video sent to you" },
                   { icon: ClockIcon, t: "Nobody wins by sniping" },
                   { icon: ShieldIcon, t: "48 h to say it's wrong" },
                 ].map((f) => (
                   <li key={f.t} className="inline-flex items-center gap-2">
-                    <f.icon size={16} className="text-accent" /> {f.t}
+                    <f.icon size={16} className="text-green-bright" /> {f.t}
                   </li>
                 ))}
               </ul>
@@ -110,8 +110,8 @@ export default function Home() {
                 icon: CameraIcon,
                 tint: "bg-accent-tint text-accent-text",
                 k: "The parcel",
-                t: "Packed on camera",
-                s: "Every order is filmed before it ships, from the lot on the table to the label on the box. The video sits on the order, and both sides can watch it.",
+                t: "Packing, on video",
+                s: "After the show, every order is recorded being packed, from the lot on the table to the label on the box. The video is sent to your order updates, and both sides can watch it.",
                 href: "/how-it-works",
                 cta: "How packing works",
                 visual: <PackingTimeline />,
@@ -154,7 +154,7 @@ export default function Home() {
         </Section>
 
         <section className="grain relative overflow-hidden bg-night py-16 text-white sm:py-24">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_400px_at_50%_100%,rgba(244,55,31,0.22),transparent_65%)]" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_400px_at_50%_100%,rgba(109,40,217,0.22),transparent_65%)]" aria-hidden="true" />
           <div className="container-page relative">
             <div className="mx-auto max-w-2xl text-center" data-reveal>
               <p className="eyebrow mb-3">Try a lot</p>
@@ -173,8 +173,8 @@ export default function Home() {
         <Section tone="surface" eyebrow="How a show works" title={<>Four steps. <em>Twenty seconds</em> to understand it.</>}>
           <ol className="card relative overflow-hidden p-0 lg:grid lg:grid-cols-4" data-reveal>
             <div className="absolute inset-x-0 top-0 h-1 bg-surface" aria-hidden="true">
-              <span className="show-bar block h-full w-full bg-[linear-gradient(90deg,#f4371f,#ff8b7a)]" />
-              <span className="show-head absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full border-[3px] border-white bg-accent shadow-[0_0_0_3px_rgba(244,55,31,0.25)]" />
+              <span className="show-bar block h-full w-full bg-[linear-gradient(90deg,#6d28d9,#4ade80)]" />
+              <span className="show-head absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full border-[3px] border-white bg-accent shadow-[0_0_0_3px_rgba(109,40,217,0.25)]" />
             </div>
             {steps.map((s, i) => (
               <li key={s.title} className="show-step relative border-t border-hairline p-6 first:border-t-0 sm:p-7 lg:border-t-0 lg:border-l lg:first:border-l-0">
@@ -199,17 +199,17 @@ export default function Home() {
         <section className="grain relative bg-night py-16 text-white sm:py-24">
           <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start" data-reveal>
-              <p className="eyebrow mb-3">Packed on camera</p>
+              <p className="eyebrow mb-3">Packing, recorded</p>
               <h2 className="display text-[32px] sm:text-[48px]">The box is the <em>receipt.</em></h2>
-              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-night-text">Three moments between the hammer and your door, each one on video.</p>
+              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-night-text">Three moments between the hammer and your door. The packing one is on video.</p>
               <ul className="mt-8 space-y-4">
                 {[
-                  { icon: CameraIcon, t: "Filmed from table to tape" },
+                  { icon: CameraIcon, t: "Packing recorded, sent to your updates" },
                   { icon: TruckIcon, t: "Insured and tracked, link on WhatsApp" },
                   { icon: ShieldIcon, t: "48-hour window, judged on the footage" },
                 ].map((x) => (
                   <li key={x.t} className="flex items-center gap-3 text-[15.5px] font-medium">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-input bg-white/8 text-accent ring-1 ring-white/10"><x.icon size={18} /></span>
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-input bg-white/8 text-purple-bright ring-1 ring-white/10"><x.icon size={18} /></span>
                     {x.t}
                   </li>
                 ))}
@@ -276,14 +276,14 @@ export default function Home() {
         <Section tone="surface" className="!py-12 sm:!py-16">
           <div className="grid overflow-hidden rounded-sheet shadow-card sm:grid-cols-2" data-reveal="scale">
             {[
-              { href: "/sell", img: "/images/seller.jpg", kicker: "For sellers", title: "Have stock to sell?", text: "Consign it. You keep title until it sells, and every lot is packed on camera.", chips: ["Weekly settlement", "Insured in our custody", "Vendor portal"], cta: "For sellers" },
+              { href: "/sell", img: "/images/seller.jpg", kicker: "For sellers", title: "Have stock to sell?", text: "Consign it. You keep title until it sells, and every order's packing is recorded for the buyer.", chips: ["Weekly settlement", "Insured in our custody", "Vendor portal"], cta: "For sellers" },
               { href: "/host", img: "/images/host.jpg", kicker: "For hosts", title: "Have an audience?", text: "Host a show. The stock, the packing and the shipping are not your problem.", chips: ["Run sheet ready", "Stock supplied", "Paid per show"], cta: "For hosts" },
             ].map((b) => (
               <Link key={b.href} href={b.href} className="group relative block min-h-[380px] overflow-hidden bg-night text-white sm:min-h-[440px]">
                 <Image src={b.img} alt="" fill sizes="(min-width: 640px) 560px, 100vw" className="object-cover opacity-70 transition-transform duration-700 group-hover:scale-[1.04]" />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0.1),rgba(18,19,22,0.9)_70%)] sm:bg-[linear-gradient(90deg,rgba(18,19,22,0.92),rgba(18,19,22,0.25))]" />
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-9">
-                  <p className="text-[12px] font-bold uppercase tracking-wider text-[#ff8b7a]">{b.kicker}</p>
+                  <p className="text-[12px] font-bold uppercase tracking-wider text-green-bright">{b.kicker}</p>
                   <h3 className="mt-2.5 text-[28px] leading-tight sm:text-[32px]">{b.title}</h3>
                   <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-white/80">{b.text}</p>
                   <ul className="mt-4 flex flex-wrap gap-2">

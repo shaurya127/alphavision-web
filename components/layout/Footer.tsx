@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { company, isPlaceholder } from "@/content/company";
+import { company } from "@/content/company";
+import { operatorRows } from "@/components/legal/Company";
+import { Email } from "@/components/ui/Email";
 import { liveCategories } from "@/content/categories";
 import { LogoMark } from "@/components/layout/Logo";
 import { StoreBadges } from "@/components/ui/StoreBadges";
@@ -12,7 +14,7 @@ const watch = [
 ];
 
 const work = [
-  { href: "/sell", label: "Sell on AlphaVision" },
+  { href: "/sell", label: "Sell on ZipGrab" },
   { href: "/host", label: "Host a show" },
   { href: "/about", label: "About" },
   { href: "/press", label: "Press kit" },
@@ -29,10 +31,7 @@ const legal = [
   { href: "/support#grievance", label: "Grievance officer" },
 ];
 
-function Value({ value }: { value: string }) {
-  if (isPlaceholder(value)) return <span className="placeholder-flag">{value}</span>;
-  return <span>{value}</span>;
-}
+const operator = operatorRows({ entity: "Entity", address: "Registered at" });
 
 function Col({ title, links }: { title: string; links: { href: string; label: string; external?: boolean }[] }) {
   return (
@@ -65,19 +64,19 @@ export function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3">
               <LogoMark size={34} />
-              <span className="text-[22px] font-bold tracking-tight">AlphaVision</span>
+              <span className="text-[22px] font-bold tracking-tight">ZipGrab</span>
             </div>
             <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-night-text">
-              Live shopping for India. Watch it opened, bid or buy it, and get it packed on camera before it ships.
+              Live shopping for India. Watch it opened, bid or buy it, and get a video of it being packed before it ships.
             </p>
             <ul className="mt-6 flex flex-wrap gap-2 text-[13px] font-medium">
               {[
-                { icon: CameraIcon, t: "Packed on camera" },
+                { icon: CameraIcon, t: "Packing video sent to you" },
                 { icon: ClockIcon, t: "Soft close" },
                 { icon: ShieldIcon, t: "48-hour returns" },
               ].map((c) => (
                 <li key={c.t} className="inline-flex items-center gap-1.5 rounded-full bg-white/6 px-3 py-1.5 ring-1 ring-white/10 ring-inset">
-                  <c.icon size={14} className="text-accent" /> {c.t}
+                  <c.icon size={14} className="text-green-bright" /> {c.t}
                 </li>
               ))}
             </ul>
@@ -88,29 +87,37 @@ export function Footer() {
           <div className="col-span-2 sm:col-span-1 lg:col-span-1"><Col title="Legal" links={legal} /></div>
         </div>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-card bg-white/10 ring-1 ring-white/10 md:grid-cols-2">
-          <div className="bg-night-2/90 p-6 sm:p-7">
-            <h2 className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/50">Operator</h2>
-            <dl className="mt-4 grid grid-cols-[120px_1fr] gap-x-4 gap-y-2.5 text-[14px]">
-              <dt className="text-white/60">Entity</dt>
-              <dd className="text-white"><Value value={company.legalName} /></dd>
-              <dt className="text-white/60">Registered at</dt>
-              <dd className="text-white"><Value value={company.registeredAddress} /></dd>
-              <dt className="text-white/60">GSTIN</dt>
-              <dd className="text-white tnum"><Value value={company.gstin} /></dd>
-              <dt className="text-white/60">CIN</dt>
-              <dd className="text-white tnum"><Value value={company.cin} /></dd>
-            </dl>
-          </div>
+        <div className={`mt-14 grid gap-px overflow-hidden rounded-card bg-white/10 ring-1 ring-white/10 ${operator.length > 0 ? "md:grid-cols-2" : ""}`}>
+          {operator.length > 0 && (
+            <div className="bg-night-2/90 p-6 sm:p-7">
+              <h2 className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/50">Operator</h2>
+              <dl className="mt-4 grid grid-cols-[120px_1fr] gap-x-4 gap-y-2.5 text-[14px]">
+                {operator.map(([k, v]) => (
+                  <div key={k} className="contents">
+                    <dt className="text-white/60">{k}</dt>
+                    <dd className="text-white tnum">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
           <div className="bg-night-2/90 p-6 sm:p-7">
             <h2 className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/50">Grievance officer</h2>
             <dl className="mt-4 grid grid-cols-[120px_1fr] gap-x-4 gap-y-2.5 text-[14px]">
-              <dt className="text-white/60">Name</dt>
-              <dd className="text-white"><Value value={g.name} />, {g.designation}</dd>
+              {g.name && (
+                <>
+                  <dt className="text-white/60">Name</dt>
+                  <dd className="text-white">{g.name}, {g.designation}</dd>
+                </>
+              )}
               <dt className="text-white/60">Email</dt>
-              <dd className="text-white"><Value value={g.email} /></dd>
-              <dt className="text-white/60">Address</dt>
-              <dd className="text-white"><Value value={g.address} /></dd>
+              <dd className="text-white"><Email address={g.email} className="underline decoration-white/30 underline-offset-4 hover:decoration-white" /></dd>
+              {g.address && (
+                <>
+                  <dt className="text-white/60">Address</dt>
+                  <dd className="text-white">{g.address}</dd>
+                </>
+              )}
               <dt className="text-white/60">Response</dt>
               <dd className="text-night-text">Acknowledged within {g.acknowledgeWithin}, resolved within {g.resolveWithin}.</dd>
             </dl>
@@ -118,12 +125,12 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-white/10 py-7 text-[13px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 <Value value={company.legalName} />. All rights reserved. Made in India.</p>
-          <p>Shows, bids and payments happen in the AlphaVision app, not on this site.</p>
+          <p>© 2026 {company.legalName ?? company.brand}. All rights reserved. Made in India.</p>
+          <p>Shows, bids and payments happen in the ZipGrab app, not on this site.</p>
         </div>
       </div>
       <div className="pointer-events-none relative -mb-[3.5vw] select-none overflow-hidden text-center" aria-hidden="true">
-        <span className="block whitespace-nowrap text-[18vw] font-bold leading-none tracking-tighter text-white/[0.04]">AlphaVision</span>
+        <span className="block whitespace-nowrap text-[18vw] font-bold leading-none tracking-tighter text-white/[0.04]">ZipGrab</span>
       </div>
     </footer>
   );

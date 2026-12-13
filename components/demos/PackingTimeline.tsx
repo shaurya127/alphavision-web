@@ -28,7 +28,7 @@ export function PackingTimeline() {
             00:{mm}:{ss}:{ff}
           </span>
         </div>
-        <div className="absolute right-3 top-3 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">Order AV-2041 · Lot 7</div>
+        <div className="absolute right-3 top-3 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">Order ZG-2041 · Lot 7</div>
         <div className="absolute inset-x-3 bottom-3">
           <p className="text-[12px] font-semibold uppercase tracking-wider text-white/70">Now</p>
           <p className="text-[18px] font-bold leading-tight">{chapters[step]}</p>

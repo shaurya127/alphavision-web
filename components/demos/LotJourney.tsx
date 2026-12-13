@@ -13,7 +13,7 @@ export function LotJourney() {
       <div className="relative sm:h-[84px]">
         <div className="absolute left-[11px] top-3 bottom-3 w-px bg-white/12 sm:inset-x-0 sm:top-[11px] sm:bottom-auto sm:h-px sm:w-auto" aria-hidden="true" />
         <span className="journey-token absolute left-[11px] top-0 z-10 -translate-x-1/2 sm:top-[11px] sm:-translate-y-1/2" aria-hidden="true">
-          <span className="block h-5 w-5 rounded-[6px] bg-white shadow-[0_0_0_6px_rgba(244,55,31,0.25),0_8px_20px_rgba(0,0,0,0.5)] ring-2 ring-accent" />
+          <span className="block h-5 w-5 rounded-[6px] bg-white shadow-[0_0_0_6px_rgba(109,40,217,0.25),0_8px_20px_rgba(0,0,0,0.5)] ring-2 ring-accent" />
         </span>
         <ol className="relative flex flex-col gap-5 sm:block">
           {stations.map((st, i) => (

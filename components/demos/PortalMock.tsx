@@ -3,9 +3,9 @@ const shows = [
   { name: "Sealed Sunday", h: 28 },
   { name: "Midweek Singles", h: 38 },
   { name: "Vintage Vault", h: 34 },
-  { name: "Friday Night Rips", h: 62 },
+  { name: "Slab Night", h: 62 },
   { name: "Graded Only", h: 78 },
-  { name: "Friday Night Rips", h: 100 },
+  { name: "Slab Night", h: 100 },
 ];
 
 export function PortalMock() {

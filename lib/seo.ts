@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 
-const ogImage = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "AlphaVision — Watch it opened. Then buy it." };
+const ogImage = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "ZipGrab — Watch it opened. Then buy it." };
 
 export function pageMeta({
   title,

@@ -17,7 +17,7 @@ export function Stepper({ steps, current = 0, dark = false }: { steps: { t: stri
                 i + 1
               )}
             </span>
-            {now && <span className="absolute right-4 top-4 inline-flex h-2 w-2 rounded-full bg-accent animate-pulse-dot" aria-hidden="true" />}
+            {now && <span className="absolute right-4 top-4 inline-flex h-2 w-2 rounded-full bg-green animate-pulse-dot" aria-hidden="true" />}
             <p className="mt-3 text-[16px] font-bold">{st.t}</p>
             <p className={`mt-1 text-[14px] leading-relaxed ${dark ? "text-night-text" : "text-muted"}`}>{st.s}</p>
           </li>

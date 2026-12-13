@@ -2,8 +2,8 @@ export type Faq = { q: string; a: string };
 
 export const buyerFaqs: Faq[] = [
   {
-    q: "What is AlphaVision?",
-    a: "AlphaVision is a live video shopping platform for India. A host runs a show, lots come up one at a time, and you bid or buy while you watch. Every order is packed on camera before it ships.",
+    q: "What is ZipGrab?",
+    a: "ZipGrab is a live video shopping platform for India. A host runs a show, lots come up one at a time, and you bid or buy while you watch. After the show, every order's packing is recorded and sent to you before it ships.",
   },
   {
     q: "Do I need the app to watch a show?",
@@ -14,8 +14,8 @@ export const buyerFaqs: Faq[] = [
     a: "Each lot has a timer. A bid placed in the last 15 seconds adds 30 seconds, so a lot only closes when nobody wants to bid any more. Nobody wins by sniping.",
   },
   {
-    q: "What does packed on camera mean?",
-    a: "After a show, every order is filmed being packed, from the lot on the table to the sealed box with the label on it. The video is attached to your order so you and the seller both have the same record.",
+    q: "What is the packing video?",
+    a: "Orders are not packed during the show. After it, every order is recorded being packed, from the lot on the table to the sealed box with the label on it. The video is sent to your order updates, so you and the seller both have the same record.",
   },
   {
     q: "What if something is wrong with what I receive?",

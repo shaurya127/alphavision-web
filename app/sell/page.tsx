@@ -14,8 +14,8 @@ import { pageMeta } from "@/lib/seo";
 import { CameraIcon, CheckIcon, PackageIcon, ScaleIcon, WalletIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMeta({
-  title: "Sell on AlphaVision: consign stock to live shows",
-  description: "For jewellers, card shops and boutiques: how consignment works on AlphaVision, when you are paid, what happens to unsold stock, and what you need to onboard.",
+  title: "Sell on ZipGrab: consign stock to live shows",
+  description: "For jewellers, card shops and boutiques: how consignment works on ZipGrab, when you are paid, what happens to unsold stock, and what you need to onboard.",
   path: "/sell",
 });
 
@@ -43,7 +43,7 @@ const answers = [
   {
     icon: CameraIcon,
     q: "What protects me from a bad return?",
-    a: "The same thing that protects the buyer. Every order is packed on camera, so a claim that the wrong thing arrived is judged against the video. You see the same footage we do.",
+    a: "The same thing that protects the buyer. Every order's packing is recorded after the show, so a claim that the wrong thing arrived is judged against the video. You see the same footage we do.",
   },
 ];
 
@@ -86,7 +86,7 @@ export default function Sell() {
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,22,0),rgba(18,19,22,0.35))]" aria-hidden="true" />
               {[
                 { t: "Title stays yours", c: "left-4 top-4", i: 0 },
-                { t: "Packed on camera", c: "right-4 top-16", i: 1 },
+                { t: "Packing recorded", c: "right-4 top-16", i: 1 },
                 { t: "Back if unsold", c: "left-6 bottom-5", i: 2 },
               ].map((ch) => (
                 <span key={ch.t} className={`chip-in bob absolute ${ch.c} rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-semibold text-ink shadow-card backdrop-blur`} style={{ "--i": ch.i } as React.CSSProperties} aria-hidden="true">
@@ -124,7 +124,7 @@ export default function Sell() {
               <ul className="mt-4 space-y-2.5 text-[15px]">
                 {onboarding.map((o, i) => (
                   <li key={o} className="flex items-start gap-2.5">
-                    <span className="check-draw mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/20 text-accent" style={{ "--i": i } as React.CSSProperties}><CheckIcon size={12} strokeWidth={2.5} /></span>
+                    <span className="check-draw mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/25 text-purple-bright" style={{ "--i": i } as React.CSSProperties}><CheckIcon size={12} strokeWidth={2.5} /></span>
                     {o}
                   </li>
                 ))}

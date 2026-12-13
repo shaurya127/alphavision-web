@@ -45,5 +45,5 @@ export function reference(kind: FormKind) {
   const prefix = kind === "delete-account" ? "DEL" : kind === "sell" ? "SEL" : "HST";
   const t = Date.now().toString(36).toUpperCase().slice(-5);
   const r = Math.random().toString(36).toUpperCase().slice(2, 5);
-  return `AV-${prefix}-${t}${r}`;
+  return `ZG-${prefix}-${t}${r}`;
 }

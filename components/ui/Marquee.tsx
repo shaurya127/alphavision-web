@@ -6,7 +6,6 @@ const items = [
   "Silver",
   "Holo rares",
   "Gemstone pieces",
-  "Box breaks",
   "Antique and estate",
   "Vintage singles",
 ];

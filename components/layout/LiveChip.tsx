@@ -18,8 +18,8 @@ export async function LiveChip({ dark = false }: { dark?: boolean }) {
     const s = status.live;
     return (
       <a href={s.url} className={base}>
-        <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
-        <span className={`font-bold uppercase tracking-wider text-[11px] ${dark ? "text-[#ff8b7a]" : "text-accent-text"}`}>Live</span>
+        <span className="h-1.5 w-1.5 rounded-full bg-green animate-pulse-dot" />
+        <span className={`font-bold uppercase tracking-wider text-[11px] ${dark ? "text-green-bright" : "text-accent-text"}`}>Live</span>
         <span className="max-w-[180px] truncate">{s.title}</span>
         {s.watching > 0 && <span className="tnum opacity-70">· {s.watching.toLocaleString("en-IN")}</span>}
       </a>

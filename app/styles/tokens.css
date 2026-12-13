@@ -1,24 +1,28 @@
 @theme {
   --font-sans: "DM Sans Variable", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --color-accent: #f4371f;
-  --color-accent-hover: #dc2f19;
-  --color-accent-text: #d12a14;
-  --color-accent-tint: #ffede8;
-  --color-accent-tint-2: #fff4f1;
+  --color-accent: #6d28d9;
+  --color-accent-hover: #5b21b6;
+  --color-accent-text: #6d28d9;
+  --color-accent-tint: #f1ebfe;
+  --color-accent-tint-2: #f8f5ff;
+  --color-green: #22c55e;
+  --color-green-bright: #4ade80;
+  --color-lavender: #c4b5fd;
+  --color-purple-bright: #a78bfa;
   --color-ink: #16181d;
   --color-muted: #626974;
   --color-subtle: #687079;
   --color-surface: #f5f6f7;
   --color-hairline: #eff0f2;
   --color-border: #e3e5ea;
-  --color-success: #12a05c;
+  --color-success: #16a34a;
   --color-success-tint: #edfbf3;
-  --color-success-text: #0b7a45;
+  --color-success-text: #15803d;
   --color-warning: #b8860b;
   --color-warning-tint: #fef6e4;
-  --color-violet: #5b46b8;
-  --color-violet-tint: #f3eeff;
+  --color-violet: #5b21b6;
+  --color-violet-tint: #f1ebfe;
   --color-night: #121316;
   --color-night-2: #1b1c21;
   --color-night-3: #26272e;
@@ -29,11 +33,11 @@
   --radius-card: 20px;
   --radius-sheet: 26px;
 
-  --shadow-primary: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 2px rgba(180, 30, 12, 0.32), 0 8px 18px -8px rgba(244, 55, 31, 0.45);
+  --shadow-primary: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 2px rgba(76, 29, 149, 0.32), 0 8px 18px -8px rgba(109, 40, 217, 0.45);
   --shadow-card: 0 1px 2px rgba(22, 24, 29, 0.04), 0 10px 26px -14px rgba(22, 24, 29, 0.16);
   --shadow-float: 0 1px 2px rgba(22, 24, 29, 0.06), 0 30px 70px -30px rgba(22, 24, 29, 0.45);
   --shadow-dark-card: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 20px 50px -20px rgba(0, 0, 0, 0.7);
-  --shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 120px -30px rgba(244, 55, 31, 0.35), 0 30px 80px -40px rgba(0, 0, 0, 0.8);
+  --shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 120px -30px rgba(109, 40, 217, 0.35), 0 30px 80px -40px rgba(0, 0, 0, 0.8);
 
   --tracking-tight: -0.03em;
   --tracking-tighter: -0.045em;
@@ -47,8 +51,8 @@
   --animate-draw: draw 0.6s ease-out 0.15s both;
 
   @keyframes pulse-dot {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(244, 55, 31, 0.55); }
-    70% { box-shadow: 0 0 0 7px rgba(244, 55, 31, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
   }
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -63,7 +67,7 @@
     to { background-position: 200% 0; }
   }
   @keyframes bid-flash {
-    0% { background-color: rgba(244, 55, 31, 0.35); }
+    0% { background-color: rgba(109, 40, 217, 0.35); }
     100% { background-color: transparent; }
   }
   @keyframes pop {
@@ -107,9 +111,9 @@
     90%, 100% { top: 100%; }
   }
   @keyframes station {
-    0%, 2% { transform: scale(1); background-color: #26272e; box-shadow: 0 0 0 0 rgba(244, 55, 31, 0); }
-    6%, 12% { transform: scale(1.25); background-color: #f4371f; box-shadow: 0 0 0 8px rgba(244, 55, 31, 0.18); }
-    20%, 100% { transform: scale(1); background-color: #26272e; box-shadow: 0 0 0 0 rgba(244, 55, 31, 0); }
+    0%, 2% { transform: scale(1); background-color: #26272e; box-shadow: 0 0 0 0 rgba(109, 40, 217, 0); }
+    6%, 12% { transform: scale(1.25); background-color: #6d28d9; box-shadow: 0 0 0 8px rgba(109, 40, 217, 0.18); }
+    20%, 100% { transform: scale(1); background-color: #26272e; box-shadow: 0 0 0 0 rgba(109, 40, 217, 0); }
   }
   @keyframes stamp {
     from { opacity: 0; transform: rotate(-14deg) scale(1.7); }

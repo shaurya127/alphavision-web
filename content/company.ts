@@ -1,39 +1,28 @@
-export const P = {
-  entity: "[ENTITY NAME]",
-  gstin: "[GSTIN]",
-  cin: "[CIN]",
-  address: "[REGISTERED ADDRESS]",
-  officerName: "[GRIEVANCE OFFICER NAME]",
-  officerEmail: "[GRIEVANCE OFFICER EMAIL]",
-  supportEmail: "[SUPPORT EMAIL]",
-  pressEmail: "[PRESS EMAIL]",
-} as const;
-
-export function isPlaceholder(value: string | null | undefined) {
-  return !value || (value.startsWith("[") && value.endsWith("]"));
-}
+// Details that are not known yet are null. Anything null is left off the site entirely;
+// fill a value in here and it appears everywhere it belongs (footer, support, about, legal pages).
+const email = "hello@zipgrab.com";
 
 export const company = {
-  brand: "AlphaVision",
+  brand: "ZipGrab",
   tagline: "Live shopping, with the proof on camera",
-  legalName: P.entity,
-  gstin: P.gstin,
-  cin: P.cin,
-  registeredAddress: P.address,
+  legalName: null as string | null,
+  gstin: null as string | null,
+  cin: null as string | null,
+  registeredAddress: null as string | null,
   grievanceOfficer: {
-    name: P.officerName,
+    name: null as string | null,
     designation: "Grievance Officer",
-    email: P.officerEmail,
-    address: P.address,
+    email,
+    address: null as string | null,
     acknowledgeWithin: "48 hours",
     resolveWithin: "one month",
   },
   support: {
-    email: P.supportEmail,
-    press: P.pressEmail,
+    email,
+    press: email,
   },
-  domain: "alphavision.in",
-  appUrl: "https://app.alphavision.in",
+  domain: "zipgrab.in",
+  appUrl: "https://app.zipgrab.in",
   stores: {
     appStore: null as string | null,
     playStore: null as string | null,

@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "alphavision-web",
+  "name": "zipgrab-web",
   "account_id": "6543930d35c43b115d84572398fae138",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-01",
@@ -12,7 +12,7 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "alphavision-web"
+      "service": "zipgrab-web"
     }
   ],
   "observability": {

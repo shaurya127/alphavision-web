@@ -50,7 +50,7 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden border-b border-hairline bg-white pt-14 pb-12 sm:pt-20 sm:pb-16">
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(244,55,31,0.10),rgba(244,55,31,0)_60%)]" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(109,40,217,0.10),rgba(109,40,217,0)_60%)]" aria-hidden="true" />
       <div className={`container-page relative ${aside ? "grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]" : ""}`}>
         <div className="max-w-3xl">
           {eyebrow && <p className="eyebrow mb-3" data-reveal>{eyebrow}</p>}

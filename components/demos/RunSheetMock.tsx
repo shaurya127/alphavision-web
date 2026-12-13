@@ -22,7 +22,7 @@ export function RunSheetMock() {
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-accent text-white"><PlayIcon size={12} /></span>
           <div className="leading-tight">
-            <p className="text-[13px] font-semibold">Friday Night Rips</p>
+            <p className="text-[13px] font-semibold">Slab Night</p>
             <p className="text-[11px] text-subtle">Run sheet · {lots.length} lots · rehearsed Thursday</p>
           </div>
         </div>

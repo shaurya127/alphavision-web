@@ -19,7 +19,7 @@ const chatScript = [
   { who: "host", text: "Showing the back now. Centred, no whitening." },
   { who: "Kabir", text: "taking it 🔥" },
   { who: "Devansh", text: "ships to Kochi?" },
-  { who: "host", text: "Anywhere in India, insured, packed on camera." },
+  { who: "host", text: "Anywhere in India, insured. You get the packing video too." },
   { who: "Sana", text: "what's the next lot?" },
   { who: "host", text: "Sealed box after this one. Stay on." },
   { who: "Aman R.", text: "that slab is clean" },
@@ -135,7 +135,7 @@ export function ShowMock({ compact = false }: { compact?: boolean }) {
     >
       <div className="flex items-center gap-3 border-b border-white/8 px-4 py-2.5">
         <span className="inline-flex h-6 w-6 items-center justify-center rounded-[7px] bg-accent text-white"><PlayIcon size={11} /></span>
-        <span className="font-semibold">Friday Night Rips</span>
+        <span className="font-semibold">Slab Night</span>
         <span className="live-pill">Live</span>
         <span className="ml-auto inline-flex items-center gap-1.5 text-[12px] text-night-text tnum"><EyeIcon size={14} /> {s.watching.toLocaleString("en-IN")}</span>
       </div>
@@ -173,8 +173,8 @@ export function ShowMock({ compact = false }: { compact?: boolean }) {
               </div>
               <div className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full ${closing ? "bg-accent-tint" : "bg-surface"}`}>
                 <svg width="56" height="56" viewBox="0 0 36 36" className="absolute inset-0 -rotate-90" aria-hidden="true">
-                  <circle cx="18" cy="18" r={r} fill="none" stroke={closing ? "#ffd3cb" : "#e3e5ea"} strokeWidth="2.5" />
-                  <circle cx="18" cy="18" r={r} fill="none" stroke={closing ? "#f4371f" : "#16181d"} strokeWidth="2.5" strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={circ * (1 - frac)} style={{ transition: "stroke-dashoffset 120ms linear" }} />
+                  <circle cx="18" cy="18" r={r} fill="none" stroke={closing ? "#ddd0fb" : "#e3e5ea"} strokeWidth="2.5" />
+                  <circle cx="18" cy="18" r={r} fill="none" stroke={closing ? "#6d28d9" : "#16181d"} strokeWidth="2.5" strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={circ * (1 - frac)} style={{ transition: "stroke-dashoffset 120ms linear" }} />
                 </svg>
                 <div className="text-center leading-none">
                   <p className={`text-[15px] font-bold tnum ${closing ? "text-accent-text" : "text-ink"}`}>{s.sold ? "0" : Math.ceil(s.timer)}</p>
@@ -209,7 +209,7 @@ export function ShowMock({ compact = false }: { compact?: boolean }) {
             <ul className="flex flex-1 flex-col justify-end gap-1.5 overflow-hidden text-[12.5px]" aria-live="off">
               {s.chat.map((c) => (
                 <li key={c.id} className="animate-pop truncate">
-                  <span className={`font-semibold ${c.who === "host" ? "text-accent" : "text-white"}`}>{c.who === "host" ? "Riya" : c.who}</span>{" "}
+                  <span className={`font-semibold ${c.who === "host" ? "text-purple-bright" : "text-white"}`}>{c.who === "host" ? "Riya" : c.who}</span>{" "}
                   <span className="text-night-text">{c.text}</span>
                 </li>
               ))}

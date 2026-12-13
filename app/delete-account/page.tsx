@@ -6,14 +6,14 @@ import { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { Stepper } from "@/components/ui/Stepper";
-import { P } from "@/components/ui/Placeholder";
+import { Email } from "@/components/ui/Email";
 import { company } from "@/content/company";
 import { pageMeta } from "@/lib/seo";
 import { CheckIcon, ClockIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMeta({
-  title: "Delete your AlphaVision account and data",
-  description: "Request deletion of your AlphaVision account and personal data without the app installed and without signing in. What is deleted, what the law requires us to keep, and how long it takes.",
+  title: "Delete your ZipGrab account and data",
+  description: "Request deletion of your ZipGrab account and personal data without the app installed and without signing in. What is deleted, what the law requires us to keep, and how long it takes.",
   path: "/delete-account",
 });
 
@@ -28,7 +28,7 @@ export default function DeleteAccount() {
         <section className="border-b border-hairline bg-white pt-14 pb-12 sm:pt-20 sm:pb-16">
           <div className="container-page max-w-3xl">
             <p className="eyebrow mb-3">Account deletion</p>
-            <h1 className="display text-[40px] sm:text-[56px]" data-reveal>Delete your AlphaVision <em>account and data.</em></h1>
+            <h1 className="display text-[40px] sm:text-[56px]" data-reveal>Delete your ZipGrab <em>account and data.</em></h1>
             <p className="mt-5 text-[18px] leading-relaxed text-muted">
               This page works even if you have uninstalled the app. You do not need to sign in. Give us the phone number or email the account was registered with and we will confirm the request with you on that channel before anything is deleted.
             </p>
@@ -53,7 +53,7 @@ export default function DeleteAccount() {
               successBody="Your reference number is {ref}. Keep it. We will send a confirmation to the phone number or email you gave, and deletion starts once you confirm. If there is an open order or dispute on the account we will tell you what has to close first."
             />
             <p className="mt-4 text-[13.5px] leading-relaxed text-subtle">
-              Operated by <P v={company.legalName} />. Deletion requests are handled by the grievance officer, <P v={company.grievanceOfficer.name} />, reachable at <P v={company.grievanceOfficer.email} />.
+              {company.legalName && <>Operated by {company.legalName}. </>}Deletion requests are handled by the grievance officer{company.grievanceOfficer.name ? `, ${company.grievanceOfficer.name},` : ""} reachable at <Email address={company.grievanceOfficer.email} className="font-medium text-ink underline decoration-accent/50 underline-offset-4" />.
             </p>
           </div>
           <div className="space-y-5">

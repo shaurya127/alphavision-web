@@ -7,8 +7,8 @@ import { Footer } from "@/components/layout/Footer";
 import { Section, PageHero } from "@/components/layout/Section";
 import { Faq } from "@/components/ui/Faq";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { P } from "@/components/ui/Placeholder";
-import { company, isPlaceholder } from "@/content/company";
+import { Email } from "@/components/ui/Email";
+import { company } from "@/content/company";
 import { supportFaqs } from "@/content/faqs";
 import { pageMeta } from "@/lib/seo";
 import { ArrowRightIcon, GlobeIcon, MailIcon, ShieldIcon, TrashIcon, VideoIcon } from "@/components/ui/icons";
@@ -16,7 +16,7 @@ import { LogoMark } from "@/components/layout/Logo";
 
 export const metadata: Metadata = pageMeta({
   title: "Support, contact and grievance officer",
-  description: "How to reach AlphaVision about an order, a return, a payout or your account, and the grievance officer named under the Consumer Protection (E-Commerce) Rules, 2020.",
+  description: "How to reach ZipGrab about an order, a return, a payout or your account, and the grievance officer named under the Consumer Protection (E-Commerce) Rules, 2020.",
   path: "/support",
 });
 
@@ -43,7 +43,7 @@ export default function Support() {
               <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-input bg-accent-tint text-accent-text"><MailIcon size={20} /></div>
               <h2 className="text-[19px]">By email</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                For anything not tied to one order: {isPlaceholder(company.support.email) ? <P v={company.support.email} /> : <a href={`mailto:${company.support.email}`} className="font-medium text-ink underline decoration-accent/50 underline-offset-4">{company.support.email}</a>}. Include your registered phone number so we can find you.
+                For anything not tied to one order: <Email address={company.support.email} className="font-medium text-ink underline decoration-accent/50 underline-offset-4" />. Include your registered phone number so we can find you.
               </p>
             </div>
             <Link href="/delete-account" className="tilt group card relative p-6 sm:p-7" data-reveal style={{ "--i": 2 } as React.CSSProperties}>
@@ -64,20 +64,28 @@ export default function Support() {
             <div className="rounded-[20px] border border-hairline bg-white p-6 sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-input bg-violet-tint text-violet"><ShieldIcon size={22} /></div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1.5 text-[12px] font-bold uppercase tracking-wider text-muted"><LogoMark size={16} /> Named officer</span>
+                <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1.5 text-[12px] font-bold uppercase tracking-wider text-muted"><LogoMark size={16} /> {g.name ? "Named officer" : "Grievance contact"}</span>
               </div>
               <p className="mt-5 text-[15.5px] leading-relaxed text-muted">
                 Named under the Consumer Protection (E-Commerce) Rules, 2020, the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023.
               </p>
               <dl className="mt-6 grid gap-x-8 gap-y-3 text-[15.5px] sm:grid-cols-[160px_1fr]">
-                <dt className="font-semibold">Name</dt>
-                <dd className="text-muted"><P v={g.name} /></dd>
+                {g.name && (
+                  <>
+                    <dt className="font-semibold">Name</dt>
+                    <dd className="text-muted">{g.name}</dd>
+                  </>
+                )}
                 <dt className="font-semibold">Designation</dt>
                 <dd className="text-muted">{g.designation}</dd>
                 <dt className="font-semibold">Email</dt>
-                <dd className="text-muted"><P v={g.email} /></dd>
-                <dt className="font-semibold">Postal address</dt>
-                <dd className="text-muted"><P v={g.address} /></dd>
+                <dd className="text-muted"><Email address={g.email} className="font-medium text-ink underline decoration-accent/50 underline-offset-4" /></dd>
+                {g.address && (
+                  <>
+                    <dt className="font-semibold">Postal address</dt>
+                    <dd className="text-muted">{g.address}</dd>
+                  </>
+                )}
               </dl>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-card bg-surface p-4">

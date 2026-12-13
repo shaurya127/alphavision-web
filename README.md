@@ -1,6 +1,6 @@
-# alphavision-web
+# zipgrab-web
 
-Public website for AlphaVision, the live video shopping platform for India: marketing pages, category pages and the versioned legal documents. Shows, bids, payments and accounts live in the product at `app.alphavision.in`, not here.
+Public website for ZipGrab, the live video shopping platform for India: marketing pages, category pages and the versioned legal documents. Shows, bids, payments and accounts live in the product at `app.zipgrab.in`, not here.
 
 Built from the build brief dated 6 Dec 2026 (Mayur Lunawat, HTS Tech Solutions).
 
@@ -31,7 +31,7 @@ app/styles/          tokens.css (design tokens), utilities.css, base.css (resets
 components/
   layout/            Header, Footer, Section, StickyCta, LiveChip, Logo
   demos/             the animated product illustrations (show, soft close, packing, dispute, lot journey, run sheet, portal)
-  ui/                small shared pieces: icons, Faq, Stepper, StoreBadges, CopyButton, Placeholder, JsonLd, Marquee
+  ui/                small shared pieces: icons, Faq, Stepper, StoreBadges, CopyButton, Email, JsonLd, Marquee
   forms/             LeadForm (sell, host, delete-account)
   legal/             LegalPage shell for the MDX documents
 content/             every word and number on the site, as typed objects; legal/ holds the MDX by document and version
@@ -57,19 +57,17 @@ scripts/             images.mjs (WebP variants), cf.sh (Cloudflare token wrapper
 - `app/opengraph-image.jpg` (1200×630) is the share image for every page. Replace it when the headline changes.
 - `app/sitemap.ts`, `app/robots.ts` and `app/manifest.ts` are generated from `content/`.
 - JSON-LD: Organization (layout), WebSite (home), FAQPage (how-it-works, support).
-- `NEXT_PUBLIC_SITE_URL` in `.env.production` is the public origin used for canonicals, the sitemap and share images. It is the workers.dev URL until `alphavision.in` is attached; change it then. Any `*.workers.dev` host also sends `X-Robots-Tag: noindex`, so the temporary URL is never indexed.
+- `NEXT_PUBLIC_SITE_URL` in `.env.production` is the public origin used for canonicals, the sitemap and share images. It is the workers.dev URL until `zipgrab.in` is attached; change it then. Any `*.workers.dev` host also sends `X-Robots-Tag: noindex`, so the temporary URL is never indexed.
 
 ## Environment
 
 See `.env.example`. Form submissions POST to `FORM_WEBHOOK_URL` when set; the live strip reads `LIVE_API_URL` when set and otherwise falls back to `content/schedule.ts`.
 
-## Placeholders that must be filled before launch
+## Company details still to fill before launch
 
-All in `content/company.ts`, each rendered as an obvious `[PLACEHOLDER]` on the page:
+All in `content/company.ts`. A value left `null` is hidden from the site entirely; filling it in shows it in the footer, support, about and legal pages:
 
 - legal entity name, GSTIN, CIN, registered address
-- grievance officer name and email
-- support and press emails
+- grievance officer name and postal address (email is hello@zipgrab.com)
 - App Store and Play Store URLs (`stores`), which also switch the store badges on
 
-Also still open: the brand button (white on `#F4371F`) is below the 4.5:1 contrast ratio; keep or change is a brand decision.

@@ -14,7 +14,7 @@ import { pageMeta } from "@/lib/seo";
 import { CalendarIcon, PackageIcon, PlayIcon, WalletIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMeta({
-  title: "Host a live show on AlphaVision",
+  title: "Host a live show on ZipGrab",
   description: "For creators and influencers: what a host does in a show, how long a show runs, how the fee works, when you are paid, and why the stock is not your problem.",
   path: "/host",
 });
@@ -24,14 +24,14 @@ const answers = [
   { q: "How long is a show?", a: "Long enough to get through the run sheet without rushing. A typical sheet is a dozen to twenty lots, and the length is agreed when the show is scheduled." },
   { q: "How does the rate work?", a: "A flat fee per show plus a percentage of what clears in it. The figures are in your hosting agreement, not on this page, and the fee is yours whether or not the show sells out." },
   { q: "When does payout land?", a: "After the return window for that show closes, on the same schedule sellers are paid. You see what the show cleared and your share in your portal before it lands." },
-  { q: "Do I have to handle stock?", a: "No. Stock comes from consigning sellers. It is checked, staged, packed on camera and shipped by the platform. You never post a parcel." },
+  { q: "Do I have to handle stock?", a: "No. Stock comes from consigning sellers. It is checked, staged, packed and shipped by the platform after the show, and the packing is recorded for the buyer. You never post a parcel." },
   { q: "Will I look stupid on camera?", a: "There is a rehearsal before anyone goes live, with the real lots and the real run sheet. Nobody does a first show cold." },
 ];
 
 const showDay = [
   { icon: CalendarIcon, k: "Before", t: "Rehearsal", s: "Real lots, real run sheet, a dry run of the close." },
   { icon: PlayIcon, k: "Show day", t: "Go live", s: "You talk, the chat asks, you call each lot." },
-  { icon: PackageIcon, k: "After", t: "We pack and ship", s: "Every order filmed from table to tape." },
+  { icon: PackageIcon, k: "After", t: "We pack and ship", s: "Packing recorded and sent to the buyer." },
   { icon: WalletIcon, k: "Return window closes", t: "Payout", s: "Flat fee plus your share of what cleared." },
 ];
 

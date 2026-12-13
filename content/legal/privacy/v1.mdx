@@ -1,9 +1,9 @@
 import { company } from "@/content/company";
-import { P } from "@/components/ui/Placeholder";
+import { GrievanceList, OperatedBy } from "@/components/legal/Company";
 
-This policy explains what AlphaVision collects when you use the website at alphavision.in, the web app at app.alphavision.in and the AlphaVision apps for Android and iOS, why it is collected, who it is shared with, how long it is kept and how to have it deleted. It is written to match the Data safety form on Google Play and the privacy details on the App Store, and it is published as a plain web page so that anyone can read it without an account.
+This policy explains what ZipGrab collects when you use the website at zipgrab.in, the web app at app.zipgrab.in and the ZipGrab apps for Android and iOS, why it is collected, who it is shared with, how long it is kept and how to have it deleted. It is written to match the Data safety form on Google Play and the privacy details on the App Store, and it is published as a plain web page so that anyone can read it without an account.
 
-The data controller is <P v={company.legalName} />, registered at <P v={company.registeredAddress} /> ("AlphaVision", "we"). Questions and requests go to the grievance officer named at the end of this page.
+The data controller is ZipGrab<OperatedBy /> ("ZipGrab", "we"). Questions and requests go to the grievance officer named at the end of this page.
 
 ## What we collect
 
@@ -17,7 +17,7 @@ The data controller is <P v={company.legalName} />, registered at <P v={company.
 
 **If you sell or host.** Your business name, GSTIN, PAN, bank account details for payouts, identity and address documents required for onboarding, and the stock you upload.
 
-**Show recordings.** Every show is recorded. Every order is filmed being packed. If you host, you are in that footage. If you appear in a show's chat, your display name and messages are part of the recording.
+**Show recordings.** Every show is recorded. Every order is recorded being packed after the show. If you host, you are in that footage. If you appear in a show's chat, your display name and messages are part of the recording.
 
 ## Why we collect it
 
@@ -58,7 +58,7 @@ To delete your account and data, use the [delete-account page](/delete-account).
 
 ## Children
 
-AlphaVision is for adults. You must be 18 or older to create an account. We do not knowingly collect data from anyone under 18, and if we learn that we have, we delete it.
+ZipGrab is for adults. You must be 18 or older to create an account. We do not knowingly collect data from anyone under 18, and if we learn that we have, we delete it.
 
 ## Security
 
@@ -72,9 +72,6 @@ This policy carries a version number and a last-updated date. Older versions sta
 
 As required under the Information Technology Act, 2000, the Consumer Protection (E-Commerce) Rules, 2020 and the Digital Personal Data Protection Act, 2023:
 
-- **Name:** <P v={company.grievanceOfficer.name} />
-- **Designation:** {company.grievanceOfficer.designation}
-- **Email:** <P v={company.grievanceOfficer.email} />
-- **Address:** <P v={company.grievanceOfficer.address} />
+<GrievanceList withDesignation />
 
 We acknowledge every grievance within {company.grievanceOfficer.acknowledgeWithin} and resolve it within {company.grievanceOfficer.resolveWithin}.

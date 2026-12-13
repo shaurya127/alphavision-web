@@ -1,7 +1,7 @@
 import { company } from "@/content/company";
-import { P } from "@/components/ui/Placeholder";
+import { OperatorLine } from "@/components/legal/Company";
 
-This page says what a buyer pays and what sellers and hosts are charged, as a shape rather than a rate card. Seller and host rates are set in each person's agreement with AlphaVision and are not published here.
+This page says what a buyer pays and what sellers and hosts are charged, as a shape rather than a rate card. Seller and host rates are set in each person's agreement with ZipGrab and are not published here.
 
 ## For buyers
 
@@ -14,7 +14,7 @@ This page says what a buyer pays and what sellers and hosts are charged, as a sh
 ## For sellers
 
 - **Consignment.** You keep title to your stock until it sells. There is no charge to upload or stage stock.
-- **Commission.** AlphaVision takes a percentage of the sale price of each lot that clears. The rate is in your consignment agreement.
+- **Commission.** ZipGrab takes a percentage of the sale price of each lot that clears. The rate is in your consignment agreement.
 - **Payout.** Your share is paid to your bank account after the buyer's return window closes, on the payout schedule shown in your vendor portal. Returned or disputed lots are settled separately.
 - **Unsold stock.** Comes back to you. Return shipping for unsold stock is as set in your agreement.
 
@@ -27,6 +27,4 @@ This page says what a buyer pays and what sellers and hosts are charged, as a sh
 
 Payouts to sellers and hosts are subject to tax deduction at source where Indian law requires it. The deduction and the certificate for it are shown in the portal.
 
-## Operator
-
-<P v={company.legalName} /> · GSTIN <P v={company.gstin} /> · CIN <P v={company.cin} />
+<OperatorLine />

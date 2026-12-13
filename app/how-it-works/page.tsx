@@ -15,8 +15,8 @@ import { pageMeta } from "@/lib/seo";
 import { ArrowRightIcon, CameraIcon, CheckIcon, ClockIcon, GavelIcon, PackageIcon, TruckIcon, WalletIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMeta({
-  title: "How AlphaVision works: soft-close auctions, packed on camera, 48-hour returns",
-  description: "How a live auction runs on AlphaVision, why nobody wins by sniping, what packed on camera means, and how returns are judged against the video.",
+  title: "How ZipGrab works: soft-close auctions, recorded packing, 48-hour returns",
+  description: "How a live auction runs on ZipGrab, why nobody wins by sniping, what the packing video is, and how returns are judged against the video.",
   path: "/how-it-works",
 });
 
@@ -27,7 +27,7 @@ const auction = [
 ];
 
 const packing = [
-  { icon: CameraIcon, title: "Filmed from table to tape", text: "The packing video starts with the lot on the table and ends with the sealed box and its label." },
+  { icon: CameraIcon, title: "Recorded from table to tape", text: "Packing happens after the show. The video starts with the lot on the table, ends with the sealed box and its label, and is sent to your order updates." },
   { icon: TruckIcon, title: "Insured and tracked", text: "Every parcel is insured for its sale price and tracked. The link is on the order and sent to you on WhatsApp." },
   { icon: PackageIcon, title: "Combined where it is safe", text: "Win three lots in one show and they ship together, with shipping charged once." },
 ];
@@ -40,7 +40,7 @@ export default function HowItWorks() {
         <PageHero
           eyebrow="How it works"
           title={<>Live auctions where the proof is <em>part of the show.</em></>}
-          lead="Three rules make buying something you cannot touch feel safe: a soft close so nobody wins by sniping, packing on camera so the box is a record, and a 48-hour window judged against that record."
+          lead="Three rules make buying something you cannot touch feel safe: a soft close so nobody wins by sniping, a recording of the packing so the box is a record, and a 48-hour window judged against that record."
           aside={<SoftCloseDemo />}
         />
 
@@ -69,7 +69,7 @@ export default function HowItWorks() {
               <PackingTimeline />
             </div>
             <div>
-              <p className="eyebrow mb-3">Packed on camera</p>
+              <p className="eyebrow mb-3">Packing, recorded</p>
               <h2 className="display text-[32px] sm:text-[44px]">The box is the <em>receipt.</em></h2>
               <ul className="mt-8 space-y-6">
                 {packing.map((p, i) => (
@@ -93,9 +93,9 @@ export default function HowItWorks() {
               <ul className="mt-4 space-y-3 text-[15.5px] text-ink">
                 {[
                   ["Wrong item", "the video shows one lot, you got another."],
-                  ["Damaged", "intact on camera, broken on arrival."],
+                  ["Damaged", "intact in the packing video, broken on arrival."],
                   ["Not as shown", "grade, weight or hallmark differs from what the host showed."],
-                  ["Missing", "it went into the box on camera and was not in it."],
+                  ["Missing", "the packing video shows it going in, and it was not in the box."],
                 ].map(([k, v], i) => (
                   <li key={k} className="flex items-start gap-3">
                     <span className="check-draw mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success-tint text-success-text" style={{ "--i": i } as React.CSSProperties}>

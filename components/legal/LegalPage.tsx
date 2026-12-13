@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { legalBodies, legalMeta } from "@/content/legal";
 import { ReadingProgress } from "@/components/legal/ReadingProgress";
+import { company } from "@/content/company";
 
 function fmt(iso: string) {
   return new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date(iso));
@@ -41,12 +42,12 @@ export function LegalPage({ slug, version }: { slug: string; version?: string })
                   <time dateTime={v.updated}>{fmt(v.updated)}</time>
                 </dd>
               </div>
-              <div className="flex gap-2">
-                <dt className="font-semibold text-ink">Operator</dt>
-                <dd className="text-muted">
-                  <OperatorName />
-                </dd>
-              </div>
+              {company.legalName && (
+                <div className="flex gap-2">
+                  <dt className="font-semibold text-ink">Operator</dt>
+                  <dd className="text-muted">{company.legalName}</dd>
+                </div>
+              )}
             </dl>
             {!isLatest && (
               <p className="mt-5 inline-flex items-center gap-2 rounded-input bg-warning-tint px-4 py-2.5 text-[14px] font-medium text-warning">
@@ -88,10 +89,4 @@ export function LegalPage({ slug, version }: { slug: string; version?: string })
       <Footer />
     </>
   );
-}
-
-import { company } from "@/content/company";
-import { P } from "@/components/ui/Placeholder";
-function OperatorName() {
-  return <P v={company.legalName} />;
 }

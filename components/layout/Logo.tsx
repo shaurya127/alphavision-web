@@ -16,9 +16,9 @@ export function LogoMark({ size = 28 }: { size?: number }) {
 
 export function Logo({ dark = false, className = "" }: { dark?: boolean; className?: string }) {
   return (
-    <Link href="/" className={`inline-flex items-center gap-2.5 ${className}`} aria-label="AlphaVision home">
+    <Link href="/" className={`inline-flex items-center gap-2.5 ${className}`} aria-label="ZipGrab home">
       <LogoMark />
-      <span className={`text-[19px] font-bold tracking-tight ${dark ? "text-white" : "text-ink"}`}>AlphaVision</span>
+      <span className={`text-[19px] font-bold tracking-tight ${dark ? "text-white" : "text-ink"}`}>ZipGrab</span>
     </Link>
   );
 }

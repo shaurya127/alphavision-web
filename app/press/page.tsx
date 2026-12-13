@@ -5,7 +5,7 @@ import { LiveChip } from "@/components/layout/LiveChip";
 import { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Section, PageHero } from "@/components/layout/Section";
-import { P } from "@/components/ui/Placeholder";
+import { Email } from "@/components/ui/Email";
 import { LogoMark } from "@/components/layout/Logo";
 import { company } from "@/content/company";
 import { pageMeta } from "@/lib/seo";
@@ -14,16 +14,16 @@ import { CopyButton } from "@/components/ui/CopyButton";
 
 export const metadata: Metadata = pageMeta({
   title: "Press kit",
-  description: "AlphaVision logos, show stills and a boilerplate paragraph for press use.",
+  description: "ZipGrab logos, show stills and a boilerplate paragraph for press use.",
   path: "/press",
 });
 
 const boilerplate =
-  "AlphaVision is a live video shopping platform for India. Hosts run live shows, buyers bid or buy while they watch, and every order is packed on camera before it ships. Auctions close with a soft close so nobody wins by sniping, and buyers have 48 hours after delivery to raise a problem, judged against the packing video. The platform opens with trading cards and jewellery.";
+  "ZipGrab is a live video shopping platform for India. Hosts run live shows, buyers bid or buy while they watch, and every order's packing is recorded and sent to the buyer before it ships. Auctions close with a soft close so nobody wins by sniping, and buyers have 48 hours after delivery to raise a problem, judged against the packing video. The platform opens with trading cards and jewellery.";
 
 const stills = [
   { src: "/images/hero-show.jpg", name: "Host with graded card", w: 1920, h: 1080 },
-  { src: "/images/packing.jpg", name: "Packed on camera", w: 1920, h: 1440 },
+  { src: "/images/packing.jpg", name: "Packing, recorded", w: 1920, h: 1440 },
   { src: "/images/jewellery.jpg", name: "Jewellery show", w: 1920, h: 1440 },
   { src: "/images/studio-wide.jpg", name: "Studio", w: 1920, h: 1080 },
 ];
@@ -38,12 +38,12 @@ export default function Press() {
         <Section eyebrow="Logo" title="The mark and the wordmark.">
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
             <div className="tilt card flex flex-col items-center justify-center gap-6 p-10" data-reveal="scale">
-              <div className="flex items-center gap-3"><LogoMark size={48} /><span className="text-[32px] font-bold tracking-tight">AlphaVision</span></div>
-              <a href="/press/alphavision-logo.svg" download className="btn-secondary h-10 text-[14px]">SVG, on light <ArrowUpRightIcon size={16} /></a>
+              <div className="flex items-center gap-3"><LogoMark size={48} /><span className="text-[32px] font-bold tracking-tight">ZipGrab</span></div>
+              <a href="/press/zipgrab-logo.svg" download className="btn-secondary h-10 text-[14px]">SVG, on light <ArrowUpRightIcon size={16} /></a>
             </div>
             <div className="tilt card flex flex-col items-center justify-center gap-6 bg-night p-10 text-white" data-reveal="scale" style={{ "--i": 1 } as React.CSSProperties}>
-              <div className="flex items-center gap-3"><LogoMark size={48} /><span className="text-[32px] font-bold tracking-tight">AlphaVision</span></div>
-              <a href="/press/alphavision-logo-dark.svg" download className="btn-dark h-10 text-[14px]">SVG, on dark <ArrowUpRightIcon size={16} /></a>
+              <div className="flex items-center gap-3"><LogoMark size={48} /><span className="text-[32px] font-bold tracking-tight">ZipGrab</span></div>
+              <a href="/press/zipgrab-logo-dark.svg" download className="btn-dark h-10 text-[14px]">SVG, on dark <ArrowUpRightIcon size={16} /></a>
             </div>
             <div className="tilt card flex flex-col items-center justify-center gap-6 bg-[radial-gradient(circle_at_center,#fff_0,#f5f6f7_70%)] p-10 sm:col-span-2" data-reveal="scale" style={{ "--i": 2 } as React.CSSProperties}>
               <span className="animate-float inline-block"><LogoMark size={72} /></span>
@@ -52,11 +52,11 @@ export default function Press() {
           </div>
         </Section>
 
-        <Section tone="surface" eyebrow="Boilerplate" title="About AlphaVision, in one paragraph.">
+        <Section tone="surface" eyebrow="Boilerplate" title="About ZipGrab, in one paragraph.">
           <div className="card max-w-3xl p-6 sm:p-8">
             <p className="text-[17px] leading-relaxed text-ink">{boilerplate}</p>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-[14px] text-subtle">Operated by <P v={company.legalName} />. Press contact: <P v={company.support.press} />.</p>
+              <p className="text-[14px] text-subtle">{company.legalName && <>Operated by {company.legalName}. </>}Press contact: <Email address={company.support.press} className="font-medium text-ink underline decoration-accent/50 underline-offset-4" />.</p>
               <CopyButton text={boilerplate} label="Copy paragraph" />
             </div>
           </div>
